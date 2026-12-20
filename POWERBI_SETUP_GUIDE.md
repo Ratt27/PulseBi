@@ -1,10 +1,10 @@
 # Power BI Desktop Setup Guide — Automated ML & Prescriptive Analytics
 
-**Last Generated:** `2026-12-20 09:38:27 UTC`  
+**Last Generated:** `2026-12-20 16:47:06 UTC`  
 **Active Dataset:** `Soft Drinks Sales 350`  
-**Target KPI:** `Profit_INR` (Regression)  
-**Winning Model:** `Gradient Boosting` (`R²` = `0.9707`)  
-- **Time-Series Forecast:** `Random Forest (Lag Features)` (12 weekly periods, projected `+489.86%` trend) -> `Fact_Forecast.csv`
+**Target KPI:** `Customer_Rating` (Regression)  
+**Winning Model:** `Random Forest` (`R²` = `-0.2323`)  
+- **Time-Series Forecast:** `Holt-Winters (Seasonal=4)` (12 weekly periods, projected `+8.70%` trend) -> `Fact_Forecast.csv`
 
 ---
 
@@ -19,7 +19,7 @@ D:\PowerBi_project\powerbi_feed
 | File | Power BI Table Name | Purpose |
 | :--- | :--- | :--- |
 | `Fact_Analytics.csv` | `Fact_Analytics` | Cleaned source rows + `Predicted_Target`, `Prediction_Delta`, `Priority_Tier`, `Action_Category`, `Row_Prescription` |
-| `Dim_Prescriptions.csv` | `Dim_Prescriptions` | Top 6 strategic recommendations with driver weights, impacted counts & simulated impact |
+| `Dim_Prescriptions.csv` | `Dim_Prescriptions` | Top 2 strategic recommendations with driver weights, impacted counts & simulated impact |
 | `Model_Metadata.csv` | `Model_Metadata` | Dataset name, target KPI, winning model score, baseline vs. forecasted KPI & refresh timestamp |
 | `Dim_Feature_Importance.csv` | `Dim_Feature_Importance` | Ranked permutation importance scores & impact directions for every model driver |
 | `Fact_Forecast.csv` | `Fact_Forecast` | *(Time-series runs)* Historical actuals + future period forecast & confidence bounds |
@@ -68,7 +68,7 @@ Create a blank table named `_Measures` (`Home -> Enter Data -> Name: _Measures -
 Baseline KPI =
 SELECTEDVALUE(
     Model_Metadata[Baseline_KPI],
-    AVERAGE(Fact_Analytics[Profit_INR])
+    AVERAGE(Fact_Analytics[Customer_Rating])
 )
 ```
 
@@ -129,7 +129,7 @@ AVERAGE(Fact_Analytics[Prediction_Delta])
    - Matrix / Table: Top `Dim_Prescriptions` sorted by `Priority` and `Expected_Impact_Value`.
 2. **Prescriptive Actions**
    - Slicers: `Priority_Tier`, `Action_Category` (plus key segment columns from your dataset).
-   - Detail Table: Original identifiers, actual `Profit_INR`, `Predicted_Target`, `Prediction_Delta`, `Priority_Tier`, and `Row_Prescription`.
+   - Detail Table: Original identifiers, actual `Customer_Rating`, `Predicted_Target`, `Prediction_Delta`, `Priority_Tier`, and `Row_Prescription`.
 3. **Drivers & Forecast**
    - Horizontal Bar Chart (or Python visual below): `Dim_Feature_Importance[Feature]` vs `Importance_Pct`.
    - Line & Area Chart (when `Fact_Forecast` exists): `Period_Date` on X-axis; `Actual_Value`, `Forecast_Value`, `Lower_Bound`, `Upper_Bound` on Y-axis.

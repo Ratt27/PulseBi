@@ -1,7 +1,7 @@
 table _Measures
 
 	measure 'Baseline KPI' =
-			SELECTEDVALUE(Model_Metadata[Baseline_KPI], AVERAGE(Fact_Analytics[Profit_INR]))
+			SELECTEDVALUE(Model_Metadata[Baseline_KPI], AVERAGE(Fact_Analytics[Customer_Rating]))
 		formatString: #,##0.00
 		displayFolder: Executive KPIs
 
