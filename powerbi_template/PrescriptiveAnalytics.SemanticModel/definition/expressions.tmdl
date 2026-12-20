@@ -1,0 +1,2 @@
+expression FeedFolderPath = "D:\PowerBi_project\powerbi_feed" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	annotation PBI_ResultType = Text

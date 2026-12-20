@@ -1,0 +1,88 @@
+table Dim_Prescriptions
+	column Prescription_ID
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Prescription_ID
+
+	column Priority
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Priority
+
+	column Category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Category
+
+	column Target_Segment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Target_Segment
+
+	column Top_Driver
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Top_Driver
+
+	column Driver_Weight_Pct
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		sourceColumn: Driver_Weight_Pct
+
+	column Records_Impacted
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: Records_Impacted
+
+	column Expected_Impact_Value
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		sourceColumn: Expected_Impact_Value
+
+	column Expected_Impact
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Expected_Impact
+
+	column Confidence_Score
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		sourceColumn: Confidence_Score
+
+	column Headline
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Headline
+
+	column Detail
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Detail
+
+	column Next_Step
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Next_Step
+
+	column Action_Title
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Action_Title
+
+	column Action_Text
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Action_Text
+
+	partition Dim_Prescriptions = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(FeedFolderPath & "\Dim_Prescriptions.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Prescription_ID", type text}, {"Priority", type text}, {"Category", type text}, {"Target_Segment", type text}, {"Top_Driver", type text}, {"Driver_Weight_Pct", type number}, {"Records_Impacted", Int64.Type}, {"Expected_Impact_Value", type number}, {"Expected_Impact", type text}, {"Confidence_Score", type number}, {"Headline", type text}, {"Detail", type text}, {"Next_Step", type text}, {"Action_Title", type text}, {"Action_Text", type text}})
+			in
+				#"Changed Type"

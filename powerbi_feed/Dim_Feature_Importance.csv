@@ -1,0 +1,14 @@
+﻿Rank,Feature,Importance_Pct,Raw_Importance,Direction,Correlation,Top_Segment,Top_Segment_Lift_Pct
+1,Revenue_INR,71.16,1.24691,positive,0.872,,
+2,Ad_Spend_INR,27.15,0.47585,negative,-0.486,,
+3,Discount_Pct,1.39,0.02428,negative,-0.079,,
+4,Product,0.13,0.0023,segment,0.0,Cola Classic 500ml,116.9
+5,Units_Sold,0.08,0.00142,positive,0.783,,
+6,Sales_Channel,0.03,0.00051,segment,0.0,Supermarket,114.1
+7,Unit_Price_INR,0.03,0.00059,positive,0.221,,
+8,Region,0.01,0.00017,segment,0.0,South,74.0
+9,Customer_Segment,0.0,0.0,segment,0.0,Event / Bulk,631.1
+10,Avg_Temp_C,0.0,0.0,positive,0.247,,
+11,Delivery_Days,0.0,0.0,negative,-0.061,,
+12,Stockout_Flag,0.0,6e-05,segment,0.0,Yes,291.0
+13,Customer_Rating,0.0,0.0,negative,-0.175,,

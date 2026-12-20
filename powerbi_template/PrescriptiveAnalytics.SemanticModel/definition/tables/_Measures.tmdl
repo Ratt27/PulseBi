@@ -1,0 +1,54 @@
+table _Measures
+
+	measure 'Baseline KPI' =
+			SELECTEDVALUE(Model_Metadata[Baseline_KPI], AVERAGE(Fact_Analytics[Profit_INR]))
+		formatString: #,##0.00
+		displayFolder: Executive KPIs
+
+	measure 'Forecasted KPI' =
+			SELECTEDVALUE(Model_Metadata[Forecasted_KPI], AVERAGE(Fact_Analytics[Predicted_Target]))
+		formatString: #,##0.00
+		displayFolder: Executive KPIs
+
+	measure 'Uplift %' =
+			DIVIDE([Forecasted KPI] - [Baseline KPI], ABS([Baseline KPI]), 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Executive KPIs
+
+	measure 'High-Priority Action Count' =
+			CALCULATE(COUNTROWS(Fact_Analytics), Fact_Analytics[Priority_Tier] = "High")
+		formatString: #,##0
+		displayFolder: Prescriptive Actions
+
+	measure 'Medium-Priority Action Count' =
+			CALCULATE(COUNTROWS(Fact_Analytics), Fact_Analytics[Priority_Tier] = "Medium")
+		formatString: #,##0
+		displayFolder: Prescriptive Actions
+
+	measure 'Strategic Action Count' =
+			COUNTROWS(Dim_Prescriptions)
+		formatString: #,##0
+		displayFolder: Prescriptive Actions
+
+	measure 'Model Score' =
+			SELECTEDVALUE(Model_Metadata[Primary_Metric_Score], 0)
+		formatString: 0.00%
+		displayFolder: Model Health
+
+	measure 'Avg Prediction Delta' =
+			AVERAGE(Fact_Analytics[Prediction_Delta])
+		formatString: +#,##0.00;-#,##0.00;0.00
+		displayFolder: Model Health
+
+	column Value
+		dataType: int64
+		isHidden
+		sourceColumn: Value
+
+	partition _Measures = m
+		mode: import
+		source =
+			let
+				Source = #table(type table [Value = Int64.Type], {})
+			in
+				Source

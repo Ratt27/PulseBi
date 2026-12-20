@@ -1,0 +1,54 @@
+table Dim_Feature_Importance
+	column Rank
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: Rank
+
+	column Feature
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Feature
+
+	column Importance_Pct
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		sourceColumn: Importance_Pct
+
+	column Raw_Importance
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		sourceColumn: Raw_Importance
+
+	column Direction
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Direction
+
+	column Correlation
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		sourceColumn: Correlation
+
+	column Top_Segment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Top_Segment
+
+	column Top_Segment_Lift_Pct
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		sourceColumn: Top_Segment_Lift_Pct
+
+	partition Dim_Feature_Importance = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(FeedFolderPath & "\Dim_Feature_Importance.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Rank", Int64.Type}, {"Feature", type text}, {"Importance_Pct", type number}, {"Raw_Importance", type number}, {"Direction", type text}, {"Correlation", type number}, {"Top_Segment", type text}, {"Top_Segment_Lift_Pct", type number}})
+			in
+				#"Changed Type"

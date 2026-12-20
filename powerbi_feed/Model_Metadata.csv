@@ -1,0 +1,2 @@
+﻿Dataset_Name,Target_KPI,Problem_Type,Selected_Model,Primary_Metric_Name,Primary_Metric_Score,Accuracy_Or_R2,MAE_Or_F1,Baseline_KPI,Forecasted_KPI,Uplift_Pct,Forecaster_Used,Records_Processed,Missing_Values_Imputed,Outliers_Capped,High_Priority_Count,Medium_Priority_Count,Low_Priority_Count,Last_Refresh_Timestamp
+Soft Drinks Sales 350,Profit_INR,Regression,Gradient Boosting,R²,0.9707,0.9707,251.2084,-826.11,3220.67,489.86,Random Forest (Lag Features),350,0,3,77,115,158,2026-12-20 09:38:27 UTC

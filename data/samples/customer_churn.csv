@@ -1,0 +1,1201 @@
+Customer_ID,Signup_Date,Subscription_Plan,Contract_Type,Region,Payment_Method,Tenure_Months,Monthly_Charges,Support_Tickets_90d,Weekly_Logins,Feature_Adoption_Pct,NPS_Score,Late_Payments_12m,Discount_Pct,Churn
+CUST-50000,2025-10-07,Pro,Month-to-Month,LATAM,Credit Card,14,140.63,4,11.8,78.2,4.0,1,6.4,0
+CUST-50001,2026-11-01,Basic,Month-to-Month,North America,ACH Bank,1,48.59,3,10.9,79.0,5.0,1,2.8,1
+CUST-50002,2026-05-05,Basic,Month-to-Month,APAC,ACH Bank,7,44.72,5,1.5,64.7,5.0,0,7.4,0
+CUST-50003,2026-02-04,Basic,Month-to-Month,North America,Credit Card,10,46.44,0,14.0,99.1,10.0,1,3.2,0
+CUST-50004,2026-07-04,Basic,1-Year,North America,Credit Card,5,48.72,0,14.7,67.7,8.0,1,13.8,0
+CUST-50005,2025-09-07,Pro,Month-to-Month,North America,Credit Card,15,145.14,3,14.5,100.0,8.0,0,5.6,0
+CUST-50006,2023-06-20,Enterprise,Month-to-Month,EMEA,Credit Card,42,477.95,4,5.3,79.3,4.0,0,1.8,1
+CUST-50007,2026-01-05,Basic,Month-to-Month,North America,Digital Wallet,11,48.71,2,11.2,75.2,9.0,2,6.9,0
+CUST-50008,2025-10-07,Pro,Month-to-Month,North America,Credit Card,14,200.86,3,21.6,91.0,9.0,0,4.1,0
+CUST-50009,2025-08-08,Enterprise,2-Year,North America,Credit Card,16,484.8,2,13.1,84.9,4.0,0,14.2,0
+CUST-50010,2026-05-05,Standard,2-Year,North America,ACH Bank,7,104.41,0,15.6,77.7,10.0,0,12.0,0
+CUST-50011,2026-10-02,Basic,1-Year,APAC,ACH Bank,2,53.14,2,3.4,40.4,6.0,0,10.6,0
+CUST-50012,2025-05-10,Pro,2-Year,APAC,Credit Card,19,160.52,2,2.7,55.4,6.0,1,17.7,0
+CUST-50013,2026-01-05,Basic,Month-to-Month,EMEA,Invoice,11,52.14,6,9.8,48.4,8.0,0,1.1,1
+CUST-50014,2026-04-05,Pro,Month-to-Month,North America,ACH Bank,8,170.35,2,9.3,70.7,6.0,1,3.3,1
+CUST-50015,2025-09-07,Pro,Month-to-Month,North America,ACH Bank,15,183.54,3,11.2,88.5,5.0,0,4.2,0
+CUST-50016,2025-08-08,Enterprise,Month-to-Month,EMEA,ACH Bank,16,467.43,1,12.0,100.0,7.0,1,0.8,0
+CUST-50017,2023-08-19,Basic,Month-to-Month,EMEA,Invoice,40,45.46,3,13.6,100.0,,0,4.7,0
+CUST-50018,2025-10-07,Pro,2-Year,EMEA,Credit Card,14,146.07,2,0.5,63.7,8.0,1,16.5,0
+CUST-50019,2025-09-07,Standard,Month-to-Month,APAC,ACH Bank,15,107.61,2,22.5,86.8,8.0,0,1.8,0
+CUST-50020,2025-07-09,Basic,Month-to-Month,North America,Invoice,17,43.67,5,8.4,73.9,2.0,1,7.4,1
+CUST-50021,2026-01-05,Basic,Month-to-Month,North America,Credit Card,11,47.9,2,16.6,73.5,6.0,1,3.2,0
+CUST-50022,2026-11-01,Standard,1-Year,EMEA,ACH Bank,1,81.07,2,15.2,84.9,6.0,0,12.1,1
+CUST-50023,2024-12-11,Standard,Month-to-Month,North America,Invoice,24,106.38,2,22.0,87.0,10.0,1,2.3,0
+CUST-50024,2026-10-02,Basic,Month-to-Month,EMEA,Credit Card,2,36.09,2,5.7,48.2,5.0,2,5.6,0
+CUST-50025,2025-09-07,Basic,Month-to-Month,North America,Digital Wallet,15,49.42,2,3.9,61.5,7.0,2,1.5,0
+CUST-50026,2021-06-30,Standard,Month-to-Month,APAC,,66,106.69,1,11.9,54.8,5.0,0,7.5,0
+CUST-50027,2025-08-08,Pro,2-Year,North America,ACH Bank,16,168.02,3,15.8,92.2,7.0,0,17.3,0
+CUST-50028,2025-12-06,Enterprise,Month-to-Month,APAC,Credit Card,12,459.81,5,20.4,63.0,6.0,0,0.4,0
+CUST-50029,2026-11-01,Pro,Month-to-Month,EMEA,Credit Card,1,140.64,4,6.8,,5.0,0,6.0,1
+CUST-50030,2023-04-21,Enterprise,2-Year,LATAM,ACH Bank,44,472.49,0,10.7,64.3,9.0,1,14.2,0
+CUST-50031,2025-01-10,Pro,1-Year,North America,Credit Card,23,148.65,2,23.3,52.3,7.0,0,11.6,0
+CUST-50032,2025-09-07,Basic,1-Year,North America,ACH Bank,15,44.07,1,10.0,69.2,8.0,0,6.6,0
+CUST-50033,2024-10-12,Pro,Month-to-Month,EMEA,Credit Card,26,152.99,2,13.3,85.6,7.0,0,1.3,0
+CUST-50034,2023-02-20,Pro,1-Year,North America,Credit Card,46,204.46,2,5.2,60.4,5.0,0,9.8,0
+CUST-50035,2026-11-01,Basic,Month-to-Month,EMEA,ACH Bank,1,35.84,5,15.4,72.6,9.0,0,5.6,1
+CUST-50036,2023-12-17,Pro,1-Year,North America,ACH Bank,36,161.26,1,7.3,66.2,6.0,1,5.1,0
+CUST-50037,2024-10-12,Pro,Month-to-Month,EMEA,ACH Bank,26,173.91,5,19.8,89.2,5.0,1,5.3,1
+CUST-50038,2025-07-09,Standard,Month-to-Month,APAC,Digital Wallet,17,80.97,2,11.9,69.9,5.0,0,6.9,0
+CUST-50039,2026-10-02,Standard,Month-to-Month,EMEA,Invoice,2,80.04,0,14.6,82.1,10.0,0,6.4,0
+CUST-50040,2024-11-11,Basic,2-Year,LATAM,Digital Wallet,25,38.05,2,16.7,77.0,7.0,1,12.0,0
+CUST-50041,2025-04-10,Standard,Month-to-Month,APAC,ACH Bank,20,84.72,3,9.4,79.4,4.0,0,5.3,0
+CUST-50042,2026-10-02,Basic,1-Year,North America,ACH Bank,2,52.35,4,15.3,81.0,5.0,0,5.7,0
+CUST-50043,2023-02-20,Pro,1-Year,APAC,Digital Wallet,46,184.37,0,0.5,80.7,6.0,0,14.7,0
+CUST-50044,2025-05-10,Basic,2-Year,North America,Credit Card,19,38.65,2,22.2,94.6,9.0,1,14.0,0
+CUST-50045,2026-06-04,Standard,1-Year,LATAM,Credit Card,6,96.68,0,9.3,53.7,10.0,0,8.4,0
+CUST-50046,2026-11-01,Basic,2-Year,North America,Credit Card,1,46.83,3,3.4,47.7,5.0,0,18.0,0
+CUST-50047,2025-01-10,Basic,2-Year,EMEA,ACH Bank,23,39.91,3,0.5,37.5,6.0,0,17.6,0
+CUST-50048,2025-08-08,Standard,2-Year,North America,Credit Card,16,105.67,2,12.5,90.4,6.0,0,22.0,0
+CUST-50049,2026-11-01,Standard,1-Year,EMEA,Credit Card,1,90.18,3,11.0,81.8,7.0,1,13.4,0
+CUST-50050,2025-09-07,Basic,Month-to-Month,APAC,ACH Bank,15,45.17,2,11.9,66.4,8.0,0,2.5,0
+CUST-50051,2023-01-21,Basic,Month-to-Month,LATAM,Invoice,47,42.93,3,14.8,66.6,7.0,1,4.8,0
+CUST-50052,2024-03-16,Basic,1-Year,EMEA,Credit Card,33,51.79,2,17.0,68.8,6.0,2,11.1,0
+CUST-50053,2025-06-09,Standard,Month-to-Month,EMEA,ACH Bank,18,81.68,5,13.2,86.1,6.0,1,6.2,0
+CUST-50054,2026-05-05,Standard,1-Year,LATAM,Digital Wallet,7,99.61,0,4.0,40.4,,0,5.6,0
+CUST-50055,2024-10-12,Standard,Month-to-Month,EMEA,Invoice,26,88.51,3,8.3,77.2,5.0,0,5.6,0
+CUST-50056,2021-06-30,Pro,Month-to-Month,North America,Credit Card,66,163.19,4,21.5,86.0,8.0,0,7.4,0
+CUST-50057,2024-03-16,Standard,2-Year,APAC,Invoice,33,104.0,1,18.7,100.0,8.0,0,23.4,0
+CUST-50058,2026-11-01,Basic,Month-to-Month,LATAM,Credit Card,1,44.51,5,8.9,55.9,1.0,0,1.5,1
+CUST-50059,2025-11-06,Pro,Month-to-Month,North America,Credit Card,13,147.01,4,22.9,100.0,7.0,0,1.1,1
+CUST-50060,2026-09-02,Standard,Month-to-Month,EMEA,ACH Bank,3,89.15,7,24.5,77.0,5.0,0,4.8,1
+CUST-50061,2025-11-06,Pro,Month-to-Month,APAC,Digital Wallet,13,202.84,3,3.1,36.4,4.0,0,6.8,0
+CUST-50062,2024-07-14,Standard,1-Year,APAC,Credit Card,29,101.56,2,8.7,94.2,7.0,0,6.4,0
+CUST-50063,2026-11-01,Standard,2-Year,APAC,Credit Card,1,77.05,1,6.4,49.6,7.0,1,19.9,0
+CUST-50064,2025-09-07,Standard,Month-to-Month,APAC,ACH Bank,15,89.86,6,14.9,100.0,6.0,0,2.6,1
+CUST-50065,2026-09-02,Basic,2-Year,North America,ACH Bank,3,40.25,3,5.4,56.3,6.0,0,17.8,0
+CUST-50066,2026-10-02,Standard,2-Year,EMEA,Invoice,2,83.36,5,16.6,81.2,4.0,1,13.6,0
+CUST-50067,2026-11-01,Pro,Month-to-Month,LATAM,Credit Card,1,144.69,6,27.1,83.3,4.0,0,1.2,0
+CUST-50068,2024-06-14,Enterprise,1-Year,North America,ACH Bank,30,357.98,1,3.6,75.4,8.0,0,5.7,0
+CUST-50069,2026-10-02,Standard,1-Year,North America,Credit Card,2,87.8,2,9.4,65.7,5.0,2,12.8,1
+CUST-50070,2025-07-09,Standard,Month-to-Month,North America,ACH Bank,17,101.85,5,16.6,100.0,6.0,0,5.1,0
+CUST-50071,2026-05-05,Standard,2-Year,APAC,Invoice,7,79.08,1,6.3,68.1,8.0,0,23.1,0
+CUST-50072,2026-08-03,Standard,Month-to-Month,North America,ACH Bank,4,109.59,6,14.7,87.2,4.0,0,0.8,0
+CUST-50073,2026-11-01,Standard,Month-to-Month,APAC,Digital Wallet,1,94.52,2,6.5,74.9,7.0,0,5.6,0
+CUST-50074,2024-04-15,Basic,1-Year,LATAM,Digital Wallet,32,49.43,1,17.2,66.8,10.0,1,11.4,0
+CUST-50075,2026-03-06,Standard,Month-to-Month,North America,ACH Bank,9,87.31,3,10.8,73.2,5.0,1,6.5,0
+CUST-50076,2025-06-09,Standard,1-Year,APAC,ACH Bank,18,103.79,2,10.7,89.6,5.0,2,14.9,0
+CUST-50077,2025-08-08,Pro,Month-to-Month,EMEA,Credit Card,16,204.17,4,15.8,64.5,7.0,0,6.9,0
+CUST-50078,2026-05-05,Standard,2-Year,North America,Invoice,7,78.66,1,24.6,86.3,10.0,0,15.3,0
+CUST-50079,2025-05-10,Standard,Month-to-Month,APAC,Invoice,19,88.82,2,8.4,61.9,5.0,2,5.9,0
+CUST-50080,2025-01-10,Basic,Month-to-Month,North America,Credit Card,23,47.87,3,12.3,74.9,8.0,2,3.0,0
+CUST-50081,2026-09-02,Pro,Month-to-Month,APAC,Credit Card,3,205.99,4,13.6,86.0,7.0,1,5.8,0
+CUST-50082,2023-05-21,Basic,Month-to-Month,EMEA,Credit Card,43,44.53,3,15.4,94.3,6.0,2,3.4,0
+CUST-50083,2026-11-01,Standard,2-Year,APAC,Credit Card,1,99.53,1,7.5,84.0,7.0,2,14.3,0
+CUST-50084,2026-01-05,Standard,1-Year,APAC,Digital Wallet,11,90.23,0,30.8,100.0,9.0,0,8.5,0
+CUST-50085,2026-02-04,Pro,Month-to-Month,North America,Invoice,10,183.66,2,14.0,98.0,6.0,1,1.4,0
+CUST-50086,2026-08-03,Enterprise,Month-to-Month,North America,ACH Bank,4,426.89,3,3.3,58.9,5.0,0,7.1,1
+CUST-50087,2026-10-02,Standard,1-Year,EMEA,Credit Card,2,110.16,0,7.7,78.2,8.0,0,12.9,0
+CUST-50088,2024-06-14,Enterprise,2-Year,EMEA,Credit Card,30,435.76,0,8.1,76.6,7.0,1,13.3,0
+CUST-50089,2026-07-04,Standard,Month-to-Month,North America,Invoice,5,81.14,3,5.3,74.2,8.0,1,4.5,1
+CUST-50090,2025-01-10,Pro,2-Year,North America,Credit Card,23,176.08,2,13.3,72.8,9.0,0,13.8,0
+CUST-50091,2026-01-05,Pro,Month-to-Month,EMEA,Invoice,11,207.15,6,5.5,66.4,3.0,0,6.0,1
+CUST-50092,2026-08-03,Pro,1-Year,EMEA,ACH Bank,4,190.32,2,19.2,97.0,8.0,0,10.4,0
+CUST-50093,2023-12-17,Basic,Month-to-Month,North America,Credit Card,36,40.5,5,20.0,100.0,6.0,0,6.7,1
+CUST-50094,2023-09-18,Basic,1-Year,EMEA,Digital Wallet,39,50.33,2,13.2,100.0,7.0,0,6.3,0
+CUST-50095,2026-06-04,Standard,Month-to-Month,APAC,Invoice,6,100.32,2,12.5,94.1,3.0,0,0.7,0
+CUST-50096,2026-08-03,Basic,Month-to-Month,APAC,Credit Card,4,43.05,3,12.9,92.8,10.0,0,4.8,0
+CUST-50097,2023-06-20,Enterprise,Month-to-Month,LATAM,Credit Card,42,347.3,5,9.2,86.3,6.0,0,1.4,0
+CUST-50098,2025-08-08,Basic,1-Year,North America,Credit Card,16,36.38,1,24.6,100.0,9.0,0,9.1,0
+CUST-50099,2026-07-04,Basic,2-Year,North America,Digital Wallet,5,53.48,2,24.7,84.5,8.0,1,22.2,0
+CUST-50100,2026-07-04,Standard,Month-to-Month,EMEA,Credit Card,5,98.48,3,17.4,97.1,5.0,1,1.0,0
+CUST-50101,2026-02-04,Standard,1-Year,North America,Credit Card,10,82.97,3,4.3,57.1,8.0,0,6.0,0
+CUST-50102,2025-08-08,Pro,1-Year,EMEA,ACH Bank,16,159.26,3,14.0,76.0,,0,14.7,0
+CUST-50103,2026-11-01,Basic,Month-to-Month,North America,Credit Card,1,40.75,0,27.7,100.0,,0,0.8,0
+CUST-50104,2026-04-05,Standard,1-Year,EMEA,Credit Card,8,101.89,3,13.7,74.7,8.0,0,8.5,0
+CUST-50105,2025-04-10,Pro,1-Year,APAC,ACH Bank,20,163.36,1,15.5,75.4,9.0,0,7.2,0
+CUST-50106,2026-04-05,Enterprise,Month-to-Month,APAC,Credit Card,8,458.29,4,15.7,75.8,6.0,1,3.8,1
+CUST-50107,2024-11-11,Basic,Month-to-Month,APAC,Credit Card,25,52.0,5,21.3,94.2,5.0,1,2.9,0
+CUST-50108,2026-07-04,Pro,Month-to-Month,EMEA,Credit Card,5,178.58,3,15.2,76.0,10.0,0,5.8,0
+CUST-50109,2025-12-06,Basic,1-Year,APAC,Credit Card,12,36.3,1,18.3,92.2,9.0,1,5.2,0
+CUST-50110,2023-05-21,Pro,Month-to-Month,APAC,Invoice,43,199.25,3,10.0,71.8,4.0,0,5.2,0
+CUST-50111,2024-09-12,Standard,Month-to-Month,EMEA,ACH Bank,27,95.65,2,16.3,87.2,7.0,2,0.7,0
+CUST-50112,2026-06-04,Basic,Month-to-Month,North America,ACH Bank,6,38.4,3,17.0,73.9,5.0,0,0.2,0
+CUST-50113,2024-09-12,Basic,Month-to-Month,EMEA,Credit Card,27,40.76,6,24.5,100.0,7.0,0,1.5,0
+CUST-50114,2023-10-18,Standard,1-Year,EMEA,Credit Card,38,84.34,1,22.1,100.0,5.0,0,9.8,0
+CUST-50115,2025-07-09,Standard,Month-to-Month,APAC,Credit Card,17,101.05,0,8.1,79.6,6.0,0,3.5,0
+CUST-50116,2024-09-12,Standard,1-Year,EMEA,Digital Wallet,27,98.11,2,13.7,81.4,6.0,0,11.4,0
+CUST-50117,2026-11-01,Standard,Month-to-Month,APAC,Credit Card,1,108.93,3,9.3,76.2,4.0,0,6.4,0
+CUST-50118,2026-01-05,Pro,1-Year,LATAM,ACH Bank,11,171.01,4,15.2,86.5,9.0,0,8.5,0
+CUST-50119,2026-05-05,Standard,1-Year,EMEA,Invoice,7,83.12,3,9.6,71.1,9.0,2,15.0,0
+CUST-50120,2025-04-10,Enterprise,Month-to-Month,LATAM,Invoice,20,361.33,3,18.5,95.6,7.0,0,7.7,0
+CUST-50121,2025-02-09,Standard,2-Year,APAC,Credit Card,22,90.94,2,25.5,100.0,10.0,2,17.7,0
+CUST-50122,2023-08-19,Pro,Month-to-Month,APAC,Invoice,40,178.32,5,13.4,98.4,5.0,2,3.2,0
+CUST-50123,2024-08-13,Pro,Month-to-Month,APAC,Invoice,28,165.32,5,18.3,95.7,3.0,1,2.1,1
+CUST-50124,2025-11-06,Basic,1-Year,North America,Credit Card,13,48.91,2,21.0,70.0,10.0,0,9.7,0
+CUST-50125,2026-03-06,Basic,Month-to-Month,North America,Digital Wallet,9,39.36,2,16.8,78.9,10.0,0,2.7,0
+CUST-50126,2025-04-10,Standard,Month-to-Month,APAC,Digital Wallet,20,90.65,4,9.6,72.2,6.0,2,2.7,1
+CUST-50127,2025-02-09,Standard,Month-to-Month,EMEA,ACH Bank,22,100.02,4,13.8,91.8,3.0,0,1.8,0
+CUST-50128,2025-12-06,Basic,2-Year,North America,Credit Card,12,35.98,2,19.7,88.9,6.0,0,16.8,0
+CUST-50129,2024-07-14,Basic,Month-to-Month,APAC,Digital Wallet,29,52.9,3,7.9,83.0,9.0,0,5.3,0
+CUST-50130,2024-07-14,Standard,Month-to-Month,EMEA,ACH Bank,29,97.81,3,0.5,58.2,7.0,0,0.1,0
+CUST-50131,2025-12-06,Pro,2-Year,North America,Credit Card,12,151.16,1,8.4,65.3,7.0,0,13.0,0
+CUST-50132,2026-11-01,Basic,Month-to-Month,LATAM,Credit Card,1,36.99,5,20.6,100.0,7.0,0,7.7,0
+CUST-50133,2026-08-03,Basic,2-Year,APAC,ACH Bank,4,40.97,3,8.0,52.9,6.0,0,17.0,0
+CUST-50134,2021-01-01,Enterprise,1-Year,North America,Credit Card,72,417.3,2,17.0,100.0,6.0,1,8.1,0
+CUST-50135,2026-05-05,Pro,2-Year,North America,Credit Card,7,209.09,2,20.2,92.6,8.0,1,20.5,0
+CUST-50136,2024-09-12,Basic,Month-to-Month,APAC,Digital Wallet,27,52.3,3,12.6,64.6,7.0,3,0.9,0
+CUST-50137,2026-05-05,Enterprise,1-Year,North America,Invoice,7,335.28,5,13.6,68.7,5.0,1,8.2,1
+CUST-50138,2026-01-05,Basic,Month-to-Month,APAC,Digital Wallet,11,50.41,6,14.0,100.0,7.0,1,2.9,0
+CUST-50139,2026-04-05,Basic,1-Year,North America,Credit Card,8,47.13,2,19.8,83.1,7.0,1,14.0,0
+CUST-50140,2025-10-07,Enterprise,Month-to-Month,EMEA,Credit Card,14,493.73,4,8.4,77.8,6.0,1,0.2,1
+CUST-50141,2025-06-09,Basic,1-Year,APAC,Credit Card,18,38.06,2,13.4,62.1,7.0,0,5.4,0
+CUST-50142,2025-05-10,Pro,2-Year,EMEA,Digital Wallet,19,161.3,2,23.6,91.6,5.0,2,20.5,0
+CUST-50143,2024-08-13,Basic,2-Year,EMEA,Digital Wallet,28,38.83,3,17.0,79.1,6.0,1,15.2,0
+CUST-50144,2026-09-02,Basic,1-Year,EMEA,Invoice,3,46.18,0,6.3,51.6,8.0,0,6.2,0
+CUST-50145,2026-04-05,Pro,2-Year,North America,Credit Card,8,143.62,1,3.9,46.5,9.0,0,19.0,0
+CUST-50146,2026-06-04,Enterprise,Month-to-Month,APAC,ACH Bank,6,497.8,4,12.3,86.7,5.0,1,5.1,1
+CUST-50147,2024-08-13,Standard,Month-to-Month,North America,Credit Card,28,77.83,4,13.9,64.6,8.0,1,7.1,0
+CUST-50148,2025-05-10,Basic,1-Year,APAC,Invoice,19,39.83,3,14.7,100.0,8.0,1,9.2,0
+CUST-50149,2026-08-03,Standard,Month-to-Month,LATAM,Digital Wallet,4,84.43,4,22.5,85.3,8.0,0,0.8,0
+CUST-50150,2026-08-03,Basic,Month-to-Month,North America,ACH Bank,4,48.52,2,16.2,100.0,5.0,0,5.8,0
+CUST-50151,2026-11-01,Standard,Month-to-Month,North America,Credit Card,1,91.21,0,14.6,73.5,9.0,0,2.2,0
+CUST-50152,2026-09-02,Pro,Month-to-Month,APAC,Credit Card,3,164.58,1,23.9,88.5,8.0,0,2.8,0
+CUST-50153,2026-04-05,Basic,Month-to-Month,APAC,Credit Card,8,39.47,0,12.7,68.5,7.0,0,3.1,0
+CUST-50154,2026-05-05,Pro,Month-to-Month,North America,Digital Wallet,7,147.65,4,15.0,64.2,10.0,0,5.6,0
+CUST-50155,2022-02-25,Enterprise,1-Year,North America,Invoice,58,367.34,2,17.2,94.7,7.0,0,9.5,0
+CUST-50156,2026-02-04,Standard,2-Year,North America,Credit Card,10,81.93,2,14.7,89.4,9.0,0,18.9,0
+CUST-50157,2026-11-01,Basic,1-Year,North America,Invoice,1,46.65,2,7.9,79.2,6.0,1,8.4,0
+CUST-50158,2025-06-09,Enterprise,2-Year,North America,Credit Card,18,440.24,0,19.0,100.0,10.0,1,22.9,0
+CUST-50159,2026-09-02,Enterprise,Month-to-Month,North America,Digital Wallet,3,465.08,3,1.6,50.2,7.0,0,2.7,1
+CUST-50160,2025-07-09,Basic,1-Year,EMEA,Credit Card,17,37.57,1,7.8,79.7,7.0,0,11.5,0
+CUST-50161,2026-04-05,Enterprise,Month-to-Month,APAC,Credit Card,8,377.1,4,18.3,100.0,7.0,0,2.5,0
+CUST-50162,2026-01-05,Standard,1-Year,APAC,ACH Bank,11,83.83,1,17.8,87.9,9.0,0,10.1,0
+CUST-50163,2026-11-01,Basic,Month-to-Month,North America,Credit Card,1,44.7,2,7.4,77.3,8.0,1,5.2,0
+CUST-50164,2026-06-04,Basic,1-Year,North America,Credit Card,6,39.57,1,11.5,33.0,,0,6.2,0
+CUST-50165,2025-10-07,Pro,Month-to-Month,LATAM,Invoice,14,155.97,5,19.6,72.3,5.0,1,1.5,1
+CUST-50166,2025-02-09,Basic,Month-to-Month,APAC,Digital Wallet,22,37.71,2,3.2,43.7,5.0,1,1.5,0
+CUST-50167,2024-05-15,Pro,2-Year,North America,Credit Card,31,142.22,1,14.0,67.0,7.0,0,17.0,0
+CUST-50168,2026-03-06,Basic,Month-to-Month,North America,Digital Wallet,9,48.51,1,10.4,70.4,7.0,0,2.6,0
+CUST-50169,2024-04-15,Standard,2-Year,North America,Credit Card,32,100.71,0,12.8,61.3,9.0,1,22.2,0
+CUST-50170,2025-12-06,Basic,2-Year,EMEA,Credit Card,12,50.51,1,10.8,73.3,7.0,0,12.5,0
+CUST-50171,2023-03-22,Pro,1-Year,North America,Credit Card,45,166.38,1,16.8,92.7,4.0,1,9.9,0
+CUST-50172,2024-02-15,Standard,Month-to-Month,North America,Credit Card,34,106.94,3,12.0,60.7,7.0,1,4.1,0
+CUST-50173,2025-09-07,Standard,Month-to-Month,North America,ACH Bank,15,95.93,3,13.0,82.1,5.0,2,0.6,1
+CUST-50174,2024-10-12,Pro,Month-to-Month,North America,ACH Bank,26,184.58,2,18.7,90.5,6.0,1,0.6,0
+CUST-50175,2024-02-15,Standard,Month-to-Month,North America,Credit Card,34,87.34,3,14.1,83.7,7.0,1,3.4,0
+CUST-50176,2026-09-02,Pro,1-Year,North America,Credit Card,3,154.51,1,21.2,100.0,5.0,1,6.6,0
+CUST-50177,2025-08-08,Pro,1-Year,EMEA,Digital Wallet,16,204.04,2,5.3,83.0,6.0,0,8.5,0
+CUST-50178,2026-03-06,Standard,Month-to-Month,EMEA,Credit Card,9,104.32,5,20.8,67.3,5.0,0,7.9,0
+CUST-50179,2026-03-06,Enterprise,Month-to-Month,EMEA,ACH Bank,9,423.8,0,4.2,38.1,10.0,0,0.5,0
+CUST-50180,2024-11-11,Standard,Month-to-Month,North America,Credit Card,25,87.2,4,18.6,100.0,5.0,0,7.9,0
+CUST-50181,2026-10-02,Basic,Month-to-Month,North America,Credit Card,2,48.52,2,14.1,68.9,7.0,1,3.6,0
+CUST-50182,2025-11-06,Standard,2-Year,EMEA,Digital Wallet,13,104.69,0,26.1,84.1,9.0,0,15.3,0
+CUST-50183,2021-12-27,Basic,Month-to-Month,North America,Credit Card,60,38.69,3,26.8,96.0,7.0,1,3.6,0
+CUST-50184,2026-09-02,Basic,Month-to-Month,North America,Credit Card,3,45.52,1,25.0,69.1,9.0,0,4.4,0
+CUST-50185,2026-11-01,Pro,1-Year,LATAM,ACH Bank,1,169.41,2,4.4,38.8,,0,10.6,0
+CUST-50186,2024-06-14,Basic,Month-to-Month,North America,Credit Card,30,48.96,3,12.1,84.9,8.0,0,4.5,0
+CUST-50187,2026-10-02,Standard,2-Year,North America,Invoice,2,96.52,1,13.7,70.4,7.0,3,19.3,0
+CUST-50188,2026-11-01,Enterprise,1-Year,APAC,ACH Bank,1,378.51,2,10.4,41.5,7.0,1,8.9,1
+CUST-50189,2025-01-10,Standard,1-Year,EMEA,Invoice,23,76.55,2,24.1,73.2,10.0,0,12.6,0
+CUST-50190,2026-04-05,Standard,1-Year,LATAM,Credit Card,8,99.7,3,6.0,72.3,5.0,0,9.2,1
+CUST-50191,2026-09-02,Enterprise,Month-to-Month,North America,ACH Bank,3,388.44,4,13.8,70.1,6.0,1,2.4,0
+CUST-50192,2025-09-07,Pro,Month-to-Month,North America,Credit Card,15,175.53,6,14.0,65.6,6.0,0,7.0,0
+CUST-50193,2026-08-03,Pro,Month-to-Month,LATAM,Invoice,4,160.56,6,13.5,61.1,6.0,0,1.4,1
+CUST-50194,2025-10-07,Standard,Month-to-Month,LATAM,Credit Card,14,96.13,4,15.7,100.0,3.0,0,1.7,0
+CUST-50195,2025-12-06,Basic,1-Year,LATAM,Credit Card,12,41.16,2,12.8,62.5,6.0,1,8.3,0
+CUST-50196,2022-07-25,Basic,Month-to-Month,LATAM,Credit Card,53,43.01,3,10.2,84.6,6.0,0,2.6,0
+CUST-50197,2026-02-04,Basic,1-Year,North America,Invoice,10,36.32,3,18.3,100.0,,0,12.3,0
+CUST-50198,2025-07-09,Basic,2-Year,APAC,ACH Bank,17,44.98,3,12.5,57.2,9.0,0,12.4,0
+CUST-50199,2023-11-17,Basic,Month-to-Month,North America,ACH Bank,37,49.23,2,14.7,91.9,8.0,0,6.8,0
+CUST-50200,2024-02-15,Pro,2-Year,EMEA,ACH Bank,34,207.98,3,17.0,88.0,1.0,1,23.2,0
+CUST-50201,2024-11-11,Basic,Month-to-Month,EMEA,Credit Card,25,48.82,1,23.6,60.0,10.0,0,1.2,0
+CUST-50202,2026-08-03,Standard,1-Year,North America,Digital Wallet,4,98.58,1,26.0,92.5,7.0,0,8.4,0
+CUST-50203,2026-02-04,Standard,1-Year,APAC,Invoice,10,94.14,1,23.6,86.7,9.0,0,5.9,0
+CUST-50204,2026-10-02,Standard,1-Year,North America,Invoice,2,75.61,2,14.8,75.7,7.0,1,14.2,0
+CUST-50205,2026-02-04,Basic,1-Year,EMEA,Credit Card,10,40.8,3,13.0,52.7,6.0,0,13.6,0
+CUST-50206,2025-04-10,Basic,1-Year,North America,Credit Card,20,39.23,1,10.7,39.5,6.0,2,14.5,0
+CUST-50207,2025-06-09,Pro,Month-to-Month,EMEA,Credit Card,18,162.87,3,6.5,64.3,7.0,0,7.7,0
+CUST-50208,2026-04-05,Enterprise,Month-to-Month,EMEA,ACH Bank,8,443.36,5,12.7,83.3,6.0,0,4.3,1
+CUST-50209,2024-11-11,Standard,Month-to-Month,North America,Credit Card,25,77.94,3,0.5,67.5,6.0,1,4.5,0
+CUST-50210,2026-09-02,Standard,Month-to-Month,EMEA,ACH Bank,3,83.78,3,8.2,73.7,7.0,0,4.3,0
+CUST-50211,2025-07-09,Standard,Month-to-Month,North America,Credit Card,17,90.19,2,14.8,94.1,6.0,1,2.5,1
+CUST-50212,2025-05-10,Standard,Month-to-Month,EMEA,ACH Bank,19,109.47,2,11.2,95.7,10.0,1,5.2,0
+CUST-50213,2025-05-10,Pro,1-Year,EMEA,Credit Card,19,176.91,2,0.5,51.2,6.0,2,6.9,0
+CUST-50214,2026-08-03,Pro,Month-to-Month,APAC,Invoice,4,188.78,4,12.5,82.3,9.0,0,1.3,0
+CUST-50215,2024-10-12,Standard,Month-to-Month,APAC,ACH Bank,26,106.71,5,9.5,86.0,6.0,0,0.3,0
+CUST-50216,2024-02-15,Basic,1-Year,LATAM,ACH Bank,34,50.0,1,16.1,83.1,9.0,0,12.6,0
+CUST-50217,2025-08-08,Pro,Month-to-Month,APAC,Digital Wallet,16,155.98,4,12.2,68.3,6.0,1,7.0,1
+CUST-50218,2026-08-03,Standard,1-Year,North America,Invoice,4,82.88,1,21.2,100.0,8.0,0,11.1,0
+CUST-50219,2026-09-02,Enterprise,Month-to-Month,EMEA,Credit Card,3,348.88,3,5.7,44.3,,0,5.5,0
+CUST-50220,2021-01-01,Standard,Month-to-Month,EMEA,Invoice,72,109.4,3,16.8,100.0,6.0,3,3.3,0
+CUST-50221,2026-11-01,Basic,1-Year,North America,Invoice,1,48.79,2,8.7,73.5,5.0,0,6.9,0
+CUST-50222,2024-05-15,Pro,1-Year,EMEA,ACH Bank,31,210.94,0,12.3,67.7,8.0,0,8.8,0
+CUST-50223,2026-08-03,Enterprise,Month-to-Month,APAC,Credit Card,4,370.42,3,8.4,57.6,8.0,1,3.3,1
+CUST-50224,2023-11-17,Standard,2-Year,EMEA,ACH Bank,37,97.23,4,11.9,76.3,7.0,0,15.9,0
+CUST-50225,2023-04-21,Enterprise,Month-to-Month,LATAM,Digital Wallet,44,418.67,2,9.3,69.4,5.0,0,7.6,0
+CUST-50226,2025-09-07,Basic,1-Year,APAC,ACH Bank,15,39.28,2,10.0,88.5,7.0,1,10.3,0
+CUST-50227,2025-12-06,Basic,Month-to-Month,EMEA,Credit Card,12,43.49,2,4.4,84.5,10.0,0,0.6,0
+CUST-50228,2024-08-13,Standard,Month-to-Month,North America,ACH Bank,28,83.74,3,12.6,89.4,6.0,0,1.9,0
+CUST-50229,2022-12-22,Standard,Month-to-Month,EMEA,Invoice,48,82.34,1,6.6,58.2,7.0,0,5.0,0
+CUST-50230,2026-01-05,Enterprise,Month-to-Month,North America,ACH Bank,11,481.98,2,16.7,82.2,9.0,0,3.6,0
+CUST-50231,2025-06-09,Enterprise,Month-to-Month,North America,Credit Card,18,423.39,5,15.8,92.5,6.0,0,1.4,0
+CUST-50232,2021-08-29,Standard,2-Year,APAC,Digital Wallet,64,76.23,0,21.3,88.3,10.0,0,20.6,0
+CUST-50233,2026-09-02,Pro,Month-to-Month,LATAM,ACH Bank,3,207.62,0,18.8,89.5,7.0,1,3.0,0
+CUST-50234,2026-09-02,Pro,Month-to-Month,APAC,Credit Card,3,144.75,3,15.3,63.2,4.0,1,5.7,1
+CUST-50235,2024-09-12,Pro,2-Year,North America,Credit Card,27,162.57,2,28.4,98.0,7.0,0,15.8,0
+CUST-50236,2021-01-01,Basic,Month-to-Month,EMEA,ACH Bank,72,51.73,3,14.7,73.3,9.0,0,3.3,0
+CUST-50237,2026-02-04,Standard,Month-to-Month,LATAM,Credit Card,10,84.4,1,14.1,64.6,5.0,0,5.0,0
+CUST-50238,2026-10-02,Pro,2-Year,North America,Credit Card,2,155.1,1,9.7,83.2,9.0,0,15.7,0
+CUST-50239,2026-04-05,Pro,Month-to-Month,North America,Credit Card,8,208.99,6,13.2,93.8,7.0,0,1.5,0
+CUST-50240,2026-08-03,Pro,2-Year,LATAM,Invoice,4,160.42,1,22.8,77.6,10.0,0,17.3,0
+CUST-50241,2024-09-12,Enterprise,2-Year,APAC,ACH Bank,27,345.55,2,17.9,75.4,8.0,0,13.8,0
+CUST-50242,2025-08-08,Basic,Month-to-Month,APAC,Invoice,16,40.92,4,15.2,66.3,4.0,1,7.7,1
+CUST-50243,2026-02-04,Basic,Month-to-Month,EMEA,Credit Card,10,47.46,4,3.5,66.1,5.0,1,4.3,1
+CUST-50244,2026-07-04,Basic,1-Year,EMEA,Invoice,5,46.38,3,0.5,64.0,6.0,0,12.6,0
+CUST-50245,2026-07-04,Standard,Month-to-Month,LATAM,Credit Card,5,95.27,4,5.0,56.3,3.0,1,7.3,1
+CUST-50246,2025-08-08,Standard,Month-to-Month,APAC,Credit Card,16,77.81,0,9.9,74.4,7.0,1,7.0,0
+CUST-50247,2025-09-07,Basic,Month-to-Month,EMEA,ACH Bank,15,39.83,2,27.9,77.3,9.0,0,1.6,0
+CUST-50248,2024-09-12,Basic,Month-to-Month,EMEA,ACH Bank,27,46.57,7,21.1,90.8,6.0,0,4.3,0
+CUST-50249,2026-09-02,Standard,Month-to-Month,LATAM,Digital Wallet,3,78.94,1,4.7,36.7,9.0,0,6.6,0
+CUST-50250,2026-02-04,Standard,1-Year,APAC,,10,100.31,3,10.8,66.9,5.0,1,11.6,1
+CUST-50251,2022-10-23,Pro,2-Year,EMEA,Invoice,50,168.53,0,12.7,82.7,8.0,0,12.0,0
+CUST-50252,2026-07-04,Standard,Month-to-Month,North America,Credit Card,5,103.36,2,17.7,81.7,8.0,0,1.7,0
+CUST-50253,2026-05-05,Pro,Month-to-Month,North America,ACH Bank,7,147.96,4,19.4,100.0,5.0,1,2.7,0
+CUST-50254,2025-05-10,Standard,Month-to-Month,North America,Invoice,19,110.59,4,5.7,77.3,6.0,0,3.2,0
+CUST-50255,2026-02-04,Standard,2-Year,North America,ACH Bank,10,81.84,1,17.9,100.0,7.0,1,22.7,0
+CUST-50256,2022-06-25,Pro,Month-to-Month,North America,Credit Card,54,162.39,7,18.9,76.6,6.0,0,2.7,0
+CUST-50257,2026-06-04,Basic,1-Year,EMEA,ACH Bank,6,37.75,6,14.5,81.3,6.0,0,7.6,0
+CUST-50258,2025-03-11,Enterprise,Month-to-Month,North America,Credit Card,21,462.11,6,13.0,71.6,5.0,0,5.9,1
+CUST-50259,2025-10-07,Pro,Month-to-Month,North America,Invoice,14,208.68,1,9.2,56.2,10.0,1,6.4,0
+CUST-50260,2024-08-13,Enterprise,Month-to-Month,EMEA,Credit Card,28,446.67,5,12.2,89.6,7.0,0,4.9,0
+CUST-50261,2025-05-10,Basic,2-Year,APAC,Credit Card,19,50.49,2,10.5,83.8,7.0,1,18.2,0
+CUST-50262,2026-07-04,Basic,Month-to-Month,APAC,Invoice,5,47.67,3,14.0,81.0,8.0,2,1.9,0
+CUST-50263,2026-09-02,Standard,Month-to-Month,LATAM,ACH Bank,3,88.06,6,15.2,62.8,5.0,0,1.3,1
+CUST-50264,2022-12-22,Basic,1-Year,EMEA,ACH Bank,48,50.65,1,26.4,100.0,6.0,0,7.8,0
+CUST-50265,2024-02-15,Basic,Month-to-Month,North America,ACH Bank,34,46.59,4,18.2,84.3,6.0,0,0.6,0
+CUST-50266,2026-06-04,Standard,1-Year,APAC,Invoice,6,90.04,1,19.5,92.3,7.0,1,8.7,0
+CUST-50267,2026-01-05,Pro,Month-to-Month,APAC,Digital Wallet,11,193.55,4,10.5,57.0,3.0,1,1.2,1
+CUST-50268,2023-07-20,Enterprise,Month-to-Month,APAC,Digital Wallet,41,422.19,8,31.9,85.0,5.0,0,8.0,1
+CUST-50269,2025-01-10,Basic,1-Year,EMEA,Digital Wallet,23,49.76,1,19.7,96.1,8.0,0,10.4,0
+CUST-50270,2025-10-07,Enterprise,Month-to-Month,North America,Credit Card,14,462.36,4,10.8,76.4,4.0,0,5.8,1
+CUST-50271,2024-06-14,Basic,Month-to-Month,North America,ACH Bank,30,38.33,3,11.1,83.4,5.0,0,2.3,0
+CUST-50272,2026-02-04,Basic,Month-to-Month,LATAM,Invoice,10,45.34,7,13.9,77.0,4.0,2,2.3,0
+CUST-50273,2026-02-04,Pro,1-Year,North America,Credit Card,10,178.18,1,12.8,72.9,6.0,0,11.2,0
+CUST-50274,2026-10-02,Basic,2-Year,EMEA,Invoice,2,42.26,0,25.6,100.0,10.0,3,16.2,0
+CUST-50275,2025-01-10,Enterprise,2-Year,North America,Credit Card,23,465.3,0,15.6,96.0,10.0,1,23.5,0
+CUST-50276,2026-08-03,Basic,Month-to-Month,EMEA,Credit Card,4,52.98,2,28.6,99.1,9.0,1,7.8,0
+CUST-50277,2026-11-01,Basic,1-Year,EMEA,ACH Bank,1,48.99,0,11.1,34.7,8.0,0,10.3,0
+CUST-50278,2024-10-12,Pro,Month-to-Month,North America,Credit Card,26,171.36,5,14.3,87.7,4.0,0,3.7,1
+CUST-50279,2025-11-06,Standard,Month-to-Month,EMEA,Credit Card,13,98.29,1,18.2,100.0,7.0,0,1.3,0
+CUST-50280,2026-09-02,Enterprise,1-Year,North America,Credit Card,3,371.08,0,6.9,45.8,10.0,0,5.5,0
+CUST-50281,2026-11-01,Standard,2-Year,North America,Credit Card,1,93.36,1,4.8,56.8,6.0,0,16.7,0
+CUST-50282,2024-02-15,Basic,1-Year,LATAM,,34,47.28,1,12.1,74.3,8.0,1,8.3,0
+CUST-50283,2026-10-02,Basic,Month-to-Month,APAC,ACH Bank,2,39.0,5,15.9,94.4,,0,5.8,0
+CUST-50284,2025-03-11,Basic,2-Year,North America,Credit Card,21,44.99,0,28.4,100.0,9.0,1,17.5,0
+CUST-50285,2025-02-09,Basic,1-Year,North America,ACH Bank,22,51.73,5,20.0,54.6,5.0,1,9.1,0
+CUST-50286,2026-02-04,Basic,Month-to-Month,North America,Invoice,10,41.82,1,14.5,70.4,5.0,0,4.8,0
+CUST-50287,2026-05-05,Basic,1-Year,North America,Credit Card,7,43.33,2,9.9,50.8,7.0,0,13.6,0
+CUST-50288,2025-11-06,Enterprise,1-Year,North America,Credit Card,13,420.43,2,3.8,62.7,6.0,0,5.8,0
+CUST-50289,2025-04-10,Pro,1-Year,North America,Digital Wallet,20,196.74,1,22.5,94.5,9.0,0,13.2,0
+CUST-50290,2025-06-09,Standard,Month-to-Month,APAC,Credit Card,18,108.51,1,15.8,100.0,8.0,0,3.0,0
+CUST-50291,2025-04-10,Enterprise,Month-to-Month,EMEA,Credit Card,20,419.87,2,11.5,73.5,6.0,0,7.6,0
+CUST-50292,2026-04-05,Standard,1-Year,North America,Credit Card,8,87.07,0,5.4,55.6,8.0,0,14.1,0
+CUST-50293,2026-10-02,Pro,1-Year,LATAM,Credit Card,2,201.48,3,21.3,100.0,7.0,0,8.0,0
+CUST-50294,2025-04-10,Pro,1-Year,APAC,Credit Card,20,196.78,1,17.2,,8.0,1,9.3,0
+CUST-50295,2026-08-03,Standard,2-Year,EMEA,Invoice,4,93.08,0,5.2,67.2,6.0,0,17.1,0
+CUST-50296,2025-08-08,Standard,2-Year,EMEA,,16,104.86,0,12.5,98.7,8.0,0,23.5,0
+CUST-50297,2025-12-06,Enterprise,1-Year,EMEA,ACH Bank,12,431.59,2,9.3,71.1,7.0,1,13.4,0
+CUST-50298,2025-02-09,Standard,1-Year,EMEA,Invoice,22,88.27,1,13.3,,10.0,0,6.3,0
+CUST-50299,2023-10-18,Standard,1-Year,APAC,Credit Card,38,83.98,1,6.6,64.6,7.0,0,8.3,0
+CUST-50300,2021-01-01,Basic,1-Year,APAC,Invoice,72,40.61,4,6.5,84.4,7.0,1,5.9,0
+CUST-50301,2025-09-07,Standard,1-Year,APAC,ACH Bank,15,102.48,3,16.3,75.6,7.0,0,6.3,0
+CUST-50302,2025-06-09,Standard,1-Year,APAC,Credit Card,18,92.91,3,22.3,100.0,9.0,0,9.9,0
+CUST-50303,2024-11-11,Standard,1-Year,APAC,ACH Bank,25,108.87,2,16.3,100.0,6.0,0,9.0,0
+CUST-50304,2026-08-03,Standard,Month-to-Month,North America,Digital Wallet,4,85.45,3,25.7,100.0,6.0,1,7.9,1
+CUST-50305,2025-09-07,Standard,1-Year,APAC,Credit Card,15,96.63,2,9.2,84.2,7.0,0,6.9,0
+CUST-50306,2026-05-05,Standard,Month-to-Month,EMEA,Credit Card,7,101.12,4,8.1,57.1,5.0,0,6.2,0
+CUST-50307,2025-07-09,Pro,Month-to-Month,APAC,Invoice,17,159.64,1,14.2,53.2,5.0,0,2.9,0
+CUST-50308,2021-01-01,Basic,1-Year,LATAM,ACH Bank,72,39.32,3,12.5,92.8,8.0,1,11.2,0
+CUST-50309,2025-12-06,Pro,2-Year,LATAM,Credit Card,12,178.54,2,6.2,77.3,5.0,0,20.5,0
+CUST-50310,2025-05-10,Basic,Month-to-Month,LATAM,Invoice,19,43.96,4,4.1,58.5,6.0,2,1.4,0
+CUST-50311,2026-03-06,Enterprise,Month-to-Month,EMEA,Invoice,9,406.62,2,12.4,62.0,7.0,0,2.1,1
+CUST-50312,2026-03-06,Standard,1-Year,North America,Invoice,9,77.5,1,16.2,93.7,9.0,2,5.9,0
+CUST-50313,2026-10-02,Standard,2-Year,North America,Invoice,2,99.4,2,15.4,100.0,10.0,0,12.3,0
+CUST-50314,2026-11-01,Enterprise,1-Year,LATAM,ACH Bank,1,382.32,2,11.8,65.7,7.0,0,8.8,0
+CUST-50315,2023-02-20,Basic,Month-to-Month,EMEA,Digital Wallet,46,43.89,5,8.4,48.0,7.0,1,7.3,0
+CUST-50316,2026-09-02,Enterprise,Month-to-Month,EMEA,ACH Bank,3,461.66,5,7.3,48.1,5.0,0,2.6,1
+CUST-50317,2026-06-04,Enterprise,2-Year,APAC,Credit Card,6,473.48,4,17.8,78.9,5.0,0,17.4,1
+CUST-50318,2025-06-09,Pro,Month-to-Month,EMEA,Credit Card,18,180.84,0,14.7,100.0,8.0,1,7.0,0
+CUST-50319,2024-09-12,Standard,Month-to-Month,EMEA,Credit Card,27,78.96,5,12.4,84.2,5.0,0,6.9,0
+CUST-50320,2025-03-11,Standard,Month-to-Month,APAC,Credit Card,21,95.77,3,18.1,63.8,4.0,1,1.6,0
+CUST-50321,2023-12-17,Basic,Month-to-Month,APAC,Credit Card,36,47.99,2,11.6,54.5,6.0,2,4.3,0
+CUST-50322,2025-09-07,Basic,1-Year,North America,ACH Bank,15,48.17,1,8.2,74.7,8.0,1,8.8,0
+CUST-50323,2025-11-06,Pro,Month-to-Month,APAC,Digital Wallet,13,147.87,3,13.6,70.6,6.0,2,6.9,0
+CUST-50324,2025-12-06,Enterprise,Month-to-Month,APAC,Invoice,12,400.62,1,11.3,54.1,9.0,0,7.9,0
+CUST-50325,2026-10-02,Standard,1-Year,EMEA,Credit Card,2,112.19,3,7.5,83.3,9.0,0,10.6,0
+CUST-50326,2026-11-01,Basic,Month-to-Month,EMEA,Credit Card,1,40.15,4,12.3,59.5,6.0,0,2.5,1
+CUST-50327,2026-07-04,Pro,Month-to-Month,EMEA,ACH Bank,5,197.48,6,13.9,68.6,3.0,0,2.2,1
+CUST-50328,2026-09-02,Pro,2-Year,North America,ACH Bank,3,157.78,0,16.4,98.1,9.0,0,16.5,0
+CUST-50329,2026-02-04,Standard,Month-to-Month,EMEA,ACH Bank,10,77.8,4,20.1,85.6,6.0,1,5.1,0
+CUST-50330,2026-02-04,Pro,Month-to-Month,LATAM,Digital Wallet,10,206.28,3,17.3,100.0,8.0,0,2.2,1
+CUST-50331,2026-11-01,Basic,1-Year,EMEA,Credit Card,1,48.36,0,16.6,100.0,7.0,0,14.4,0
+CUST-50332,2024-05-15,Basic,Month-to-Month,EMEA,Digital Wallet,31,50.67,2,2.9,33.8,5.0,0,7.2,0
+CUST-50333,2026-08-03,Pro,Month-to-Month,North America,ACH Bank,4,169.56,3,22.4,100.0,9.0,0,4.4,0
+CUST-50334,2026-04-05,Standard,Month-to-Month,EMEA,Digital Wallet,8,80.13,2,25.6,89.1,6.0,0,2.9,0
+CUST-50335,2026-06-04,Standard,2-Year,North America,ACH Bank,6,112.23,2,13.3,70.4,6.0,1,12.1,0
+CUST-50336,2025-12-06,Standard,1-Year,EMEA,ACH Bank,12,99.17,1,9.6,40.2,8.0,1,11.4,0
+CUST-50337,2025-07-09,Enterprise,Month-to-Month,North America,Credit Card,17,393.51,1,22.1,100.0,8.0,0,1.7,0
+CUST-50338,2026-01-05,Pro,Month-to-Month,North America,Invoice,11,150.41,2,18.7,93.7,7.0,0,6.7,0
+CUST-50339,2026-04-05,Enterprise,2-Year,EMEA,Credit Card,8,402.7,1,7.1,55.5,9.0,0,22.1,0
+CUST-50340,2026-09-02,Standard,2-Year,LATAM,Credit Card,3,111.43,1,16.3,88.8,8.0,1,19.5,0
+CUST-50341,2026-04-05,Enterprise,1-Year,EMEA,Credit Card,8,392.96,2,5.0,72.4,7.0,0,8.4,0
+CUST-50342,2026-04-05,Pro,Month-to-Month,North America,ACH Bank,8,189.24,2,13.8,94.3,7.0,0,1.9,0
+CUST-50343,2026-08-03,Basic,Month-to-Month,North America,Digital Wallet,4,39.58,4,12.3,71.2,4.0,0,4.4,0
+CUST-50344,2026-07-04,Basic,Month-to-Month,APAC,ACH Bank,5,45.69,4,20.1,80.8,8.0,0,6.3,0
+CUST-50345,2025-08-08,Basic,2-Year,APAC,Credit Card,16,37.21,3,18.5,78.5,,1,15.7,0
+CUST-50346,2026-05-05,Standard,1-Year,APAC,Invoice,7,99.58,3,5.8,63.1,7.0,1,11.3,0
+CUST-50347,2026-07-04,Basic,Month-to-Month,North America,Credit Card,5,46.5,4,9.6,58.4,6.0,2,4.7,0
+CUST-50348,2026-06-04,Basic,Month-to-Month,LATAM,Invoice,6,40.55,6,5.8,54.6,3.0,0,0.2,1
+CUST-50349,2025-05-10,Standard,Month-to-Month,North America,Invoice,19,75.06,5,13.4,69.8,6.0,1,2.4,0
+CUST-50350,2026-11-01,Basic,Month-to-Month,EMEA,Invoice,1,42.0,0,9.8,40.2,8.0,1,7.4,0
+CUST-50351,2025-10-07,Standard,Month-to-Month,North America,ACH Bank,14,107.32,2,21.0,100.0,8.0,0,2.9,0
+CUST-50352,2026-07-04,Pro,1-Year,North America,Credit Card,5,186.06,3,19.9,100.0,8.0,1,14.1,0
+CUST-50353,2025-04-10,Standard,1-Year,APAC,Digital Wallet,20,103.34,2,9.3,66.8,7.0,2,10.2,0
+CUST-50354,2022-12-22,Basic,Month-to-Month,North America,Credit Card,48,39.52,7,23.9,100.0,5.0,1,2.3,0
+CUST-50355,2026-11-01,Pro,Month-to-Month,APAC,Invoice,1,150.73,1,7.7,69.9,7.0,0,5.4,0
+CUST-50356,2025-07-09,Standard,1-Year,North America,ACH Bank,17,101.23,2,20.0,92.3,7.0,0,12.7,0
+CUST-50357,2026-06-04,Basic,Month-to-Month,North America,Credit Card,6,49.35,6,9.3,55.9,3.0,0,3.3,0
+CUST-50358,2026-03-06,Enterprise,Month-to-Month,EMEA,,9,405.02,1,11.8,90.6,7.0,0,2.4,0
+CUST-50359,2024-12-11,Pro,Month-to-Month,APAC,Digital Wallet,24,161.13,5,2.8,29.4,3.0,1,4.8,1
+CUST-50360,2024-06-14,Standard,1-Year,LATAM,ACH Bank,30,99.89,0,17.0,100.0,10.0,0,5.7,0
+CUST-50361,2023-08-19,Standard,Month-to-Month,LATAM,Credit Card,40,97.07,3,9.2,86.1,5.0,1,4.6,0
+CUST-50362,2026-11-01,Basic,1-Year,North America,Credit Card,1,53.64,2,11.6,58.4,6.0,0,10.9,0
+CUST-50363,2026-10-02,Standard,Month-to-Month,LATAM,Digital Wallet,2,104.78,4,10.5,55.8,6.0,0,7.9,1
+CUST-50364,2025-03-11,Pro,1-Year,LATAM,Credit Card,21,190.22,1,18.5,71.9,9.0,0,5.2,0
+CUST-50365,2026-06-04,Basic,1-Year,LATAM,ACH Bank,6,49.09,2,15.2,88.5,10.0,0,12.1,0
+CUST-50366,2026-10-02,Standard,Month-to-Month,APAC,Credit Card,2,78.61,3,7.6,81.4,4.0,0,3.8,0
+CUST-50367,2025-11-06,Standard,2-Year,APAC,Digital Wallet,13,90.58,1,15.2,86.9,7.0,0,16.1,0
+CUST-50368,2026-02-04,Pro,1-Year,North America,Credit Card,10,203.23,3,15.6,91.6,5.0,0,6.9,0
+CUST-50369,2026-10-02,Pro,Month-to-Month,APAC,Credit Card,2,159.77,2,13.6,55.3,7.0,0,5.9,0
+CUST-50370,2026-09-02,Standard,Month-to-Month,EMEA,ACH Bank,3,77.73,1,13.1,78.2,8.0,1,4.3,1
+CUST-50371,2025-06-09,Standard,Month-to-Month,LATAM,ACH Bank,18,75.99,3,8.4,80.8,7.0,0,1.0,0
+CUST-50372,2024-04-15,Basic,1-Year,APAC,ACH Bank,32,45.5,2,22.9,99.7,8.0,0,13.5,0
+CUST-50373,2026-09-02,Pro,1-Year,APAC,Credit Card,3,164.96,2,9.6,63.7,5.0,0,5.8,0
+CUST-50374,2021-01-01,Basic,Month-to-Month,North America,Credit Card,72,36.99,2,12.9,94.8,7.0,0,1.5,0
+CUST-50375,2026-05-05,Standard,1-Year,North America,Credit Card,7,100.48,4,23.7,97.3,8.0,0,12.1,0
+CUST-50376,2026-11-01,Enterprise,2-Year,APAC,Invoice,1,433.74,2,22.6,100.0,8.0,0,18.8,0
+CUST-50377,2024-10-12,Basic,Month-to-Month,APAC,Digital Wallet,26,38.96,1,14.9,79.9,7.0,0,5.7,0
+CUST-50378,2026-11-01,Pro,Month-to-Month,LATAM,Credit Card,1,206.99,2,8.6,59.6,7.0,0,1.9,0
+CUST-50379,2025-01-10,Pro,2-Year,LATAM,ACH Bank,23,208.19,1,4.0,62.9,6.0,0,19.2,0
+CUST-50380,2025-11-06,Pro,2-Year,North America,Credit Card,13,153.98,2,12.6,71.1,8.0,3,22.8,0
+CUST-50381,2025-09-07,Standard,Month-to-Month,North America,Credit Card,15,105.33,2,14.2,95.6,7.0,3,5.8,0
+CUST-50382,2025-11-06,Pro,1-Year,North America,ACH Bank,13,183.82,2,21.7,100.0,9.0,2,6.8,0
+CUST-50383,2026-10-02,Enterprise,Month-to-Month,North America,Invoice,2,453.62,4,19.0,87.4,6.0,1,0.5,1
+CUST-50384,2025-08-08,Basic,2-Year,North America,ACH Bank,16,46.2,1,16.9,95.0,8.0,2,23.0,0
+CUST-50385,2026-11-01,Basic,Month-to-Month,APAC,Invoice,1,52.82,2,13.6,58.4,7.0,0,7.0,0
+CUST-50386,2026-02-04,Standard,Month-to-Month,North America,Invoice,10,77.56,1,22.5,94.0,10.0,1,4.6,0
+CUST-50387,2021-07-30,Basic,Month-to-Month,North America,Invoice,65,49.22,3,11.6,72.3,6.0,0,1.8,0
+CUST-50388,2025-12-06,Enterprise,Month-to-Month,North America,ACH Bank,12,475.08,3,8.8,71.9,7.0,1,0.8,0
+CUST-50389,2026-05-05,Pro,2-Year,LATAM,Invoice,7,146.25,4,4.6,44.3,5.0,2,22.2,1
+CUST-50390,2025-03-11,Basic,Month-to-Month,North America,,21,43.0,2,17.0,93.3,9.0,0,0.9,0
+CUST-50391,2025-07-09,Standard,Month-to-Month,EMEA,Credit Card,17,78.08,2,4.3,74.6,6.0,2,2.4,0
+CUST-50392,2022-11-22,Standard,1-Year,APAC,ACH Bank,49,76.42,3,13.6,80.7,4.0,2,11.5,0
+CUST-50393,2024-08-13,Enterprise,1-Year,EMEA,Credit Card,28,423.14,3,6.2,81.9,5.0,1,8.5,0
+CUST-50394,2026-06-04,Standard,2-Year,APAC,Credit Card,6,75.18,1,25.3,100.0,7.0,0,13.4,0
+CUST-50395,2026-11-01,Standard,2-Year,APAC,Credit Card,1,88.41,2,13.7,83.6,7.0,1,15.4,0
+CUST-50396,2026-07-04,Standard,1-Year,EMEA,Invoice,5,81.34,2,22.7,80.3,10.0,0,5.8,0
+CUST-50397,2025-12-06,Pro,1-Year,North America,Digital Wallet,12,180.18,0,19.4,84.2,8.0,0,8.9,0
+CUST-50398,2025-12-06,Pro,Month-to-Month,LATAM,Credit Card,12,209.08,3,4.1,92.1,7.0,1,5.0,0
+CUST-50399,2022-02-25,Pro,1-Year,EMEA,Invoice,58,181.55,0,17.4,90.7,7.0,1,11.5,0
+CUST-50400,2025-01-10,Standard,Month-to-Month,EMEA,Invoice,23,96.69,1,4.7,67.4,,0,7.6,0
+CUST-50401,2024-10-12,Basic,Month-to-Month,EMEA,Digital Wallet,26,42.41,3,5.4,60.4,6.0,0,6.2,0
+CUST-50402,2026-04-05,Standard,Month-to-Month,North America,ACH Bank,8,90.2,2,22.2,82.8,7.0,0,3.5,0
+CUST-50403,2025-02-09,Standard,2-Year,North America,ACH Bank,22,83.06,0,1.4,62.3,10.0,0,24.0,0
+CUST-50404,2025-05-10,Pro,Month-to-Month,APAC,Credit Card,19,192.81,2,27.5,79.1,10.0,0,6.2,0
+CUST-50405,2026-05-05,Enterprise,2-Year,EMEA,Credit Card,7,433.19,2,18.7,100.0,8.0,1,13.2,0
+CUST-50406,2026-10-02,Enterprise,1-Year,North America,Invoice,2,380.39,0,15.9,87.4,6.0,0,11.2,0
+CUST-50407,2025-09-07,Pro,1-Year,North America,Invoice,15,177.27,1,5.8,61.4,6.0,0,13.7,0
+CUST-50408,2024-04-15,Enterprise,Month-to-Month,North America,Credit Card,32,419.13,3,15.8,77.3,6.0,0,4.0,0
+CUST-50409,2025-05-10,Pro,Month-to-Month,North America,Credit Card,19,206.48,7,14.2,83.1,2.0,0,2.2,1
+CUST-50410,2026-03-06,Enterprise,2-Year,EMEA,Credit Card,9,339.01,4,23.0,86.4,8.0,0,23.1,0
+CUST-50411,2024-02-15,Standard,1-Year,APAC,ACH Bank,34,105.4,1,15.1,84.1,7.0,0,10.3,0
+CUST-50412,2026-01-05,Basic,1-Year,North America,Digital Wallet,11,52.22,0,5.9,55.6,4.0,0,13.7,0
+CUST-50413,2024-05-15,Pro,1-Year,LATAM,Invoice,31,201.83,2,30.2,87.7,5.0,0,11.5,0
+CUST-50414,2025-04-10,Enterprise,2-Year,North America,Credit Card,20,348.62,2,21.8,74.0,8.0,0,12.7,0
+CUST-50415,2026-01-05,Basic,Month-to-Month,APAC,ACH Bank,11,42.48,3,3.8,31.6,9.0,0,3.5,1
+CUST-50416,2023-03-22,Pro,1-Year,APAC,ACH Bank,45,190.44,2,16.7,90.3,8.0,0,13.9,0
+CUST-50417,2026-03-06,Standard,1-Year,EMEA,Digital Wallet,9,78.66,1,16.9,97.3,7.0,2,13.5,0
+CUST-50418,2026-07-04,Standard,1-Year,APAC,Invoice,5,106.45,2,16.9,83.4,8.0,0,5.7,0
+CUST-50419,2024-12-11,Enterprise,Month-to-Month,LATAM,Credit Card,24,384.45,3,9.3,67.0,7.0,0,7.4,0
+CUST-50420,2026-04-05,Standard,Month-to-Month,LATAM,ACH Bank,8,92.59,3,14.0,80.7,9.0,0,5.6,1
+CUST-50421,2025-08-08,Pro,Month-to-Month,EMEA,Invoice,16,163.32,0,7.6,62.4,8.0,0,6.0,0
+CUST-50422,2026-11-01,Standard,Month-to-Month,North America,ACH Bank,1,89.05,4,9.3,69.4,6.0,0,6.7,0
+CUST-50423,2021-01-01,Enterprise,Month-to-Month,North America,Invoice,72,357.75,3,10.1,83.5,7.0,0,5.5,0
+CUST-50424,2025-03-11,Standard,2-Year,LATAM,Digital Wallet,21,82.41,5,5.9,67.0,4.0,1,22.1,0
+CUST-50425,2024-04-15,Basic,1-Year,North America,Invoice,32,47.55,1,13.0,79.5,8.0,2,10.7,0
+CUST-50426,2021-05-31,Standard,2-Year,APAC,Credit Card,67,87.15,1,1.5,57.0,6.0,1,12.3,0
+CUST-50427,2026-05-05,Standard,Month-to-Month,EMEA,Digital Wallet,7,75.34,4,5.8,44.8,4.0,0,1.6,0
+CUST-50428,2026-08-03,Enterprise,Month-to-Month,LATAM,Invoice,4,445.35,5,20.7,88.7,7.0,2,7.5,0
+CUST-50429,2026-02-04,Standard,Month-to-Month,EMEA,Digital Wallet,10,74.88,3,18.1,95.6,9.0,0,2.6,0
+CUST-50430,2026-11-01,Standard,Month-to-Month,EMEA,Invoice,1,77.45,4,9.0,56.2,6.0,1,2.6,1
+CUST-50431,2026-11-01,Standard,Month-to-Month,North America,ACH Bank,1,111.09,2,16.8,71.8,6.0,0,1.0,0
+CUST-50432,2026-02-04,Pro,2-Year,North America,Credit Card,10,187.59,1,15.5,100.0,8.0,1,13.8,0
+CUST-50433,2022-11-22,Standard,Month-to-Month,LATAM,Credit Card,49,101.56,4,8.7,62.7,5.0,1,6.5,0
+CUST-50434,2026-01-05,Standard,Month-to-Month,EMEA,Digital Wallet,11,88.45,2,21.9,78.4,10.0,1,3.9,0
+CUST-50435,2026-01-05,Pro,2-Year,North America,Credit Card,11,191.1,0,12.2,68.6,10.0,1,20.0,0
+CUST-50436,2026-08-03,Basic,Month-to-Month,EMEA,Digital Wallet,4,52.86,4,11.1,66.0,5.0,0,6.2,1
+CUST-50437,2022-07-25,Basic,Month-to-Month,LATAM,Credit Card,53,48.3,6,13.0,80.8,4.0,0,4.2,0
+CUST-50438,2021-05-31,Pro,2-Year,APAC,Credit Card,67,176.65,2,22.0,100.0,8.0,0,22.9,0
+CUST-50439,2025-10-07,Enterprise,2-Year,EMEA,Credit Card,14,441.29,0,15.7,89.2,5.0,0,12.5,0
+CUST-50440,2024-11-11,Pro,1-Year,EMEA,Digital Wallet,25,168.69,2,20.2,90.9,6.0,0,12.4,0
+CUST-50441,2026-06-04,Pro,1-Year,LATAM,Credit Card,6,190.32,2,9.4,100.0,8.0,0,5.8,0
+CUST-50442,2025-07-09,Enterprise,Month-to-Month,North America,Invoice,17,382.66,3,8.2,52.4,5.0,0,5.7,0
+CUST-50443,2026-05-05,Pro,Month-to-Month,North America,Credit Card,7,200.94,1,13.2,71.6,9.0,1,3.6,0
+CUST-50444,2025-12-06,Pro,Month-to-Month,APAC,Credit Card,12,180.35,2,9.3,73.6,8.0,0,2.0,1
+CUST-50445,2026-01-05,Pro,2-Year,North America,Invoice,11,144.73,1,25.9,100.0,8.0,1,22.0,0
+CUST-50446,2025-07-09,Pro,1-Year,North America,Invoice,17,195.85,4,13.0,85.0,10.0,0,7.6,0
+CUST-50447,2025-08-08,Enterprise,1-Year,EMEA,Credit Card,16,413.89,1,22.1,100.0,7.0,0,13.0,0
+CUST-50448,2026-07-04,Basic,1-Year,North America,Digital Wallet,5,38.68,1,16.0,60.1,8.0,0,7.9,0
+CUST-50449,2025-02-09,Pro,Month-to-Month,North America,ACH Bank,22,155.33,3,13.7,52.2,5.0,0,3.7,1
+CUST-50450,2026-09-02,Standard,1-Year,EMEA,Credit Card,3,82.72,4,17.8,98.0,4.0,1,12.5,0
+CUST-50451,2024-04-15,Basic,Month-to-Month,North America,ACH Bank,32,38.98,5,11.7,52.9,9.0,0,5.5,0
+CUST-50452,2026-03-06,Basic,Month-to-Month,LATAM,Credit Card,9,40.37,5,5.6,,6.0,0,2.2,1
+CUST-50453,2026-10-02,Pro,1-Year,APAC,Digital Wallet,2,142.88,0,22.6,95.1,10.0,0,13.8,0
+CUST-50454,2022-07-25,Standard,Month-to-Month,North America,Credit Card,53,100.28,4,11.6,94.8,8.0,1,7.0,0
+CUST-50455,2026-06-04,Pro,Month-to-Month,EMEA,Digital Wallet,6,188.1,1,11.5,52.1,9.0,1,3.1,0
+CUST-50456,2026-11-01,Standard,Month-to-Month,North America,Invoice,1,95.18,4,6.5,84.3,3.0,0,4.0,1
+CUST-50457,2026-10-02,Enterprise,1-Year,North America,Invoice,2,466.47,0,21.1,87.0,9.0,0,14.1,0
+CUST-50458,2026-06-04,Pro,2-Year,North America,Credit Card,6,169.74,1,7.9,75.6,6.0,0,15.9,0
+CUST-50459,2026-05-05,Basic,2-Year,North America,Credit Card,7,37.04,2,16.1,78.5,7.0,0,16.5,0
+CUST-50460,2022-09-23,Pro,Month-to-Month,North America,ACH Bank,51,152.5,2,7.6,65.4,7.0,1,4.4,0
+CUST-50461,2024-06-14,Pro,Month-to-Month,EMEA,ACH Bank,30,170.03,2,10.4,50.1,6.0,0,3.4,0
+CUST-50462,2026-07-04,Basic,1-Year,North America,ACH Bank,5,52.88,2,8.6,66.0,7.0,0,13.2,0
+CUST-50463,2025-11-06,Standard,Month-to-Month,North America,Invoice,13,93.44,5,12.8,54.3,3.0,1,7.1,1
+CUST-50464,2023-09-18,Basic,Month-to-Month,APAC,Credit Card,39,46.19,3,5.9,67.8,7.0,0,7.4,0
+CUST-50465,2025-08-08,Standard,2-Year,North America,ACH Bank,16,91.28,0,10.1,81.5,7.0,3,13.9,0
+CUST-50466,2023-12-17,Pro,Month-to-Month,North America,Credit Card,36,169.92,3,8.4,65.5,6.0,1,2.3,0
+CUST-50467,2026-04-05,Standard,1-Year,North America,Credit Card,8,95.13,4,10.1,61.5,4.0,0,5.4,0
+CUST-50468,2026-09-02,Pro,2-Year,LATAM,Credit Card,3,191.04,1,9.4,71.9,6.0,0,15.5,0
+CUST-50469,2024-06-14,Enterprise,Month-to-Month,North America,Credit Card,30,393.79,5,18.6,81.8,5.0,1,7.5,1
+CUST-50470,2025-10-07,Pro,Month-to-Month,North America,Invoice,14,168.75,1,13.8,81.8,8.0,0,6.6,0
+CUST-50471,2023-07-20,Basic,Month-to-Month,APAC,Invoice,41,40.93,2,1.0,60.0,7.0,1,1.4,1
+CUST-50472,2023-09-18,Standard,2-Year,LATAM,Credit Card,39,102.43,1,9.5,58.1,10.0,1,23.2,0
+CUST-50473,2026-08-03,Standard,2-Year,North America,Credit Card,4,103.52,0,18.8,100.0,7.0,0,14.9,0
+CUST-50474,2026-07-04,Standard,2-Year,North America,Credit Card,5,90.15,2,19.8,100.0,7.0,1,20.4,0
+CUST-50475,2024-07-14,Enterprise,2-Year,North America,ACH Bank,29,354.91,1,20.6,99.1,10.0,0,21.7,0
+CUST-50476,2022-10-23,Standard,Month-to-Month,APAC,Credit Card,50,89.14,8,7.8,67.1,1.0,1,1.5,0
+CUST-50477,2024-04-15,Pro,Month-to-Month,EMEA,Credit Card,32,157.72,3,14.8,93.3,5.0,0,6.7,0
+CUST-50478,2025-08-08,Standard,2-Year,EMEA,ACH Bank,16,81.46,3,11.5,92.5,10.0,1,13.7,0
+CUST-50479,2025-02-09,Pro,Month-to-Month,LATAM,Credit Card,22,195.0,5,21.2,70.2,5.0,0,7.5,0
+CUST-50480,2026-08-03,Basic,2-Year,EMEA,Digital Wallet,4,43.39,4,13.1,57.8,8.0,0,14.5,0
+CUST-50481,2026-11-01,Standard,1-Year,EMEA,ACH Bank,1,92.46,2,12.8,78.2,6.0,0,10.5,0
+CUST-50482,2025-01-10,Pro,1-Year,APAC,Digital Wallet,23,190.45,3,2.5,47.5,5.0,0,10.6,0
+CUST-50483,2026-02-04,Standard,2-Year,North America,Invoice,10,87.75,0,11.0,79.7,7.0,1,13.3,0
+CUST-50484,2026-11-01,Standard,1-Year,North America,Invoice,1,77.83,2,12.0,,8.0,2,9.2,0
+CUST-50485,2025-04-10,Standard,1-Year,EMEA,Credit Card,20,112.05,2,19.8,100.0,4.0,0,5.4,0
+CUST-50486,2026-10-02,Enterprise,2-Year,North America,Digital Wallet,2,405.79,2,18.7,85.6,6.0,1,17.3,1
+CUST-50487,2025-08-08,Pro,Month-to-Month,EMEA,Invoice,16,186.65,5,11.9,64.7,7.0,0,4.1,0
+CUST-50488,2026-11-01,Pro,2-Year,LATAM,Credit Card,1,143.45,3,4.2,41.8,6.0,0,16.2,0
+CUST-50489,2026-09-02,Enterprise,Month-to-Month,EMEA,ACH Bank,3,333.87,2,19.6,88.1,4.0,0,2.9,0
+CUST-50490,2023-02-20,Standard,Month-to-Month,North America,Invoice,46,91.55,3,11.0,46.3,5.0,0,1.1,0
+CUST-50491,2026-10-02,Enterprise,2-Year,EMEA,Invoice,2,333.02,4,3.5,67.7,9.0,1,19.8,0
+CUST-50492,2024-05-15,Basic,Month-to-Month,North America,Digital Wallet,31,43.33,6,7.2,63.6,5.0,0,3.9,0
+CUST-50493,2026-06-04,Enterprise,Month-to-Month,LATAM,Credit Card,6,350.58,3,2.6,53.1,8.0,1,0.2,1
+CUST-50494,2026-11-01,Pro,1-Year,EMEA,Credit Card,1,149.99,3,5.5,29.6,8.0,0,7.2,0
+CUST-50495,2025-04-10,Standard,2-Year,EMEA,Invoice,20,105.17,2,11.9,85.2,5.0,1,24.0,0
+CUST-50496,2025-02-09,Standard,Month-to-Month,EMEA,Credit Card,22,88.03,3,10.8,100.0,6.0,0,5.2,0
+CUST-50497,2026-04-05,Basic,Month-to-Month,APAC,Credit Card,8,49.35,1,11.7,88.8,10.0,0,3.9,0
+CUST-50498,2025-11-06,Enterprise,Month-to-Month,North America,ACH Bank,13,410.89,2,4.1,65.5,8.0,2,7.0,0
+CUST-50499,2024-10-12,Basic,1-Year,EMEA,Credit Card,26,38.62,1,19.6,,9.0,0,11.3,0
+CUST-50500,2025-08-08,Enterprise,Month-to-Month,EMEA,Credit Card,16,355.99,3,28.7,85.1,6.0,0,2.9,1
+CUST-50501,2025-04-10,Basic,Month-to-Month,North America,Credit Card,20,52.36,4,10.5,,,2,3.9,0
+CUST-50502,2026-08-03,Pro,Month-to-Month,North America,Digital Wallet,4,172.84,2,12.8,69.0,9.0,0,4.7,0
+CUST-50503,2022-03-27,Pro,2-Year,North America,Digital Wallet,57,158.09,3,20.9,98.0,9.0,1,19.0,0
+CUST-50504,2026-11-01,Basic,Month-to-Month,EMEA,Invoice,1,40.28,3,12.6,100.0,6.0,1,3.0,1
+CUST-50505,2026-03-06,Enterprise,Month-to-Month,EMEA,ACH Bank,9,367.42,3,8.6,92.5,6.0,0,0.8,0
+CUST-50506,2024-08-13,Standard,Month-to-Month,APAC,ACH Bank,28,112.31,1,15.7,92.5,9.0,1,1.3,0
+CUST-50507,2026-06-04,Basic,1-Year,APAC,Invoice,6,48.46,2,23.7,78.2,9.0,0,11.7,0
+CUST-50508,2025-12-06,Standard,2-Year,LATAM,Credit Card,12,86.27,0,7.4,44.2,7.0,1,13.5,0
+CUST-50509,2025-02-09,Enterprise,2-Year,EMEA,Credit Card,22,395.57,3,13.9,59.6,9.0,0,14.7,0
+CUST-50510,2024-10-12,Basic,1-Year,APAC,Credit Card,26,38.63,1,16.5,93.8,7.0,0,9.0,0
+CUST-50511,2024-04-15,Pro,1-Year,North America,Credit Card,32,192.33,2,23.4,88.9,6.0,0,7.3,0
+CUST-50512,2026-07-04,Basic,Month-to-Month,North America,ACH Bank,5,42.44,2,14.5,56.2,6.0,0,4.4,0
+CUST-50513,2026-10-02,Pro,1-Year,North America,Credit Card,2,184.17,2,17.5,84.3,7.0,0,6.4,0
+CUST-50514,2026-11-01,Basic,Month-to-Month,North America,Credit Card,1,46.07,4,15.1,48.0,8.0,3,7.9,1
+CUST-50515,2026-09-02,Enterprise,Month-to-Month,North America,Invoice,3,427.74,7,9.8,56.2,3.0,0,1.7,1
+CUST-50516,2026-08-03,Enterprise,Month-to-Month,APAC,Credit Card,4,473.02,1,17.4,99.2,7.0,0,6.8,0
+CUST-50517,2025-05-10,Enterprise,Month-to-Month,North America,Digital Wallet,19,379.33,4,9.2,91.1,6.0,0,5.4,1
+CUST-50518,2021-08-29,Enterprise,Month-to-Month,LATAM,Credit Card,64,439.13,8,6.5,61.2,4.0,0,5.3,1
+CUST-50519,2024-03-16,Standard,1-Year,EMEA,ACH Bank,33,76.17,2,25.5,100.0,8.0,1,7.9,0
+CUST-50520,2025-11-06,Standard,Month-to-Month,LATAM,ACH Bank,13,95.39,3,15.2,68.7,5.0,0,5.8,1
+CUST-50521,2026-09-02,Standard,Month-to-Month,North America,ACH Bank,3,97.13,4,23.2,89.4,6.0,1,5.7,0
+CUST-50522,2025-09-07,Standard,Month-to-Month,EMEA,Credit Card,15,102.34,3,13.3,74.7,6.0,0,1.6,0
+CUST-50523,2026-02-04,Basic,Month-to-Month,EMEA,Invoice,10,49.17,2,19.0,76.8,7.0,2,6.8,0
+CUST-50524,2026-02-04,Enterprise,Month-to-Month,EMEA,Credit Card,10,429.82,5,2.8,74.7,3.0,1,7.5,1
+CUST-50525,2025-05-10,Standard,Month-to-Month,EMEA,Digital Wallet,19,105.93,4,14.9,73.9,6.0,0,2.6,0
+CUST-50526,2026-06-04,Standard,Month-to-Month,EMEA,Digital Wallet,6,95.75,4,9.3,63.0,6.0,0,3.6,0
+CUST-50527,2023-10-18,Enterprise,Month-to-Month,North America,Credit Card,38,443.13,4,19.5,100.0,,0,5.4,0
+CUST-50528,2025-03-11,Standard,1-Year,LATAM,ACH Bank,21,102.98,0,15.9,100.0,7.0,0,6.4,0
+CUST-50529,2026-10-02,Standard,1-Year,North America,Credit Card,2,92.67,1,22.8,85.0,10.0,0,11.1,0
+CUST-50530,2026-05-05,Pro,2-Year,North America,Digital Wallet,7,187.21,3,6.7,88.8,7.0,0,12.6,0
+CUST-50531,2023-01-21,Pro,Month-to-Month,North America,Credit Card,47,148.11,4,14.1,73.1,3.0,0,2.3,0
+CUST-50532,2023-03-22,Standard,2-Year,APAC,Credit Card,45,83.6,3,12.0,94.2,6.0,1,19.5,0
+CUST-50533,2024-07-14,Basic,Month-to-Month,EMEA,ACH Bank,29,39.8,6,13.4,89.2,5.0,1,5.6,0
+CUST-50534,2026-04-05,Pro,Month-to-Month,APAC,ACH Bank,8,143.17,2,16.5,74.2,10.0,0,2.9,0
+CUST-50535,2024-03-16,Basic,1-Year,LATAM,Credit Card,33,43.12,2,7.6,82.4,7.0,0,8.2,0
+CUST-50536,2026-08-03,Standard,1-Year,North America,Digital Wallet,4,97.05,2,12.9,92.4,7.0,2,5.8,0
+CUST-50537,2025-12-06,Pro,Month-to-Month,EMEA,Credit Card,12,175.6,4,22.2,100.0,8.0,0,7.5,0
+CUST-50538,2026-11-01,Pro,Month-to-Month,APAC,ACH Bank,1,208.66,3,17.4,73.2,8.0,1,6.3,0
+CUST-50539,2024-01-16,Standard,Month-to-Month,EMEA,Digital Wallet,35,78.39,2,7.4,69.3,7.0,0,4.0,0
+CUST-50540,2026-01-05,Standard,Month-to-Month,North America,ACH Bank,11,92.44,6,11.7,69.6,6.0,0,7.1,0
+CUST-50541,2025-11-06,Basic,1-Year,LATAM,Digital Wallet,13,49.02,0,16.1,90.0,10.0,0,14.7,0
+CUST-50542,2025-08-08,Pro,Month-to-Month,APAC,Credit Card,16,192.95,4,23.5,86.3,7.0,0,0.7,0
+CUST-50543,2026-06-04,Pro,Month-to-Month,North America,Credit Card,6,206.15,1,15.0,53.6,8.0,0,6.6,0
+CUST-50544,2025-06-09,Pro,Month-to-Month,LATAM,Digital Wallet,18,166.46,3,10.8,75.1,5.0,1,1.0,0
+CUST-50545,2025-12-06,Enterprise,Month-to-Month,APAC,Invoice,12,473.86,2,9.0,75.2,7.0,0,0.5,1
+CUST-50546,2026-11-01,Enterprise,2-Year,North America,Credit Card,1,334.49,3,18.7,85.5,6.0,2,15.2,0
+CUST-50547,2025-09-07,Standard,Month-to-Month,APAC,,15,101.76,5,13.0,56.3,5.0,1,2.5,1
+CUST-50548,2026-05-05,Pro,1-Year,APAC,Credit Card,7,210.26,2,18.4,85.2,10.0,0,10.8,0
+CUST-50549,2024-05-15,Pro,Month-to-Month,North America,Credit Card,31,143.96,2,9.4,48.9,10.0,5,4.3,1
+CUST-50550,2026-01-05,Standard,Month-to-Month,EMEA,Credit Card,11,99.02,4,20.7,86.1,7.0,0,6.7,0
+CUST-50551,2025-03-11,Basic,1-Year,North America,Digital Wallet,21,41.04,4,9.1,80.3,6.0,0,14.5,0
+CUST-50552,2026-04-05,Standard,1-Year,LATAM,Digital Wallet,8,79.4,4,10.9,59.0,7.0,1,14.3,0
+CUST-50553,2024-08-13,Basic,Month-to-Month,APAC,Invoice,28,44.46,2,17.0,100.0,7.0,1,3.7,0
+CUST-50554,2026-09-02,Pro,2-Year,EMEA,Invoice,3,151.05,1,20.3,100.0,8.0,0,16.6,0
+CUST-50555,2026-10-02,Pro,Month-to-Month,APAC,Invoice,2,193.17,3,15.9,78.1,5.0,0,0.7,0
+CUST-50556,2026-11-01,Basic,1-Year,APAC,ACH Bank,1,35.74,0,13.1,73.0,8.0,0,9.1,0
+CUST-50557,2025-07-09,Basic,Month-to-Month,LATAM,Invoice,17,50.38,2,15.2,100.0,8.0,0,5.1,0
+CUST-50558,2023-06-20,Basic,Month-to-Month,LATAM,ACH Bank,42,49.26,1,20.6,86.5,10.0,1,1.2,0
+CUST-50559,2026-10-02,Pro,1-Year,EMEA,Credit Card,2,172.04,4,11.3,98.7,6.0,1,14.1,0
+CUST-50560,2026-06-04,Enterprise,2-Year,North America,Credit Card,6,479.94,2,0.5,60.7,5.0,1,23.1,0
+CUST-50561,2026-11-01,Standard,1-Year,EMEA,ACH Bank,1,98.94,1,7.7,84.9,9.0,0,5.1,0
+CUST-50562,2024-01-16,Basic,Month-to-Month,North America,Credit Card,35,44.85,4,6.8,31.1,6.0,0,0.9,0
+CUST-50563,2026-10-02,Pro,1-Year,EMEA,Invoice,2,165.63,1,15.5,78.9,4.0,0,13.7,0
+CUST-50564,2025-02-09,Standard,1-Year,North America,Credit Card,22,77.94,2,11.9,97.9,10.0,1,9.9,0
+CUST-50565,2026-10-02,Standard,Month-to-Month,EMEA,Invoice,2,78.69,5,9.7,92.1,7.0,0,6.8,0
+CUST-50566,2025-12-06,Standard,Month-to-Month,North America,ACH Bank,12,109.6,1,4.8,52.3,9.0,1,1.5,0
+CUST-50567,2026-10-02,Pro,Month-to-Month,North America,Digital Wallet,2,168.54,1,12.4,85.9,10.0,0,4.8,0
+CUST-50568,2026-06-04,Standard,Month-to-Month,APAC,Credit Card,6,110.05,7,6.9,86.1,1.0,0,3.8,0
+CUST-50569,2026-04-05,Pro,2-Year,EMEA,Credit Card,8,186.85,2,6.9,51.0,9.0,0,17.1,0
+CUST-50570,2023-03-22,Pro,1-Year,EMEA,Digital Wallet,45,177.09,2,2.7,64.3,9.0,0,7.0,0
+CUST-50571,2026-11-01,Pro,1-Year,LATAM,Digital Wallet,1,186.77,0,14.9,87.5,10.0,0,9.0,0
+CUST-50572,2026-01-05,Pro,2-Year,North America,Digital Wallet,11,175.97,1,12.3,59.5,9.0,0,17.1,0
+CUST-50573,2024-06-14,Standard,Month-to-Month,LATAM,Digital Wallet,30,77.64,5,12.2,82.9,5.0,0,3.4,0
+CUST-50574,2025-06-09,Standard,Month-to-Month,EMEA,Invoice,18,95.03,1,4.9,53.3,5.0,1,5.2,1
+CUST-50575,2025-12-06,Standard,Month-to-Month,EMEA,Credit Card,12,80.0,3,13.2,80.3,8.0,1,3.8,0
+CUST-50576,2026-03-06,Basic,1-Year,North America,ACH Bank,9,44.05,1,8.4,52.3,6.0,1,11.3,0
+CUST-50577,2024-07-14,Basic,2-Year,APAC,Credit Card,29,45.5,0,15.2,90.0,8.0,0,18.0,0
+CUST-50578,2026-02-04,Standard,Month-to-Month,EMEA,Credit Card,10,109.15,8,14.4,85.6,5.0,1,1.4,1
+CUST-50579,2026-10-02,Pro,Month-to-Month,APAC,Credit Card,2,202.7,4,8.2,58.0,5.0,0,1.0,0
+CUST-50580,2026-08-03,Pro,2-Year,EMEA,Credit Card,4,189.41,1,8.1,68.0,7.0,0,12.0,0
+CUST-50581,2026-01-05,Standard,Month-to-Month,North America,Credit Card,11,89.97,4,18.2,79.5,7.0,0,8.0,0
+CUST-50582,2026-06-04,Standard,Month-to-Month,EMEA,Digital Wallet,6,110.48,3,23.6,96.2,7.0,0,5.3,0
+CUST-50583,2026-07-04,Pro,Month-to-Month,LATAM,Digital Wallet,5,182.03,3,3.1,73.1,5.0,0,4.6,1
+CUST-50584,2021-01-01,Pro,1-Year,LATAM,Credit Card,72,152.5,1,17.7,89.3,8.0,1,13.1,0
+CUST-50585,2025-04-10,Standard,1-Year,EMEA,Credit Card,20,105.73,1,11.7,,8.0,0,7.2,0
+CUST-50586,2026-05-05,Pro,2-Year,North America,Invoice,7,176.74,3,13.7,70.3,9.0,0,17.8,0
+CUST-50587,2026-06-04,Enterprise,1-Year,LATAM,Credit Card,6,438.89,0,21.2,82.9,10.0,0,8.0,0
+CUST-50588,2026-06-04,Pro,Month-to-Month,EMEA,ACH Bank,6,171.57,1,30.2,100.0,10.0,1,2.7,0
+CUST-50589,2026-06-04,Enterprise,Month-to-Month,APAC,Credit Card,6,333.77,7,17.5,97.6,6.0,0,1.3,1
+CUST-50590,2025-05-10,Basic,2-Year,APAC,Digital Wallet,19,39.05,1,25.9,100.0,9.0,0,13.7,0
+CUST-50591,2026-04-05,Pro,2-Year,North America,Credit Card,8,147.53,1,4.6,70.9,8.0,2,21.1,0
+CUST-50592,2025-12-06,Basic,1-Year,EMEA,Credit Card,12,40.35,0,11.2,72.2,8.0,1,6.1,0
+CUST-50593,2026-08-03,Basic,2-Year,North America,Credit Card,4,46.64,5,15.7,80.4,7.0,0,20.8,0
+CUST-50594,2025-08-08,Standard,Month-to-Month,North America,Digital Wallet,16,82.56,4,9.9,90.0,5.0,0,2.1,0
+CUST-50595,2024-12-11,Basic,Month-to-Month,North America,Credit Card,24,44.26,2,8.4,70.9,8.0,0,3.3,0
+CUST-50596,2026-02-04,Pro,2-Year,North America,Credit Card,10,150.56,1,11.4,85.7,9.0,1,22.5,0
+CUST-50597,2025-02-09,Standard,1-Year,EMEA,Digital Wallet,22,78.97,3,20.9,93.6,7.0,1,10.7,0
+CUST-50598,2025-10-07,Basic,2-Year,North America,Invoice,14,52.12,2,10.6,78.4,7.0,0,13.6,0
+CUST-50599,2026-10-02,Basic,Month-to-Month,LATAM,ACH Bank,2,41.43,3,4.2,52.9,6.0,0,3.1,1
+CUST-50600,2026-03-06,Basic,Month-to-Month,EMEA,Digital Wallet,9,39.93,6,8.3,47.3,3.0,0,7.0,1
+CUST-50601,2025-02-09,Enterprise,2-Year,EMEA,Digital Wallet,22,357.23,2,7.6,58.8,8.0,1,14.4,0
+CUST-50602,2025-11-06,Enterprise,Month-to-Month,EMEA,Credit Card,13,371.12,4,5.0,87.1,5.0,0,5.7,1
+CUST-50603,2025-08-08,Basic,1-Year,North America,Invoice,16,51.31,1,17.3,67.0,6.0,0,8.2,0
+CUST-50604,2023-02-20,Pro,2-Year,EMEA,ACH Bank,46,145.45,2,6.0,85.0,6.0,0,19.9,0
+CUST-50605,2026-02-04,Basic,1-Year,APAC,ACH Bank,10,40.63,3,10.5,70.7,6.0,0,14.1,0
+CUST-50606,2022-05-26,Standard,Month-to-Month,APAC,Credit Card,55,102.67,2,12.5,76.1,5.0,0,6.3,0
+CUST-50607,2026-08-03,Pro,1-Year,North America,ACH Bank,4,182.16,2,12.8,82.0,7.0,0,6.0,0
+CUST-50608,2025-08-08,Basic,2-Year,APAC,Invoice,16,47.08,3,10.9,54.8,7.0,0,18.2,0
+CUST-50609,2025-12-06,Standard,Month-to-Month,EMEA,Credit Card,12,105.29,1,9.2,85.6,7.0,1,0.5,0
+CUST-50610,2026-11-01,Basic,1-Year,EMEA,Invoice,1,38.09,2,5.3,68.6,5.0,3,10.0,0
+CUST-50611,2026-11-01,Basic,Month-to-Month,EMEA,ACH Bank,1,37.09,1,22.4,100.0,9.0,0,5.1,0
+CUST-50612,2026-06-04,Basic,1-Year,North America,ACH Bank,6,50.09,1,10.1,67.9,8.0,0,13.8,0
+CUST-50613,2021-01-01,Standard,2-Year,North America,Invoice,72,106.2,0,17.9,100.0,10.0,3,12.1,0
+CUST-50614,2026-02-04,Standard,Month-to-Month,North America,ACH Bank,10,107.18,2,0.5,55.4,8.0,1,4.3,0
+CUST-50615,2023-12-17,Standard,Month-to-Month,EMEA,Digital Wallet,36,88.1,4,8.7,80.8,5.0,0,7.1,0
+CUST-50616,2026-10-02,Standard,1-Year,LATAM,ACH Bank,2,100.93,1,17.5,59.3,8.0,0,14.6,0
+CUST-50617,2026-11-01,Standard,Month-to-Month,EMEA,Credit Card,1,98.05,4,5.6,59.6,5.0,1,5.1,0
+CUST-50618,2023-02-20,Basic,Month-to-Month,EMEA,Credit Card,46,46.33,3,23.5,88.3,5.0,0,8.0,0
+CUST-50619,2024-06-14,Standard,Month-to-Month,North America,Digital Wallet,30,106.48,5,14.5,87.6,5.0,0,2.8,0
+CUST-50620,2026-09-02,Standard,Month-to-Month,APAC,ACH Bank,3,106.28,3,21.8,99.8,5.0,1,6.7,0
+CUST-50621,2026-06-04,Pro,Month-to-Month,APAC,Invoice,6,140.32,4,12.2,92.8,6.0,0,2.9,1
+CUST-50622,2023-11-17,Enterprise,Month-to-Month,North America,Credit Card,37,410.96,3,7.1,81.3,6.0,1,4.2,0
+CUST-50623,2022-09-23,Standard,1-Year,EMEA,Credit Card,51,106.63,0,24.3,98.3,8.0,0,7.7,0
+CUST-50624,2025-05-10,Enterprise,1-Year,EMEA,,19,422.76,4,5.6,42.2,5.0,0,7.7,0
+CUST-50625,2026-11-01,Enterprise,2-Year,LATAM,ACH Bank,1,367.92,1,17.6,82.5,8.0,0,16.2,0
+CUST-50626,2022-05-26,Basic,Month-to-Month,North America,Invoice,55,37.86,4,16.5,65.1,8.0,1,1.7,0
+CUST-50627,2022-05-26,Standard,Month-to-Month,EMEA,Digital Wallet,55,107.76,3,16.2,69.5,8.0,0,7.1,0
+CUST-50628,2026-11-01,Basic,Month-to-Month,EMEA,ACH Bank,1,51.97,4,13.1,62.9,7.0,0,1.6,1
+CUST-50629,2025-05-10,Pro,1-Year,EMEA,Credit Card,19,195.6,5,13.6,100.0,7.0,0,12.3,0
+CUST-50630,2025-08-08,Pro,1-Year,North America,ACH Bank,16,173.01,3,13.6,67.2,4.0,0,6.5,0
+CUST-50631,2026-04-05,Enterprise,2-Year,LATAM,Credit Card,8,350.0,3,7.5,62.1,7.0,2,22.3,0
+CUST-50632,2024-06-14,Basic,Month-to-Month,APAC,Credit Card,30,36.24,4,13.1,74.8,5.0,0,7.0,0
+CUST-50633,2025-10-07,Standard,1-Year,North America,ACH Bank,14,76.61,1,13.1,99.4,8.0,0,10.4,0
+CUST-50634,2024-01-16,Standard,1-Year,EMEA,Credit Card,35,84.16,4,6.6,49.9,5.0,0,14.1,0
+CUST-50635,2026-11-01,Pro,2-Year,EMEA,Credit Card,1,150.49,2,13.3,94.4,5.0,0,18.4,0
+CUST-50636,2022-01-26,Standard,Month-to-Month,EMEA,Credit Card,59,91.48,2,15.6,86.4,9.0,0,5.4,0
+CUST-50637,2026-10-02,Standard,1-Year,EMEA,Credit Card,2,86.32,0,14.9,57.1,9.0,2,6.6,0
+CUST-50638,2022-09-23,Basic,Month-to-Month,APAC,Credit Card,51,40.59,4,22.1,100.0,7.0,1,6.6,0
+CUST-50639,2025-04-10,Enterprise,1-Year,LATAM,Digital Wallet,20,493.68,0,10.9,83.9,7.0,0,6.6,0
+CUST-50640,2026-07-04,Standard,Month-to-Month,EMEA,Credit Card,5,87.52,2,6.5,61.2,5.0,0,2.4,0
+CUST-50641,2025-02-09,Standard,Month-to-Month,EMEA,ACH Bank,22,87.49,4,6.7,100.0,3.0,0,1.9,0
+CUST-50642,2024-04-15,Basic,1-Year,North America,ACH Bank,32,44.4,2,9.8,60.0,7.0,0,13.6,0
+CUST-50643,2024-05-15,Standard,2-Year,APAC,Credit Card,31,96.12,1,15.9,91.7,9.0,0,18.6,0
+CUST-50644,2026-08-03,Standard,Month-to-Month,LATAM,Digital Wallet,4,90.18,1,11.5,70.3,5.0,0,4.5,1
+CUST-50645,2026-10-02,Basic,1-Year,North America,Credit Card,2,53.65,0,8.9,68.4,10.0,0,12.9,0
+CUST-50646,2024-07-14,Standard,Month-to-Month,North America,Credit Card,29,92.61,3,13.7,96.5,3.0,0,1.5,0
+CUST-50647,2026-07-04,Pro,Month-to-Month,North America,Invoice,5,167.16,6,3.0,38.2,3.0,2,3.2,1
+CUST-50648,2026-02-04,Pro,2-Year,LATAM,ACH Bank,10,161.59,3,24.2,100.0,9.0,0,18.3,0
+CUST-50649,2025-06-09,Standard,Month-to-Month,North America,Credit Card,18,82.7,3,10.4,60.0,5.0,1,5.2,0
+CUST-50650,2025-06-09,Standard,1-Year,APAC,Credit Card,18,108.21,2,20.5,100.0,8.0,0,9.5,0
+CUST-50651,2025-08-08,Standard,1-Year,EMEA,Digital Wallet,16,86.32,3,15.9,83.2,6.0,1,6.2,0
+CUST-50652,2024-05-15,Standard,1-Year,APAC,Credit Card,31,77.92,3,8.1,59.6,6.0,0,6.5,0
+CUST-50653,2024-11-11,Basic,Month-to-Month,APAC,Credit Card,25,42.92,3,15.1,93.9,9.0,0,0.9,0
+CUST-50654,2026-07-04,Basic,Month-to-Month,APAC,Invoice,5,44.89,6,11.8,59.9,2.0,0,2.2,1
+CUST-50655,2026-09-02,Standard,2-Year,APAC,Credit Card,3,95.98,3,4.4,78.6,6.0,0,17.2,0
+CUST-50656,2026-02-04,Basic,Month-to-Month,North America,Credit Card,10,51.98,3,5.8,63.4,4.0,1,2.8,0
+CUST-50657,2025-03-11,Basic,Month-to-Month,APAC,Credit Card,21,53.18,3,12.7,97.4,4.0,1,6.6,0
+CUST-50658,2025-07-09,Pro,1-Year,EMEA,Credit Card,17,148.12,1,15.7,88.5,8.0,0,5.0,0
+CUST-50659,2021-01-01,Enterprise,1-Year,LATAM,ACH Bank,72,426.24,1,10.9,,5.0,1,9.9,0
+CUST-50660,2025-01-10,Basic,2-Year,North America,Digital Wallet,23,51.7,0,9.0,43.4,9.0,0,19.3,0
+CUST-50661,2023-03-22,Standard,1-Year,North America,Credit Card,45,95.55,1,23.6,100.0,9.0,1,8.5,0
+CUST-50662,2025-04-10,Standard,Month-to-Month,North America,Credit Card,20,91.51,6,15.0,97.5,6.0,2,3.0,0
+CUST-50663,2026-09-02,Basic,Month-to-Month,APAC,Credit Card,3,45.7,3,15.8,97.6,8.0,0,0.0,0
+CUST-50664,2026-09-02,Pro,Month-to-Month,LATAM,Digital Wallet,3,173.47,2,12.9,65.2,6.0,1,1.6,1
+CUST-50665,2026-05-05,Pro,Month-to-Month,North America,ACH Bank,7,192.98,2,16.5,100.0,6.0,0,7.1,0
+CUST-50666,2023-11-17,Enterprise,Month-to-Month,EMEA,ACH Bank,37,475.36,5,20.5,92.2,8.0,3,2.1,1
+CUST-50667,2026-01-05,Pro,Month-to-Month,APAC,Credit Card,11,180.83,3,10.5,67.8,7.0,1,0.5,0
+CUST-50668,2024-07-14,Pro,2-Year,North America,Credit Card,29,191.51,1,11.3,50.7,9.0,1,21.8,0
+CUST-50669,2025-05-10,Standard,Month-to-Month,North America,Invoice,19,79.78,2,15.0,82.2,8.0,2,5.2,0
+CUST-50670,2026-05-05,Standard,Month-to-Month,North America,Digital Wallet,7,91.86,1,15.4,100.0,9.0,0,1.5,0
+CUST-50671,2026-03-06,Pro,Month-to-Month,North America,Invoice,9,152.52,4,3.0,75.3,6.0,1,4.6,0
+CUST-50672,2026-08-03,Basic,2-Year,North America,Credit Card,4,38.69,1,10.6,80.1,8.0,0,16.9,0
+CUST-50673,2026-04-05,Basic,2-Year,APAC,ACH Bank,8,51.03,2,14.7,69.8,10.0,0,23.6,0
+CUST-50674,2024-12-11,Basic,Month-to-Month,North America,Digital Wallet,24,49.03,4,21.7,66.5,4.0,0,6.0,1
+CUST-50675,2025-02-09,Standard,2-Year,EMEA,ACH Bank,22,78.75,0,17.4,100.0,8.0,0,21.8,0
+CUST-50676,2025-06-09,Standard,Month-to-Month,APAC,ACH Bank,18,87.35,4,23.0,75.4,8.0,0,4.3,0
+CUST-50677,2026-07-04,Standard,Month-to-Month,EMEA,ACH Bank,5,86.93,1,0.5,40.5,5.0,0,4.4,0
+CUST-50678,2025-01-10,Pro,1-Year,APAC,Invoice,23,186.01,1,6.0,65.3,6.0,0,7.4,0
+CUST-50679,2025-08-08,Pro,1-Year,North America,Credit Card,16,147.54,4,8.9,71.7,6.0,1,8.8,0
+CUST-50680,2025-07-09,Basic,2-Year,North America,Credit Card,17,39.64,4,15.2,72.7,8.0,0,18.8,0
+CUST-50681,2025-10-07,Pro,Month-to-Month,North America,ACH Bank,14,174.53,3,22.6,100.0,8.0,1,6.8,0
+CUST-50682,2024-05-15,Standard,Month-to-Month,North America,Credit Card,31,100.87,1,11.1,87.5,8.0,0,5.7,1
+CUST-50683,2025-02-09,Standard,1-Year,EMEA,Credit Card,22,105.02,2,9.4,46.7,8.0,2,9.8,0
+CUST-50684,2024-11-11,Basic,Month-to-Month,North America,ACH Bank,25,38.7,6,5.3,73.1,4.0,0,4.9,0
+CUST-50685,2025-11-06,Standard,1-Year,LATAM,Credit Card,13,80.18,3,21.4,61.4,6.0,1,12.4,0
+CUST-50686,2026-03-06,Basic,Month-to-Month,EMEA,Credit Card,9,52.81,2,25.0,79.3,6.0,0,6.0,0
+CUST-50687,2026-01-05,Pro,Month-to-Month,North America,ACH Bank,11,173.18,2,9.4,74.4,5.0,0,6.5,0
+CUST-50688,2026-11-01,Standard,1-Year,APAC,ACH Bank,1,87.82,2,9.2,56.5,6.0,0,8.3,0
+CUST-50689,2025-01-10,Enterprise,Month-to-Month,APAC,Invoice,23,413.68,1,13.8,83.5,8.0,0,7.7,0
+CUST-50690,2024-08-13,Basic,Month-to-Month,EMEA,Credit Card,28,52.77,5,18.5,83.0,7.0,0,6.4,0
+CUST-50691,2025-12-06,Standard,1-Year,APAC,Credit Card,12,90.59,1,15.9,93.2,10.0,0,14.0,0
+CUST-50692,2024-11-11,Standard,2-Year,EMEA,Credit Card,25,103.13,1,10.9,87.2,8.0,1,23.1,0
+CUST-50693,2026-06-04,Standard,2-Year,EMEA,Credit Card,6,79.9,1,13.9,77.6,6.0,2,22.8,0
+CUST-50694,2022-05-26,Pro,Month-to-Month,APAC,ACH Bank,55,211.17,3,3.9,48.0,7.0,0,7.9,0
+CUST-50695,2026-10-02,Standard,1-Year,EMEA,Credit Card,2,108.08,5,19.1,100.0,1.0,1,8.1,0
+CUST-50696,2023-10-18,Pro,1-Year,North America,Credit Card,38,157.28,1,18.8,100.0,6.0,2,9.1,0
+CUST-50697,2023-10-18,Basic,Month-to-Month,EMEA,Digital Wallet,38,36.88,1,6.1,61.7,8.0,0,7.9,0
+CUST-50698,2026-09-02,Basic,2-Year,LATAM,Invoice,3,38.92,1,13.0,91.2,9.0,1,13.1,0
+CUST-50699,2026-11-01,Pro,1-Year,EMEA,Credit Card,1,180.55,1,6.7,65.2,5.0,1,6.7,0
+CUST-50700,2024-09-12,Standard,Month-to-Month,North America,Credit Card,27,110.99,4,13.9,80.6,7.0,0,7.5,0
+CUST-50701,2026-11-01,Basic,1-Year,North America,ACH Bank,1,51.31,1,5.3,69.2,9.0,0,6.7,0
+CUST-50702,2026-07-04,Standard,Month-to-Month,North America,Invoice,5,83.62,3,11.6,85.9,5.0,1,5.6,0
+CUST-50703,2026-09-02,Pro,Month-to-Month,EMEA,ACH Bank,3,198.31,2,21.5,93.2,9.0,1,3.2,0
+CUST-50704,2024-02-15,Basic,Month-to-Month,APAC,ACH Bank,34,46.65,3,24.6,63.6,8.0,0,4.0,0
+CUST-50705,2025-11-06,Basic,1-Year,EMEA,Credit Card,13,41.55,2,7.3,68.4,6.0,2,9.8,0
+CUST-50706,2023-11-17,Enterprise,2-Year,APAC,ACH Bank,37,335.57,3,18.4,96.4,7.0,0,17.2,0
+CUST-50707,2024-02-15,Basic,1-Year,EMEA,Credit Card,34,49.93,3,10.3,,7.0,3,5.4,0
+CUST-50708,2025-05-10,Standard,Month-to-Month,APAC,Credit Card,19,98.47,6,16.3,,5.0,1,1.7,1
+CUST-50709,2024-10-12,Standard,2-Year,EMEA,Digital Wallet,26,90.49,1,18.3,94.6,10.0,1,17.5,0
+CUST-50710,2026-01-05,Pro,Month-to-Month,North America,ACH Bank,11,189.32,4,14.8,82.4,7.0,1,7.9,1
+CUST-50711,2026-10-02,Basic,2-Year,North America,Invoice,2,46.42,1,9.0,72.1,9.0,1,19.5,0
+CUST-50712,2026-10-02,Basic,2-Year,North America,Credit Card,2,51.56,0,13.9,90.0,7.0,1,16.3,0
+CUST-50713,2023-09-18,Basic,Month-to-Month,North America,ACH Bank,39,38.95,2,10.3,87.0,7.0,0,1.6,0
+CUST-50714,2021-01-01,Pro,1-Year,North America,Credit Card,72,157.16,0,1.2,66.9,6.0,1,14.0,0
+CUST-50715,2026-10-02,Standard,Month-to-Month,North America,Credit Card,2,77.37,5,9.6,65.8,5.0,1,1.6,1
+CUST-50716,2025-08-08,Basic,Month-to-Month,North America,Credit Card,16,51.71,1,11.9,71.4,6.0,0,5.5,0
+CUST-50717,2026-04-05,Standard,Month-to-Month,North America,Digital Wallet,8,100.19,2,12.9,80.5,7.0,0,3.5,0
+CUST-50718,2026-06-04,Enterprise,Month-to-Month,North America,Credit Card,6,392.19,0,13.7,85.8,9.0,0,1.0,1
+CUST-50719,2026-03-06,Enterprise,Month-to-Month,APAC,Credit Card,9,409.62,4,19.4,100.0,6.0,1,2.7,0
+CUST-50720,2021-01-01,Standard,Month-to-Month,North America,Credit Card,72,111.15,6,8.2,,1.0,0,0.9,0
+CUST-50721,2025-11-06,Basic,1-Year,North America,ACH Bank,13,42.71,1,12.7,97.2,10.0,2,9.3,0
+CUST-50722,2025-06-09,Standard,2-Year,LATAM,Credit Card,18,111.38,3,2.6,58.4,2.0,1,14.2,1
+CUST-50723,2022-01-26,Standard,Month-to-Month,North America,Digital Wallet,59,95.05,4,13.7,55.7,6.0,0,0.1,0
+CUST-50724,2024-02-15,Enterprise,Month-to-Month,LATAM,Invoice,34,368.1,3,14.3,75.9,6.0,1,7.9,0
+CUST-50725,2024-05-15,Basic,Month-to-Month,North America,Digital Wallet,31,36.98,7,19.5,70.6,4.0,0,3.2,1
+CUST-50726,2026-11-01,Standard,1-Year,EMEA,ACH Bank,1,107.98,1,9.8,76.6,7.0,1,11.9,0
+CUST-50727,2026-09-02,Standard,Month-to-Month,North America,Credit Card,3,87.39,3,16.9,64.9,9.0,1,4.5,0
+CUST-50728,2025-09-07,Pro,Month-to-Month,APAC,Credit Card,15,202.85,5,22.7,100.0,5.0,1,1.8,1
+CUST-50729,2025-02-09,Pro,Month-to-Month,APAC,ACH Bank,22,174.95,3,10.6,77.5,6.0,0,4.0,0
+CUST-50730,2026-07-04,Pro,Month-to-Month,APAC,Invoice,5,181.42,3,14.5,69.3,5.0,0,6.0,0
+CUST-50731,2026-04-05,Standard,Month-to-Month,North America,Credit Card,8,78.07,2,13.9,76.2,8.0,0,3.9,0
+CUST-50732,2024-11-11,Standard,Month-to-Month,North America,Credit Card,25,90.46,3,10.0,84.5,5.0,1,3.6,0
+CUST-50733,2026-10-02,Standard,Month-to-Month,EMEA,ACH Bank,2,74.99,1,11.8,83.2,9.0,0,1.4,0
+CUST-50734,2024-08-13,Pro,2-Year,APAC,Digital Wallet,28,183.95,1,7.7,74.3,7.0,0,17.3,0
+CUST-50735,2026-03-06,Standard,Month-to-Month,EMEA,Credit Card,9,110.69,4,18.1,100.0,8.0,1,6.7,0
+CUST-50736,2022-10-23,Standard,1-Year,LATAM,ACH Bank,50,86.32,2,16.6,,8.0,0,10.4,0
+CUST-50737,2026-06-04,Pro,Month-to-Month,APAC,Digital Wallet,6,141.72,2,23.3,92.4,6.0,2,4.1,0
+CUST-50738,2022-04-26,Pro,2-Year,North America,Credit Card,56,165.34,1,13.9,70.9,8.0,1,19.1,0
+CUST-50739,2023-05-21,Standard,1-Year,EMEA,Digital Wallet,43,108.3,0,10.0,78.8,7.0,1,6.3,0
+CUST-50740,2026-11-01,Basic,Month-to-Month,APAC,ACH Bank,1,37.7,0,0.5,41.1,4.0,1,1.0,1
+CUST-50741,2025-07-09,Basic,2-Year,LATAM,Credit Card,17,45.71,1,12.2,80.6,,0,15.8,0
+CUST-50742,2021-01-01,Pro,Month-to-Month,LATAM,ACH Bank,72,166.29,5,25.2,72.9,6.0,0,7.4,0
+CUST-50743,2024-07-14,Basic,Month-to-Month,North America,ACH Bank,29,49.45,5,17.1,98.3,,0,1.3,0
+CUST-50744,2026-09-02,Standard,Month-to-Month,EMEA,Credit Card,3,78.69,3,11.5,60.8,9.0,1,5.0,0
+CUST-50745,2024-01-16,Standard,1-Year,APAC,Credit Card,35,78.53,1,10.4,79.9,6.0,1,8.2,0
+CUST-50746,2026-11-01,Basic,2-Year,North America,ACH Bank,1,41.38,1,16.9,74.0,10.0,1,17.7,0
+CUST-50747,2026-11-01,Standard,Month-to-Month,APAC,Credit Card,1,91.38,3,11.5,84.5,6.0,0,3.9,0
+CUST-50748,2026-01-05,Standard,1-Year,LATAM,Credit Card,11,93.53,0,19.9,88.9,10.0,0,9.2,0
+CUST-50749,2026-04-05,Standard,1-Year,APAC,ACH Bank,8,111.54,2,13.1,74.2,7.0,1,5.5,0
+CUST-50750,2025-09-07,Pro,1-Year,LATAM,Invoice,15,182.37,0,12.0,77.5,8.0,0,13.6,0
+CUST-50751,2021-12-27,Enterprise,Month-to-Month,APAC,ACH Bank,60,417.72,4,0.5,60.6,6.0,0,5.5,0
+CUST-50752,2025-12-06,Basic,Month-to-Month,North America,ACH Bank,12,41.76,3,7.9,82.4,3.0,0,1.0,0
+CUST-50753,2026-05-05,Standard,1-Year,North America,Credit Card,7,86.16,0,17.0,100.0,8.0,1,14.5,0
+CUST-50754,2026-04-05,Standard,Month-to-Month,EMEA,Credit Card,8,112.25,2,23.7,100.0,9.0,0,2.0,0
+CUST-50755,2026-11-01,Pro,Month-to-Month,North America,Credit Card,1,159.78,3,10.0,67.5,7.0,0,2.9,0
+CUST-50756,2021-09-28,Standard,2-Year,APAC,Invoice,63,78.01,0,12.8,72.3,6.0,0,23.0,0
+CUST-50757,2026-08-03,Standard,2-Year,LATAM,ACH Bank,4,103.37,1,18.4,93.8,10.0,0,14.3,0
+CUST-50758,2021-12-27,Pro,Month-to-Month,North America,Invoice,60,146.4,2,16.7,88.4,6.0,1,4.6,0
+CUST-50759,2024-06-14,Pro,2-Year,LATAM,Invoice,30,158.42,3,18.1,79.0,6.0,4,19.0,0
+CUST-50760,2026-10-02,Pro,2-Year,North America,Credit Card,2,156.41,1,14.8,62.4,8.0,1,19.3,0
+CUST-50761,2025-06-09,Standard,2-Year,EMEA,Credit Card,18,84.64,3,14.4,71.6,6.0,0,19.0,0
+CUST-50762,2025-05-10,Standard,1-Year,EMEA,Digital Wallet,19,82.53,1,23.1,100.0,9.0,0,7.7,0
+CUST-50763,2024-03-16,Basic,1-Year,LATAM,ACH Bank,33,49.62,1,25.9,100.0,8.0,0,6.9,0
+CUST-50764,2026-06-04,Pro,1-Year,APAC,Credit Card,6,150.77,2,15.3,75.0,5.0,0,14.8,0
+CUST-50765,2026-11-01,Pro,Month-to-Month,North America,Credit Card,1,169.59,2,9.8,67.1,9.0,0,3.5,0
+CUST-50766,2026-01-05,Standard,2-Year,EMEA,ACH Bank,11,92.88,1,24.9,100.0,9.0,0,21.9,0
+CUST-50767,2026-06-04,Standard,2-Year,APAC,Credit Card,6,100.45,0,19.5,85.4,10.0,0,18.2,0
+CUST-50768,2025-03-11,Basic,Month-to-Month,APAC,Credit Card,21,39.12,3,7.5,55.6,4.0,1,3.5,0
+CUST-50769,2026-08-03,Basic,2-Year,EMEA,Invoice,4,46.25,1,8.6,82.3,8.0,0,15.0,0
+CUST-50770,2023-04-21,Basic,1-Year,LATAM,Credit Card,44,42.29,1,23.3,93.7,5.0,1,5.8,0
+CUST-50771,2025-12-06,Pro,1-Year,EMEA,ACH Bank,12,156.83,0,11.3,65.7,10.0,0,9.2,0
+CUST-50772,2024-04-15,Pro,2-Year,North America,ACH Bank,32,143.38,6,4.9,48.8,5.0,1,14.5,0
+CUST-50773,2025-01-10,Basic,Month-to-Month,North America,ACH Bank,23,53.15,1,23.1,,8.0,1,4.4,0
+CUST-50774,2026-10-02,Enterprise,Month-to-Month,EMEA,Invoice,2,376.06,5,18.6,86.6,3.0,0,4.9,1
+CUST-50775,2026-09-02,Standard,1-Year,EMEA,ACH Bank,3,89.49,3,24.3,85.4,9.0,0,13.1,0
+CUST-50776,2024-12-11,Enterprise,1-Year,EMEA,ACH Bank,24,336.78,2,18.9,87.1,8.0,0,13.7,0
+CUST-50777,2025-09-07,Enterprise,Month-to-Month,North America,Digital Wallet,15,453.74,3,5.0,44.5,6.0,1,2.6,1
+CUST-50778,2026-09-02,Pro,Month-to-Month,EMEA,ACH Bank,3,170.3,4,12.8,89.4,6.0,1,0.5,1
+CUST-50779,2025-12-06,Standard,Month-to-Month,LATAM,Invoice,12,105.51,4,16.9,94.6,,1,7.5,0
+CUST-50780,2025-12-06,Basic,2-Year,EMEA,Invoice,12,44.57,4,9.9,91.9,4.0,2,15.8,0
+CUST-50781,2026-04-05,Standard,2-Year,LATAM,Credit Card,8,77.09,0,6.6,62.6,8.0,0,18.2,0
+CUST-50782,2026-06-04,Standard,Month-to-Month,APAC,ACH Bank,6,108.76,2,10.7,77.9,5.0,0,1.6,0
+CUST-50783,2026-03-06,Basic,Month-to-Month,EMEA,Digital Wallet,9,46.21,4,18.9,72.1,7.0,0,3.4,0
+CUST-50784,2024-01-16,Pro,Month-to-Month,EMEA,ACH Bank,35,155.17,5,16.2,82.2,7.0,0,2.7,0
+CUST-50785,2025-12-06,Basic,Month-to-Month,APAC,Invoice,12,47.08,1,15.5,86.5,7.0,1,3.2,0
+CUST-50786,2025-02-09,Pro,2-Year,LATAM,Digital Wallet,22,152.2,2,3.2,48.3,5.0,0,19.4,0
+CUST-50787,2024-09-12,Basic,Month-to-Month,EMEA,Credit Card,27,50.66,3,2.4,44.9,7.0,0,0.8,0
+CUST-50788,2026-03-06,Standard,1-Year,LATAM,Digital Wallet,9,102.37,5,0.5,53.9,3.0,0,6.1,0
+CUST-50789,2023-05-21,Standard,Month-to-Month,North America,Digital Wallet,43,90.1,4,16.3,81.8,5.0,0,4.2,0
+CUST-50790,2025-02-09,Standard,1-Year,North America,Invoice,22,101.89,4,27.2,91.9,7.0,1,5.3,0
+CUST-50791,2024-12-11,Standard,Month-to-Month,APAC,ACH Bank,24,99.46,5,12.8,84.8,6.0,1,3.8,0
+CUST-50792,2026-07-04,Standard,Month-to-Month,North America,ACH Bank,5,84.26,3,13.0,92.5,8.0,0,0.9,0
+CUST-50793,2026-11-01,Basic,1-Year,EMEA,Credit Card,1,41.35,2,3.3,61.3,7.0,0,6.5,0
+CUST-50794,2025-12-06,Basic,Month-to-Month,North America,Credit Card,12,47.5,3,14.1,91.4,6.0,0,2.2,0
+CUST-50795,2026-11-01,Pro,Month-to-Month,APAC,Invoice,1,195.94,0,11.6,54.1,9.0,0,3.6,0
+CUST-50796,2026-09-02,Standard,2-Year,North America,Invoice,3,102.01,3,24.5,100.0,6.0,0,13.6,0
+CUST-50797,2023-12-17,Pro,1-Year,North America,ACH Bank,36,173.8,3,11.8,62.4,5.0,0,12.6,1
+CUST-50798,2026-10-02,Basic,Month-to-Month,LATAM,ACH Bank,2,52.33,3,15.7,73.7,9.0,0,5.4,1
+CUST-50799,2025-11-06,Basic,Month-to-Month,North America,Credit Card,13,49.76,2,8.6,62.6,6.0,0,7.6,1
+CUST-50800,2026-08-03,Basic,Month-to-Month,APAC,Credit Card,4,35.79,2,23.5,93.8,8.0,0,1.4,0
+CUST-50801,2025-01-10,Pro,2-Year,North America,Digital Wallet,23,183.33,3,22.7,74.5,10.0,1,13.4,0
+CUST-50802,2025-12-06,Pro,2-Year,EMEA,Credit Card,12,205.43,1,15.1,97.2,7.0,0,18.7,0
+CUST-50803,2026-08-03,Pro,Month-to-Month,North America,Credit Card,4,169.36,2,7.5,73.0,8.0,0,5.5,0
+CUST-50804,2025-08-08,Enterprise,Month-to-Month,APAC,Invoice,16,396.84,3,17.2,81.5,6.0,3,6.4,0
+CUST-50805,2026-09-02,Enterprise,1-Year,LATAM,Credit Card,3,342.06,0,16.4,95.1,9.0,2,8.9,0
+CUST-50806,2025-11-06,Pro,2-Year,North America,Credit Card,13,144.61,2,23.9,93.0,10.0,0,20.8,0
+CUST-50807,2026-03-06,Standard,Month-to-Month,North America,Credit Card,9,83.68,5,0.5,53.5,2.0,0,2.0,1
+CUST-50808,2021-01-01,Pro,Month-to-Month,North America,ACH Bank,72,205.38,5,6.8,75.7,6.0,0,5.3,0
+CUST-50809,2026-11-01,Standard,Month-to-Month,APAC,Credit Card,1,93.03,2,16.7,87.2,7.0,0,7.4,0
+CUST-50810,2022-09-23,Pro,2-Year,EMEA,Credit Card,51,177.29,2,22.4,90.6,8.0,0,17.8,0
+CUST-50811,2026-11-01,Basic,Month-to-Month,North America,Digital Wallet,1,51.11,3,17.6,89.4,9.0,2,1.0,1
+CUST-50812,2026-10-02,Standard,Month-to-Month,APAC,ACH Bank,2,78.98,3,18.0,91.6,6.0,0,3.8,0
+CUST-50813,2026-05-05,Standard,Month-to-Month,APAC,Invoice,7,100.45,2,13.6,88.2,10.0,0,4.1,0
+CUST-50814,2024-12-11,Standard,Month-to-Month,North America,Credit Card,24,100.22,3,19.6,100.0,10.0,0,2.9,0
+CUST-50815,2025-06-09,Standard,Month-to-Month,North America,ACH Bank,18,95.53,5,23.9,63.1,6.0,0,6.9,0
+CUST-50816,2023-12-17,Standard,1-Year,North America,ACH Bank,36,96.02,2,20.3,69.0,8.0,0,14.6,0
+CUST-50817,2026-10-02,Standard,Month-to-Month,APAC,Credit Card,2,89.3,2,16.3,86.4,9.0,1,1.6,0
+CUST-50818,2023-12-17,Enterprise,Month-to-Month,North America,ACH Bank,36,423.04,3,2.7,68.3,5.0,0,4.3,1
+CUST-50819,2026-09-02,Basic,Month-to-Month,APAC,ACH Bank,3,50.73,2,6.5,66.7,8.0,0,6.1,0
+CUST-50820,2026-04-05,Basic,1-Year,LATAM,Credit Card,8,44.04,2,8.2,69.6,7.0,0,9.8,0
+CUST-50821,2024-05-15,Pro,Month-to-Month,EMEA,Digital Wallet,31,185.41,4,3.4,49.6,8.0,0,2.8,0
+CUST-50822,2026-08-03,Basic,1-Year,EMEA,Digital Wallet,4,50.32,0,10.2,71.4,10.0,0,14.1,0
+CUST-50823,2025-09-07,Standard,Month-to-Month,North America,ACH Bank,15,105.11,1,21.9,75.4,7.0,0,4.4,0
+CUST-50824,2026-11-01,Basic,Month-to-Month,North America,Credit Card,1,38.75,4,15.3,87.0,7.0,0,3.8,0
+CUST-50825,2022-03-27,Standard,2-Year,North America,Invoice,57,74.94,1,9.1,54.8,9.0,1,22.9,0
+CUST-50826,2023-04-21,Standard,Month-to-Month,EMEA,Credit Card,44,78.8,2,18.5,90.5,8.0,1,6.9,0
+CUST-50827,2026-11-01,Enterprise,2-Year,North America,ACH Bank,1,378.67,6,25.2,100.0,7.0,0,12.5,0
+CUST-50828,2024-02-15,Pro,2-Year,North America,ACH Bank,34,140.98,1,10.5,82.1,9.0,0,18.9,0
+CUST-50829,2026-10-02,Standard,1-Year,EMEA,Credit Card,2,96.15,4,29.5,94.2,6.0,2,7.0,0
+CUST-50830,2026-01-05,Standard,2-Year,North America,Credit Card,11,76.47,0,14.1,90.5,6.0,0,21.9,0
+CUST-50831,2025-02-09,Standard,1-Year,North America,Invoice,22,100.01,2,21.4,100.0,7.0,1,11.7,0
+CUST-50832,2026-01-05,Enterprise,Month-to-Month,LATAM,Digital Wallet,11,483.31,4,25.5,86.8,10.0,2,4.8,1
+CUST-50833,2026-11-01,Basic,1-Year,LATAM,Digital Wallet,1,53.22,3,17.2,69.1,5.0,0,13.7,1
+CUST-50834,2026-11-01,Pro,Month-to-Month,EMEA,Credit Card,1,170.75,1,15.1,96.0,7.0,1,3.9,0
+CUST-50835,2025-07-09,Basic,Month-to-Month,North America,Credit Card,17,50.66,7,16.1,83.3,4.0,1,4.0,0
+CUST-50836,2026-11-01,Standard,Month-to-Month,North America,Credit Card,1,98.71,3,12.9,75.5,5.0,0,1.9,0
+CUST-50837,2026-08-03,Basic,1-Year,North America,ACH Bank,4,51.14,3,13.3,72.5,7.0,1,12.5,0
+CUST-50838,2026-08-03,Standard,Month-to-Month,North America,Credit Card,4,81.86,3,5.3,46.5,2.0,0,1.1,1
+CUST-50839,2025-07-09,Basic,Month-to-Month,APAC,ACH Bank,17,47.95,3,0.5,37.8,6.0,0,3.1,0
+CUST-50840,2025-11-06,Standard,Month-to-Month,North America,ACH Bank,13,76.34,3,6.3,74.0,7.0,0,2.6,0
+CUST-50841,2025-09-07,Basic,Month-to-Month,North America,ACH Bank,15,52.22,3,14.7,72.0,7.0,0,1.0,0
+CUST-50842,2026-05-05,Basic,Month-to-Month,North America,Invoice,7,35.98,2,8.1,52.2,6.0,1,6.4,1
+CUST-50843,2026-02-04,Pro,Month-to-Month,EMEA,ACH Bank,10,201.24,2,19.2,88.2,7.0,0,2.3,0
+CUST-50844,2025-12-06,Standard,Month-to-Month,EMEA,Digital Wallet,12,85.75,2,20.1,95.9,9.0,0,7.9,0
+CUST-50845,2025-07-09,Standard,1-Year,North America,ACH Bank,17,93.47,1,13.0,76.2,5.0,0,8.4,0
+CUST-50846,2026-09-02,Pro,1-Year,APAC,Invoice,3,184.31,2,13.3,55.9,6.0,1,9.5,0
+CUST-50847,2026-06-04,Standard,1-Year,EMEA,ACH Bank,6,89.87,3,14.8,73.9,6.0,1,11.2,0
+CUST-50848,2024-12-11,Basic,1-Year,LATAM,Credit Card,24,47.66,0,22.7,100.0,10.0,0,10.6,0
+CUST-50849,2025-05-10,Enterprise,Month-to-Month,North America,ACH Bank,19,402.7,1,8.1,66.1,9.0,0,7.5,0
+CUST-50850,2025-03-11,Standard,2-Year,North America,Invoice,21,110.08,2,18.1,83.9,5.0,0,23.9,0
+CUST-50851,2025-08-08,Basic,Month-to-Month,EMEA,Credit Card,16,51.25,2,14.8,98.4,7.0,0,7.9,0
+CUST-50852,2026-10-02,Basic,Month-to-Month,EMEA,Credit Card,2,45.92,0,6.7,77.1,8.0,0,1.3,0
+CUST-50853,2022-09-23,Standard,2-Year,North America,Invoice,51,79.49,5,11.5,66.4,4.0,0,18.5,0
+CUST-50854,2025-02-09,Basic,1-Year,North America,ACH Bank,22,47.84,3,2.1,61.2,5.0,1,9.1,0
+CUST-50855,2026-09-02,Standard,1-Year,EMEA,Credit Card,3,103.96,2,10.1,65.9,8.0,1,6.8,0
+CUST-50856,2025-12-06,Enterprise,1-Year,LATAM,Credit Card,12,430.04,0,12.3,92.1,7.0,2,8.4,0
+CUST-50857,2023-10-18,Standard,Month-to-Month,EMEA,Digital Wallet,38,98.03,3,10.4,83.6,7.0,1,5.7,1
+CUST-50858,2026-05-05,Basic,1-Year,APAC,Digital Wallet,7,35.86,4,17.3,88.8,5.0,1,6.5,0
+CUST-50859,2026-05-05,Basic,1-Year,EMEA,Credit Card,7,37.09,0,1.4,43.6,7.0,1,12.2,0
+CUST-50860,2026-11-01,Standard,Month-to-Month,LATAM,Credit Card,1,94.46,5,8.1,80.6,5.0,0,5.2,0
+CUST-50861,2026-11-01,Pro,1-Year,EMEA,Invoice,1,157.86,5,9.7,64.9,2.0,0,7.5,0
+CUST-50862,2023-09-18,Pro,1-Year,North America,Credit Card,39,145.53,2,7.4,79.9,7.0,1,5.8,0
+CUST-50863,2026-06-04,Standard,Month-to-Month,EMEA,ACH Bank,6,86.82,1,7.8,88.5,6.0,0,6.2,1
+CUST-50864,2026-10-02,Standard,2-Year,LATAM,Credit Card,2,85.68,0,17.4,77.6,7.0,2,12.6,0
+CUST-50865,2026-07-04,Standard,Month-to-Month,APAC,Credit Card,5,89.43,3,7.4,86.3,7.0,0,4.8,0
+CUST-50866,2025-04-10,Pro,Month-to-Month,EMEA,Credit Card,20,198.21,4,11.4,63.2,4.0,1,6.3,1
+CUST-50867,2026-05-05,Basic,2-Year,North America,ACH Bank,7,36.65,1,21.9,91.3,10.0,0,21.5,0
+CUST-50868,2024-11-11,Standard,1-Year,EMEA,Credit Card,25,77.64,0,25.5,90.5,10.0,2,7.5,0
+CUST-50869,2025-12-06,Standard,1-Year,North America,Credit Card,12,80.84,2,22.8,70.1,7.0,0,5.9,0
+CUST-50870,2023-08-19,Enterprise,1-Year,North America,Credit Card,40,353.74,0,26.3,87.2,10.0,0,5.6,0
+CUST-50871,2026-11-01,Standard,Month-to-Month,EMEA,Credit Card,1,105.82,1,12.0,68.6,8.0,1,1.2,0
+CUST-50872,2026-01-05,Basic,1-Year,North America,ACH Bank,11,38.96,0,20.1,100.0,9.0,0,14.7,0
+CUST-50873,2026-09-02,Pro,2-Year,APAC,Credit Card,3,164.87,2,16.9,100.0,8.0,1,17.3,0
+CUST-50874,2026-10-02,Standard,Month-to-Month,APAC,Credit Card,2,92.98,1,23.7,86.7,7.0,1,3.5,0
+CUST-50875,2026-05-05,Standard,Month-to-Month,North America,Credit Card,7,105.26,6,16.5,84.1,4.0,3,7.6,1
+CUST-50876,2026-04-05,Standard,1-Year,EMEA,ACH Bank,8,97.24,3,5.3,54.7,6.0,0,5.1,0
+CUST-50877,2026-08-03,Basic,1-Year,EMEA,ACH Bank,4,43.28,2,7.0,72.9,7.0,0,12.5,0
+CUST-50878,2026-06-04,Standard,Month-to-Month,LATAM,ACH Bank,6,90.91,1,17.8,97.2,8.0,1,2.4,0
+CUST-50879,2026-10-02,Standard,1-Year,EMEA,ACH Bank,2,78.99,1,0.5,40.8,7.0,1,13.7,1
+CUST-50880,2024-06-14,Standard,1-Year,North America,Credit Card,30,91.6,2,10.3,83.7,7.0,1,8.4,0
+CUST-50881,2026-11-01,Standard,Month-to-Month,North America,Credit Card,1,103.18,3,7.2,54.3,7.0,0,5.3,0
+CUST-50882,2026-07-04,Basic,Month-to-Month,EMEA,Credit Card,5,47.31,3,18.4,91.6,9.0,0,6.3,0
+CUST-50883,2026-01-05,Pro,Month-to-Month,EMEA,Credit Card,11,157.17,2,18.4,79.8,7.0,0,5.3,0
+CUST-50884,2025-08-08,Pro,1-Year,APAC,ACH Bank,16,149.78,5,2.4,60.0,4.0,0,5.8,0
+CUST-50885,2024-03-16,Standard,1-Year,North America,ACH Bank,33,111.97,4,18.8,86.5,4.0,0,12.7,0
+CUST-50886,2025-06-09,Pro,1-Year,APAC,Credit Card,18,192.32,1,12.8,85.5,10.0,3,8.6,0
+CUST-50887,2026-09-02,Enterprise,Month-to-Month,North America,Digital Wallet,3,378.72,4,20.4,100.0,,1,1.2,1
+CUST-50888,2026-07-04,Basic,Month-to-Month,LATAM,Credit Card,5,46.31,4,16.2,86.1,8.0,0,7.5,0
+CUST-50889,2026-09-02,Basic,Month-to-Month,APAC,Invoice,3,48.84,5,23.9,100.0,5.0,2,3.6,0
+CUST-50890,2026-11-01,Basic,Month-to-Month,North America,ACH Bank,1,46.01,4,23.0,75.9,7.0,2,0.4,0
+CUST-50891,2024-11-11,Standard,Month-to-Month,North America,Credit Card,25,76.75,1,13.0,80.5,8.0,1,0.5,0
+CUST-50892,2025-01-10,Basic,Month-to-Month,North America,Invoice,23,49.45,2,13.4,80.6,7.0,0,1.7,0
+CUST-50893,2024-02-15,Pro,Month-to-Month,North America,ACH Bank,34,144.69,2,7.9,56.1,8.0,0,2.2,0
+CUST-50894,2024-02-15,Basic,Month-to-Month,EMEA,Credit Card,34,35.78,7,14.0,80.0,6.0,0,6.8,0
+CUST-50895,2026-11-01,Basic,Month-to-Month,North America,Digital Wallet,1,41.23,1,12.3,37.6,7.0,1,6.5,1
+CUST-50896,2026-10-02,Enterprise,Month-to-Month,EMEA,Credit Card,2,344.64,5,8.2,65.3,6.0,0,2.3,1
+CUST-50897,2024-02-15,Standard,2-Year,APAC,Credit Card,34,81.4,1,13.1,57.4,8.0,0,15.2,0
+CUST-50898,2025-10-07,Standard,1-Year,North America,ACH Bank,14,79.76,4,12.5,73.3,5.0,0,11.9,1
+CUST-50899,2026-06-04,Standard,Month-to-Month,EMEA,Invoice,6,77.23,3,7.5,84.6,7.0,0,5.0,0
+CUST-50900,2026-10-02,Pro,Month-to-Month,North America,Invoice,2,161.58,2,12.2,88.6,6.0,0,5.3,0
+CUST-50901,2026-10-02,Enterprise,Month-to-Month,EMEA,Credit Card,2,346.73,4,15.4,73.5,6.0,1,3.0,1
+CUST-50902,2026-10-02,Standard,Month-to-Month,North America,ACH Bank,2,92.83,2,18.3,84.9,7.0,0,1.9,0
+CUST-50903,2026-11-01,Standard,Month-to-Month,EMEA,ACH Bank,1,105.28,4,0.5,36.9,4.0,0,3.8,0
+CUST-50904,2026-06-04,Basic,1-Year,North America,ACH Bank,6,46.97,0,5.6,88.5,7.0,0,10.2,0
+CUST-50905,2025-12-06,Pro,1-Year,North America,Invoice,12,176.28,1,17.2,93.1,8.0,1,13.1,0
+CUST-50906,2024-08-13,Standard,Month-to-Month,North America,Credit Card,28,112.06,6,13.7,64.9,,0,4.1,0
+CUST-50907,2026-08-03,Enterprise,1-Year,EMEA,Credit Card,4,412.65,2,0.7,23.3,7.0,0,7.1,0
+CUST-50908,2022-11-22,Standard,Month-to-Month,North America,Digital Wallet,49,110.81,3,14.6,79.8,7.0,1,5.3,0
+CUST-50909,2024-09-12,Pro,Month-to-Month,LATAM,Credit Card,27,172.41,0,15.3,93.6,6.0,1,5.8,0
+CUST-50910,2025-02-09,Pro,Month-to-Month,EMEA,Credit Card,22,166.84,4,16.1,89.9,7.0,1,6.4,0
+CUST-50911,2026-11-01,Standard,2-Year,LATAM,Credit Card,1,81.26,1,11.0,58.2,6.0,0,19.8,0
+CUST-50912,2026-06-04,Standard,Month-to-Month,North America,Invoice,6,86.65,1,5.0,54.0,8.0,0,4.5,0
+CUST-50913,2026-11-01,Standard,2-Year,EMEA,Invoice,1,80.62,2,16.9,83.7,8.0,0,21.0,0
+CUST-50914,2025-08-08,Pro,1-Year,EMEA,Credit Card,16,196.01,2,20.3,100.0,7.0,1,12.6,0
+CUST-50915,2026-11-01,Basic,1-Year,North America,Invoice,1,44.08,0,18.7,90.8,10.0,1,9.1,0
+CUST-50916,2025-03-11,Basic,1-Year,APAC,Credit Card,21,38.86,0,13.8,72.9,9.0,1,13.4,0
+CUST-50917,2026-03-06,Enterprise,1-Year,EMEA,Credit Card,9,436.28,0,9.5,90.2,8.0,2,9.3,0
+CUST-50918,2024-06-14,Pro,Month-to-Month,APAC,Credit Card,30,207.46,2,16.5,62.8,7.0,0,0.7,0
+CUST-50919,2026-09-02,Enterprise,Month-to-Month,EMEA,ACH Bank,3,437.26,6,8.9,78.8,4.0,1,4.2,1
+CUST-50920,2024-10-12,Standard,Month-to-Month,APAC,ACH Bank,26,88.06,8,22.9,75.0,4.0,2,6.5,0
+CUST-50921,2026-09-02,Standard,1-Year,APAC,Credit Card,3,94.42,1,23.7,78.8,10.0,2,13.7,0
+CUST-50922,2026-09-02,Standard,Month-to-Month,North America,Credit Card,3,100.48,2,8.9,49.3,10.0,0,7.9,0
+CUST-50923,2026-11-01,Enterprise,1-Year,North America,Credit Card,1,338.27,2,17.6,98.2,8.0,0,13.0,0
+CUST-50924,2026-09-02,Enterprise,Month-to-Month,EMEA,Invoice,3,399.78,2,6.5,44.9,6.0,1,7.9,1
+CUST-50925,2025-07-09,Basic,Month-to-Month,APAC,Credit Card,17,40.5,0,12.8,36.6,9.0,1,3.3,0
+CUST-50926,2026-11-01,Enterprise,1-Year,APAC,Credit Card,1,380.01,0,15.9,91.3,8.0,1,9.3,0
+CUST-50927,2026-11-01,Standard,2-Year,North America,Credit Card,1,99.24,4,10.4,78.0,6.0,1,12.6,0
+CUST-50928,2022-03-27,Standard,1-Year,LATAM,ACH Bank,57,89.9,3,18.4,90.1,6.0,0,7.2,0
+CUST-50929,2025-08-08,Enterprise,Month-to-Month,EMEA,Credit Card,16,428.09,5,13.8,72.0,8.0,0,6.7,1
+CUST-50930,2025-11-06,Standard,2-Year,APAC,ACH Bank,13,84.5,0,12.9,76.6,8.0,1,15.0,0
+CUST-50931,2026-11-01,Pro,1-Year,LATAM,Invoice,1,143.68,3,18.7,100.0,5.0,1,14.9,0
+CUST-50932,2022-02-25,Enterprise,Month-to-Month,North America,Credit Card,58,486.47,1,18.4,100.0,6.0,2,3.9,0
+CUST-50933,2026-01-05,Pro,1-Year,LATAM,ACH Bank,11,177.56,4,19.7,99.4,10.0,0,8.9,0
+CUST-50934,2026-10-02,Pro,1-Year,EMEA,ACH Bank,2,194.99,3,13.6,100.0,10.0,0,12.5,0
+CUST-50935,2026-02-04,Pro,Month-to-Month,EMEA,Invoice,10,168.56,4,15.3,82.9,7.0,1,1.7,0
+CUST-50936,2025-01-10,Pro,2-Year,North America,Digital Wallet,23,209.35,2,14.4,95.5,6.0,0,15.0,0
+CUST-50937,2026-03-06,Enterprise,Month-to-Month,LATAM,ACH Bank,9,482.64,2,4.9,42.3,6.0,0,3.3,0
+CUST-50938,2025-11-06,Pro,Month-to-Month,LATAM,ACH Bank,13,191.67,4,15.4,91.7,5.0,1,5.4,0
+CUST-50939,2025-04-10,Basic,2-Year,APAC,Invoice,20,48.1,2,3.5,50.8,7.0,0,12.1,0
+CUST-50940,2026-09-02,Basic,2-Year,North America,Credit Card,3,37.19,3,9.8,60.8,6.0,1,12.4,0
+CUST-50941,2026-03-06,Basic,2-Year,APAC,ACH Bank,9,51.86,1,16.6,63.3,8.0,0,19.3,0
+CUST-50942,2025-01-10,Enterprise,Month-to-Month,EMEA,Credit Card,23,415.61,1,10.4,81.3,7.0,0,4.8,1
+CUST-50943,2025-08-08,Pro,1-Year,LATAM,Credit Card,16,198.02,2,14.6,75.1,8.0,0,13.7,0
+CUST-50944,2026-11-01,Standard,Month-to-Month,EMEA,Invoice,1,74.98,4,20.5,96.7,5.0,1,2.5,0
+CUST-50945,2025-02-09,Enterprise,2-Year,EMEA,Credit Card,22,483.2,3,15.4,94.5,6.0,0,16.8,0
+CUST-50946,2026-01-05,Enterprise,Month-to-Month,LATAM,ACH Bank,11,364.28,0,12.1,88.0,10.0,1,0.8,0
+CUST-50947,2026-11-01,Standard,1-Year,EMEA,ACH Bank,1,90.1,0,12.4,69.3,8.0,0,7.2,0
+CUST-50948,2025-04-10,Pro,1-Year,North America,ACH Bank,20,154.43,2,20.4,100.0,8.0,0,8.6,0
+CUST-50949,2024-01-16,Basic,Month-to-Month,EMEA,Invoice,35,37.01,1,22.9,92.9,8.0,2,5.3,0
+CUST-50950,2026-11-01,Enterprise,Month-to-Month,LATAM,Invoice,1,475.95,2,14.6,100.0,8.0,1,1.7,1
+CUST-50951,2025-09-07,Standard,1-Year,EMEA,Credit Card,15,78.4,1,5.9,55.3,9.0,0,8.2,0
+CUST-50952,2024-10-12,Basic,Month-to-Month,APAC,Credit Card,26,49.18,4,13.9,75.7,7.0,1,7.2,0
+CUST-50953,2024-03-16,Basic,Month-to-Month,EMEA,Invoice,33,40.68,6,12.0,67.1,5.0,0,0.2,0
+CUST-50954,2026-08-03,Standard,1-Year,North America,Digital Wallet,4,97.69,0,0.9,67.6,7.0,0,10.9,0
+CUST-50955,2026-06-04,Enterprise,Month-to-Month,LATAM,Credit Card,6,473.52,2,14.1,95.0,5.0,0,0.6,0
+CUST-50956,2026-11-01,Standard,2-Year,APAC,Digital Wallet,1,97.71,2,16.5,60.1,7.0,2,17.5,0
+CUST-50957,2025-01-10,Basic,2-Year,EMEA,Credit Card,23,50.24,3,16.8,89.7,9.0,0,22.1,0
+CUST-50958,2023-05-21,Basic,Month-to-Month,LATAM,ACH Bank,43,47.15,3,11.4,69.6,5.0,1,1.6,0
+CUST-50959,2024-01-16,Standard,2-Year,LATAM,Credit Card,35,112.23,2,18.5,82.3,8.0,0,18.2,0
+CUST-50960,2025-12-06,Enterprise,Month-to-Month,North America,Invoice,12,454.49,1,9.8,56.2,9.0,0,6.3,0
+CUST-50961,2025-09-07,Standard,2-Year,APAC,Credit Card,15,91.37,0,12.6,83.4,9.0,0,20.3,0
+CUST-50962,2026-07-04,Pro,Month-to-Month,LATAM,Credit Card,5,198.29,1,7.0,77.4,7.0,0,3.3,0
+CUST-50963,2026-03-06,Pro,1-Year,North America,Credit Card,9,187.79,4,8.1,80.3,5.0,0,6.8,0
+CUST-50964,2024-08-13,Basic,2-Year,North America,Credit Card,28,47.8,2,6.2,64.7,7.0,1,13.3,0
+CUST-50965,2022-05-26,Standard,Month-to-Month,EMEA,Credit Card,55,104.38,5,14.8,,3.0,0,5.9,0
+CUST-50966,2026-10-02,Basic,1-Year,EMEA,Credit Card,2,45.66,1,20.2,87.9,7.0,2,9.6,0
+CUST-50967,2026-08-03,Standard,Month-to-Month,EMEA,Digital Wallet,4,84.98,3,7.7,74.4,6.0,0,5.0,1
+CUST-50968,2025-12-06,Pro,Month-to-Month,APAC,Invoice,12,202.13,3,23.3,100.0,6.0,1,6.5,1
+CUST-50969,2025-12-06,Pro,1-Year,EMEA,ACH Bank,12,177.83,2,19.5,100.0,6.0,0,14.8,0
+CUST-50970,2025-01-10,Standard,Month-to-Month,North America,ACH Bank,23,94.36,6,7.2,67.0,4.0,0,4.8,1
+CUST-50971,2024-04-15,Pro,1-Year,LATAM,Credit Card,32,142.12,4,22.8,66.6,10.0,0,8.5,0
+CUST-50972,2026-01-05,Pro,Month-to-Month,EMEA,Credit Card,11,201.86,1,15.1,73.8,8.0,0,6.6,0
+CUST-50973,2026-09-02,Standard,Month-to-Month,North America,Digital Wallet,3,106.94,3,0.5,55.4,4.0,0,1.5,1
+CUST-50974,2025-10-07,Basic,Month-to-Month,EMEA,Digital Wallet,14,42.7,3,18.0,99.4,8.0,0,6.1,0
+CUST-50975,2023-02-20,Enterprise,1-Year,LATAM,Credit Card,46,495.68,1,11.1,100.0,8.0,1,13.8,0
+CUST-50976,2026-06-04,Standard,Month-to-Month,APAC,Credit Card,6,106.66,6,4.6,73.1,1.0,0,5.5,0
+CUST-50977,2024-08-13,Basic,1-Year,EMEA,Credit Card,28,47.42,4,14.2,72.9,7.0,2,14.6,1
+CUST-50978,2021-12-27,Pro,2-Year,EMEA,Credit Card,60,143.98,2,3.7,100.0,6.0,0,19.8,0
+CUST-50979,2026-05-05,Pro,2-Year,North America,ACH Bank,7,162.71,1,17.8,87.1,6.0,2,15.2,0
+CUST-50980,2024-11-11,Basic,2-Year,APAC,Credit Card,25,42.12,2,13.4,66.9,6.0,1,13.2,0
+CUST-50981,2024-05-15,Standard,1-Year,EMEA,Credit Card,31,88.78,2,18.0,100.0,6.0,0,10.9,0
+CUST-50982,2026-08-03,Enterprise,Month-to-Month,APAC,ACH Bank,4,408.82,2,7.8,60.9,6.0,0,1.3,1
+CUST-50983,2025-06-09,Standard,1-Year,APAC,Digital Wallet,18,104.26,0,20.8,92.6,10.0,0,14.2,0
+CUST-50984,2026-08-03,Pro,1-Year,LATAM,Credit Card,4,194.34,0,14.0,94.7,6.0,0,11.2,0
+CUST-50985,2026-06-04,Basic,1-Year,LATAM,Credit Card,6,53.16,3,10.6,67.1,6.0,0,10.4,0
+CUST-50986,2026-07-04,Basic,Month-to-Month,EMEA,Invoice,5,51.42,2,11.6,87.6,10.0,0,1.7,0
+CUST-50987,2026-11-01,Enterprise,1-Year,APAC,Credit Card,1,367.27,1,14.3,70.1,8.0,0,14.0,0
+CUST-50988,2026-11-01,Basic,Month-to-Month,North America,Credit Card,1,51.29,1,17.5,83.2,7.0,0,1.0,0
+CUST-50989,2026-09-02,Enterprise,1-Year,APAC,Credit Card,3,431.39,0,13.5,55.5,7.0,0,11.0,0
+CUST-50990,2023-03-22,Basic,Month-to-Month,North America,ACH Bank,45,43.43,2,10.5,66.2,5.0,0,1.8,0
+CUST-50991,2026-11-01,Standard,Month-to-Month,North America,Digital Wallet,1,107.82,2,12.9,79.9,8.0,0,7.3,0
+CUST-50992,2025-05-10,Basic,Month-to-Month,North America,ACH Bank,19,38.12,8,15.1,95.9,3.0,0,2.1,1
+CUST-50993,2026-03-06,Enterprise,Month-to-Month,APAC,Invoice,9,424.36,5,14.8,81.2,5.0,0,6.6,0
+CUST-50994,2026-09-02,Standard,Month-to-Month,APAC,Invoice,3,96.7,7,18.7,100.0,2.0,2,1.9,1
+CUST-50995,2024-07-14,Standard,1-Year,North America,Credit Card,29,110.39,0,4.8,52.1,10.0,2,10.1,0
+CUST-50996,2024-06-14,Standard,Month-to-Month,North America,,30,75.03,4,7.2,51.2,5.0,0,1.1,0
+CUST-50997,2025-09-07,Pro,1-Year,EMEA,Credit Card,15,167.52,4,13.3,99.7,7.0,1,13.4,0
+CUST-50998,2026-07-04,Pro,1-Year,APAC,Credit Card,5,192.39,2,20.5,100.0,9.0,1,11.9,0
+CUST-50999,2026-06-04,Standard,1-Year,North America,Digital Wallet,6,104.96,3,12.3,81.9,8.0,0,11.4,0
+CUST-51000,2025-05-10,Standard,1-Year,North America,Credit Card,19,100.52,2,12.8,51.2,9.0,1,9.5,0
+CUST-51001,2025-09-07,Basic,1-Year,North America,Digital Wallet,15,45.94,0,20.2,97.9,10.0,0,5.1,0
+CUST-51002,2026-10-02,Standard,Month-to-Month,North America,Credit Card,2,99.31,0,27.1,89.9,10.0,0,4.8,0
+CUST-51003,2026-08-03,Enterprise,Month-to-Month,LATAM,,4,384.27,5,20.9,94.4,6.0,1,6.9,1
+CUST-51004,2026-04-05,Standard,Month-to-Month,North America,ACH Bank,8,104.24,6,0.5,57.0,3.0,0,7.3,0
+CUST-51005,2025-09-07,Standard,2-Year,North America,Credit Card,15,87.9,1,1.3,67.7,8.0,0,13.8,0
+CUST-51006,2025-11-06,Basic,1-Year,APAC,,13,42.29,2,17.8,94.2,7.0,0,8.9,0
+CUST-51007,2025-12-06,Basic,Month-to-Month,LATAM,ACH Bank,12,40.84,3,18.3,65.0,6.0,2,4.1,0
+CUST-51008,2026-05-05,Basic,2-Year,EMEA,ACH Bank,7,41.08,0,0.5,50.6,8.0,0,17.3,0
+CUST-51009,2026-04-05,Pro,Month-to-Month,North America,ACH Bank,8,183.7,0,6.0,68.9,9.0,0,1.3,1
+CUST-51010,2023-01-21,Basic,Month-to-Month,North America,Credit Card,47,46.58,1,17.2,94.3,10.0,1,6.7,0
+CUST-51011,2026-04-05,Enterprise,Month-to-Month,APAC,ACH Bank,8,423.37,4,21.2,79.6,7.0,0,1.3,1
+CUST-51012,2026-08-03,Standard,Month-to-Month,North America,ACH Bank,4,94.44,1,9.6,37.8,10.0,0,7.5,0
+CUST-51013,2026-08-03,Pro,Month-to-Month,North America,Invoice,4,185.01,4,14.4,61.0,6.0,0,2.7,1
+CUST-51014,2026-03-06,Standard,1-Year,North America,Invoice,9,89.62,2,10.6,72.9,6.0,0,6.1,0
+CUST-51015,2026-11-01,Standard,1-Year,North America,ACH Bank,1,96.63,2,13.9,87.2,4.0,0,10.3,0
+CUST-51016,2026-07-04,Standard,2-Year,EMEA,ACH Bank,5,106.36,2,17.3,60.7,6.0,2,14.2,0
+CUST-51017,2026-11-01,Standard,Month-to-Month,North America,Credit Card,1,83.37,4,6.2,67.6,6.0,0,3.3,0
+CUST-51018,2025-08-08,Enterprise,2-Year,North America,ACH Bank,16,463.39,1,12.6,62.7,9.0,0,18.0,0
+CUST-51019,2025-12-06,Basic,2-Year,North America,Credit Card,12,49.66,3,16.0,65.9,,1,21.6,0
+CUST-51020,2024-09-12,Enterprise,Month-to-Month,EMEA,Digital Wallet,27,428.96,7,7.1,63.8,6.0,1,2.4,1
+CUST-51021,2026-11-01,Basic,1-Year,LATAM,ACH Bank,1,45.76,3,13.8,100.0,9.0,0,13.4,0
+CUST-51022,2026-02-04,Pro,Month-to-Month,EMEA,Credit Card,10,157.35,5,19.6,99.6,5.0,0,0.7,0
+CUST-51023,2025-11-06,Basic,1-Year,APAC,Invoice,13,47.59,3,25.1,90.0,6.0,0,5.9,0
+CUST-51024,2026-08-03,Standard,1-Year,North America,Credit Card,4,110.15,2,16.9,71.0,4.0,0,14.4,0
+CUST-51025,2023-08-19,Pro,1-Year,North America,ACH Bank,40,208.18,2,12.0,94.2,9.0,1,6.6,0
+CUST-51026,2026-10-02,Enterprise,1-Year,EMEA,Credit Card,2,489.1,2,10.6,66.9,3.0,2,11.0,1
+CUST-51027,2025-11-06,Standard,Month-to-Month,North America,Invoice,13,90.88,1,2.6,89.6,9.0,0,7.6,0
+CUST-51028,2023-09-18,Standard,2-Year,North America,Credit Card,39,91.56,1,15.9,81.8,10.0,0,16.9,0
+CUST-51029,2026-11-01,Standard,1-Year,APAC,Credit Card,1,78.37,2,26.2,68.6,10.0,1,11.1,0
+CUST-51030,2026-09-02,Basic,Month-to-Month,APAC,Credit Card,3,47.26,8,16.2,88.3,5.0,0,4.3,1
+CUST-51031,2024-08-13,Enterprise,1-Year,North America,Digital Wallet,28,454.71,1,21.3,93.6,8.0,3,6.9,0
+CUST-51032,2025-04-10,Enterprise,1-Year,North America,Digital Wallet,20,370.37,2,12.6,90.7,5.0,0,6.2,0
+CUST-51033,2025-12-06,Enterprise,Month-to-Month,EMEA,Credit Card,12,391.85,3,14.0,,9.0,0,4.0,1
+CUST-51034,2026-07-04,Enterprise,Month-to-Month,North America,Credit Card,5,482.01,7,9.4,73.5,4.0,0,0.2,1
+CUST-51035,2026-09-02,Enterprise,Month-to-Month,North America,Invoice,3,397.52,8,31.1,96.6,5.0,1,7.4,1
+CUST-51036,2026-07-04,Standard,1-Year,APAC,Credit Card,5,89.2,2,10.8,61.8,8.0,0,6.9,0
+CUST-51037,2026-03-06,Standard,2-Year,LATAM,ACH Bank,9,90.99,1,24.1,92.6,9.0,0,19.2,0
+CUST-51038,2026-09-02,Standard,1-Year,APAC,ACH Bank,3,98.45,1,9.8,96.2,7.0,0,10.9,0
+CUST-51039,2026-05-05,Standard,Month-to-Month,North America,ACH Bank,7,111.43,3,8.6,83.3,6.0,0,4.6,0
+CUST-51040,2026-04-05,Standard,1-Year,North America,Credit Card,8,107.16,1,1.2,57.2,6.0,0,11.0,0
+CUST-51041,2026-11-01,Pro,1-Year,EMEA,Credit Card,1,162.05,1,8.4,87.7,6.0,0,7.1,0
+CUST-51042,2025-12-06,Enterprise,2-Year,North America,ACH Bank,12,356.05,1,13.5,88.3,7.0,0,12.5,0
+CUST-51043,2024-09-12,Standard,Month-to-Month,EMEA,Digital Wallet,27,101.56,4,17.9,100.0,8.0,1,6.2,1
+CUST-51044,2025-04-10,Pro,Month-to-Month,EMEA,Invoice,20,147.89,3,19.1,98.5,9.0,1,0.1,0
+CUST-51045,2023-08-19,Basic,Month-to-Month,EMEA,Credit Card,40,45.83,3,3.5,36.1,6.0,0,3.5,0
+CUST-51046,2026-11-01,Enterprise,2-Year,North America,Invoice,1,473.28,2,19.6,100.0,6.0,1,22.5,0
+CUST-51047,2026-04-05,Standard,1-Year,LATAM,Credit Card,8,110.73,2,11.3,100.0,8.0,0,10.3,0
+CUST-51048,2026-11-01,Pro,1-Year,North America,Credit Card,1,182.65,1,14.4,88.3,8.0,0,10.0,0
+CUST-51049,2023-11-17,Pro,2-Year,EMEA,Invoice,37,161.3,5,13.7,75.4,6.0,0,14.0,0
+CUST-51050,2026-07-04,Standard,Month-to-Month,EMEA,Credit Card,5,93.6,0,13.6,48.3,10.0,0,2.6,0
+CUST-51051,2022-02-25,Basic,Month-to-Month,EMEA,Invoice,58,48.12,2,13.9,73.6,10.0,1,1.0,0
+CUST-51052,2026-07-04,Standard,Month-to-Month,North America,Digital Wallet,5,88.33,3,0.5,62.2,5.0,0,7.5,0
+CUST-51053,2026-06-04,Pro,1-Year,EMEA,Credit Card,6,201.05,1,22.4,94.8,9.0,0,6.9,0
+CUST-51054,2026-02-04,Pro,2-Year,EMEA,Credit Card,10,152.83,1,10.2,87.1,9.0,1,22.9,0
+CUST-51055,2025-05-10,Basic,Month-to-Month,North America,Digital Wallet,19,48.64,2,3.3,55.4,7.0,0,2.2,0
+CUST-51056,2026-08-03,Pro,Month-to-Month,EMEA,Credit Card,4,189.08,3,17.8,100.0,10.0,0,5.2,0
+CUST-51057,2021-05-01,Basic,Month-to-Month,EMEA,ACH Bank,68,51.44,2,11.5,75.0,10.0,1,2.7,0
+CUST-51058,2025-06-09,Basic,2-Year,APAC,Invoice,18,51.76,0,4.1,51.1,8.0,0,16.6,0
+CUST-51059,2021-11-27,Standard,1-Year,EMEA,Invoice,61,86.82,2,10.7,64.6,7.0,1,5.4,0
+CUST-51060,2026-04-05,Basic,Month-to-Month,North America,Invoice,8,40.65,2,12.9,100.0,7.0,0,3.6,0
+CUST-51061,2025-08-08,Standard,Month-to-Month,APAC,Credit Card,16,77.8,3,17.4,91.3,6.0,0,1.5,0
+CUST-51062,2025-09-07,Standard,1-Year,APAC,Credit Card,15,86.09,1,12.9,62.7,7.0,0,10.3,0
+CUST-51063,2026-11-01,Enterprise,Month-to-Month,APAC,Credit Card,1,408.81,4,3.6,53.5,7.0,0,1.6,1
+CUST-51064,2026-10-02,Enterprise,Month-to-Month,APAC,ACH Bank,2,383.82,3,21.2,100.0,5.0,0,2.7,0
+CUST-51065,2021-04-01,Pro,Month-to-Month,North America,Digital Wallet,69,142.18,1,3.5,55.1,9.0,0,6.7,0
+CUST-51066,2026-08-03,Basic,Month-to-Month,North America,Credit Card,4,41.96,2,3.7,58.0,6.0,2,6.1,0
+CUST-51067,2024-11-11,Standard,1-Year,LATAM,Invoice,25,108.81,3,22.8,100.0,7.0,1,12.8,0
+CUST-51068,2023-10-18,Standard,1-Year,North America,ACH Bank,38,90.19,0,27.4,81.7,10.0,0,11.3,0
+CUST-51069,2025-09-07,Enterprise,Month-to-Month,APAC,ACH Bank,15,450.66,2,22.0,100.0,7.0,0,2.6,0
+CUST-51070,2026-11-01,Enterprise,2-Year,APAC,ACH Bank,1,394.89,0,12.2,93.2,7.0,0,17.8,0
+CUST-51071,2025-06-09,Enterprise,Month-to-Month,LATAM,Credit Card,18,364.86,5,17.1,85.3,,0,7.7,1
+CUST-51072,2026-08-03,Pro,1-Year,North America,Credit Card,4,197.48,2,13.6,100.0,6.0,0,7.6,0
+CUST-51073,2026-01-05,Pro,2-Year,North America,Credit Card,11,174.38,1,22.2,100.0,8.0,0,15.0,0
+CUST-51074,2026-05-05,Pro,1-Year,LATAM,Digital Wallet,7,140.5,3,31.3,65.2,4.0,0,13.2,0
+CUST-51075,2026-04-05,Standard,2-Year,EMEA,Credit Card,8,91.71,0,7.6,62.5,7.0,0,14.0,0
+CUST-51076,2024-09-12,Standard,2-Year,North America,Digital Wallet,27,83.95,1,10.6,81.5,9.0,0,18.5,0
+CUST-51077,2026-11-01,Standard,Month-to-Month,APAC,Credit Card,1,106.88,3,17.0,91.5,5.0,0,0.9,1
+CUST-51078,2026-05-05,Standard,Month-to-Month,EMEA,Credit Card,7,90.22,3,14.7,85.1,7.0,0,3.0,0
+CUST-51079,2026-11-01,Basic,Month-to-Month,EMEA,ACH Bank,1,46.72,3,7.4,20.2,6.0,1,1.2,1
+CUST-51080,2023-02-20,Basic,Month-to-Month,North America,ACH Bank,46,42.11,4,9.2,73.0,3.0,0,3.9,0
+CUST-51081,2026-08-03,Basic,2-Year,APAC,ACH Bank,4,41.94,2,16.3,100.0,5.0,0,16.3,0
+CUST-51082,2024-03-16,Standard,Month-to-Month,North America,Digital Wallet,33,107.54,8,14.7,78.5,5.0,0,1.4,0
+CUST-51083,2026-09-02,Standard,Month-to-Month,North America,Invoice,3,104.53,5,6.0,88.1,5.0,0,5.2,1
+CUST-51084,2026-09-02,Standard,2-Year,North America,Credit Card,3,109.1,4,20.1,100.0,3.0,0,17.3,1
+CUST-51085,2024-03-16,Enterprise,1-Year,LATAM,Digital Wallet,33,380.86,1,5.8,79.3,6.0,0,11.9,0
+CUST-51086,2025-10-07,Basic,1-Year,EMEA,Credit Card,14,52.45,1,9.8,75.9,10.0,0,11.7,0
+CUST-51087,2024-11-11,Standard,2-Year,EMEA,Digital Wallet,25,89.43,2,12.6,56.4,6.0,1,15.5,0
+CUST-51088,2026-08-03,Basic,Month-to-Month,LATAM,ACH Bank,4,42.22,6,12.3,98.0,5.0,1,2.2,1
+CUST-51089,2026-07-04,Enterprise,1-Year,North America,Digital Wallet,5,485.81,2,3.7,59.1,6.0,0,10.8,0
+CUST-51090,2026-07-04,Standard,1-Year,APAC,Credit Card,5,99.43,2,8.4,77.9,8.0,0,8.9,0
+CUST-51091,2024-12-11,Standard,Month-to-Month,LATAM,Credit Card,24,79.28,6,13.5,67.1,6.0,1,5.6,0
+CUST-51092,2024-05-15,Enterprise,2-Year,LATAM,Digital Wallet,31,394.72,1,18.3,100.0,8.0,1,17.9,0
+CUST-51093,2025-10-07,Pro,2-Year,EMEA,Credit Card,14,165.27,5,9.0,72.5,5.0,0,13.5,0
+CUST-51094,2026-07-04,Standard,Month-to-Month,EMEA,ACH Bank,5,85.4,3,8.3,70.5,3.0,1,5.0,1
+CUST-51095,2024-11-11,Standard,1-Year,EMEA,Invoice,25,102.2,3,26.1,99.5,10.0,0,8.6,0
+CUST-51096,2026-02-04,Pro,Month-to-Month,EMEA,Credit Card,10,141.49,5,0.5,40.0,5.0,0,3.6,0
+CUST-51097,2026-10-02,Standard,Month-to-Month,LATAM,ACH Bank,2,87.95,4,5.9,64.7,6.0,0,3.2,1
+CUST-51098,2026-11-01,Pro,1-Year,North America,Credit Card,1,169.28,1,18.3,99.3,9.0,1,6.4,0
+CUST-51099,2026-11-01,Basic,Month-to-Month,EMEA,Credit Card,1,42.63,6,5.5,73.4,5.0,1,3.3,0
+CUST-51100,2024-11-11,Basic,Month-to-Month,LATAM,Invoice,25,42.67,4,15.4,45.6,6.0,1,4.0,1
+CUST-51101,2025-11-06,Standard,1-Year,EMEA,ACH Bank,13,100.4,1,14.1,91.6,10.0,3,8.1,0
+CUST-51102,2026-07-04,Pro,Month-to-Month,EMEA,Digital Wallet,5,163.32,4,16.4,96.1,4.0,0,1.1,1
+CUST-51103,2026-11-01,Enterprise,2-Year,EMEA,ACH Bank,1,438.75,0,20.8,97.4,10.0,0,21.9,0
+CUST-51104,2025-02-09,Basic,1-Year,North America,ACH Bank,22,49.75,1,10.5,70.4,8.0,0,11.2,0
+CUST-51105,2026-11-01,Pro,1-Year,EMEA,Credit Card,1,161.31,3,17.9,74.0,5.0,0,8.3,0
+CUST-51106,2023-01-21,Standard,Month-to-Month,APAC,Invoice,47,95.03,3,12.0,84.4,5.0,0,1.8,0
+CUST-51107,2026-03-06,Standard,Month-to-Month,EMEA,Invoice,9,75.4,2,18.0,72.1,7.0,1,3.5,0
+CUST-51108,2026-07-04,Enterprise,1-Year,North America,Credit Card,5,379.08,2,11.8,73.7,6.0,0,12.8,0
+CUST-51109,2026-02-04,Standard,1-Year,APAC,Credit Card,10,90.19,1,17.9,100.0,5.0,1,8.1,0
+CUST-51110,2026-09-02,Standard,2-Year,EMEA,ACH Bank,3,98.36,0,15.2,94.2,10.0,0,23.1,0
+CUST-51111,2026-03-06,Basic,Month-to-Month,EMEA,Credit Card,9,50.24,1,10.2,42.9,9.0,1,7.3,0
+CUST-51112,2026-08-03,Pro,1-Year,North America,ACH Bank,4,150.36,3,25.2,77.5,10.0,0,10.7,0
+CUST-51113,2025-04-10,Pro,Month-to-Month,EMEA,Digital Wallet,20,158.41,2,12.6,75.5,7.0,1,4.6,0
+CUST-51114,2026-11-01,Standard,Month-to-Month,LATAM,Credit Card,1,89.95,2,7.1,48.6,7.0,2,5.3,1
+CUST-51115,2024-06-14,Pro,2-Year,EMEA,Credit Card,30,204.57,3,17.2,84.3,7.0,0,14.1,0
+CUST-51116,2025-07-09,Standard,Month-to-Month,North America,Credit Card,17,89.08,3,13.2,78.9,5.0,0,4.8,0
+CUST-51117,2026-05-05,Pro,Month-to-Month,North America,Credit Card,7,185.97,3,13.2,100.0,6.0,1,0.1,1
+CUST-51118,2026-03-06,Standard,Month-to-Month,North America,ACH Bank,9,90.58,8,14.5,55.9,2.0,2,1.9,1
+CUST-51119,2026-03-06,Basic,1-Year,North America,ACH Bank,9,52.45,3,10.5,85.3,6.0,1,14.5,0
+CUST-51120,2023-09-18,Standard,Month-to-Month,North America,ACH Bank,39,85.65,5,10.1,59.2,6.0,0,4.8,0
+CUST-51121,2026-11-01,Pro,2-Year,APAC,Credit Card,1,152.88,4,4.2,60.4,4.0,0,12.0,0
+CUST-51122,2026-11-01,Standard,Month-to-Month,EMEA,Credit Card,1,102.61,4,7.5,64.3,7.0,0,7.9,0
+CUST-51123,2025-05-10,Basic,Month-to-Month,LATAM,Credit Card,19,44.04,3,18.7,70.1,8.0,2,3.5,1
+CUST-51124,2026-01-05,Pro,1-Year,EMEA,Credit Card,11,168.88,1,12.7,56.0,7.0,0,10.9,0
+CUST-51125,2026-06-04,Basic,Month-to-Month,APAC,Credit Card,6,45.27,1,14.3,80.3,8.0,0,4.9,0
+CUST-51126,2025-07-09,Standard,1-Year,EMEA,Invoice,17,86.63,2,15.1,100.0,7.0,2,7.4,0
+CUST-51127,2026-11-01,Pro,Month-to-Month,North America,Credit Card,1,182.63,2,14.2,74.5,8.0,0,6.0,0
+CUST-51128,2026-11-01,Basic,2-Year,North America,ACH Bank,1,47.32,1,11.3,68.8,9.0,0,16.8,0
+CUST-51129,2023-08-19,Standard,Month-to-Month,EMEA,ACH Bank,40,77.24,1,8.1,85.1,7.0,0,4.1,0
+CUST-51130,2026-07-04,Enterprise,1-Year,EMEA,Digital Wallet,5,498.88,0,19.1,88.9,8.0,0,10.2,0
+CUST-51131,2025-02-09,Standard,Month-to-Month,APAC,Credit Card,22,90.52,2,14.9,80.5,9.0,0,1.0,0
+CUST-51132,2024-02-15,Basic,2-Year,LATAM,Invoice,34,37.63,4,20.4,100.0,8.0,0,16.6,0
+CUST-51133,2026-01-05,Basic,1-Year,North America,Digital Wallet,11,39.29,2,5.6,70.6,7.0,1,6.7,0
+CUST-51134,2026-10-02,Standard,Month-to-Month,North America,ACH Bank,2,110.8,2,21.7,100.0,9.0,0,7.1,0
+CUST-51135,2026-10-02,Pro,1-Year,LATAM,,2,187.64,0,17.2,81.9,7.0,1,14.5,0
+CUST-51136,2024-12-11,Basic,1-Year,North America,ACH Bank,24,48.45,1,9.5,68.2,8.0,0,9.6,0
+CUST-51137,2026-09-02,Standard,1-Year,North America,ACH Bank,3,109.51,1,10.1,89.1,7.0,2,6.3,0
+CUST-51138,2026-06-04,Basic,Month-to-Month,APAC,Invoice,6,50.13,3,14.8,94.4,7.0,1,6.4,0
+CUST-51139,2026-10-02,Basic,1-Year,North America,ACH Bank,2,48.77,1,16.7,90.1,10.0,0,6.1,0
+CUST-51140,2026-03-06,Standard,Month-to-Month,LATAM,Credit Card,9,99.24,1,6.3,52.3,8.0,1,5.2,0
+CUST-51141,2022-04-26,Basic,Month-to-Month,North America,ACH Bank,56,52.29,5,12.5,65.6,6.0,0,3.8,0
+CUST-51142,2026-04-05,Enterprise,1-Year,APAC,Credit Card,8,381.85,1,18.0,100.0,9.0,1,7.2,0
+CUST-51143,2025-08-08,Pro,1-Year,EMEA,Digital Wallet,16,205.19,0,6.7,78.4,10.0,0,12.2,0
+CUST-51144,2026-05-05,Standard,Month-to-Month,APAC,Credit Card,7,97.58,2,21.8,100.0,9.0,2,0.6,0
+CUST-51145,2021-09-28,Standard,1-Year,North America,ACH Bank,63,101.37,1,19.6,94.7,8.0,0,12.1,0
+CUST-51146,2026-06-04,Basic,Month-to-Month,APAC,ACH Bank,6,53.19,2,8.8,77.3,7.0,1,1.8,0
+CUST-51147,2026-11-01,Pro,2-Year,EMEA,ACH Bank,1,147.36,4,13.9,81.9,7.0,1,14.5,0
+CUST-51148,2022-08-24,Enterprise,Month-to-Month,LATAM,Invoice,52,383.6,5,11.6,33.4,3.0,0,2.4,1
+CUST-51149,2024-12-11,Standard,2-Year,APAC,Credit Card,24,101.99,1,15.5,90.7,10.0,1,16.9,0
+CUST-51150,2023-05-21,Standard,1-Year,APAC,Digital Wallet,43,80.03,5,23.2,93.8,6.0,1,6.8,0
+CUST-51151,2022-09-23,Basic,Month-to-Month,North America,ACH Bank,51,39.12,2,7.2,96.9,9.0,1,4.7,0
+CUST-51152,2025-01-10,Basic,1-Year,APAC,Credit Card,23,44.77,1,9.9,82.2,4.0,0,10.7,0
+CUST-51153,2026-09-02,Basic,Month-to-Month,APAC,Invoice,3,39.07,3,8.1,82.9,6.0,1,5.1,0
+CUST-51154,2026-02-04,Pro,Month-to-Month,EMEA,Invoice,10,171.38,6,20.6,77.0,6.0,0,7.1,1
+CUST-51155,2025-05-10,Pro,Month-to-Month,North America,Digital Wallet,19,140.9,3,19.1,79.3,6.0,1,6.2,0
+CUST-51156,2021-01-01,Standard,1-Year,EMEA,Invoice,72,75.82,1,14.0,90.3,7.0,0,5.9,0
+CUST-51157,2022-12-22,Basic,2-Year,EMEA,Credit Card,48,40.74,1,20.7,100.0,5.0,1,18.1,0
+CUST-51158,2025-09-07,Basic,Month-to-Month,APAC,Credit Card,15,50.34,3,23.2,89.7,8.0,0,2.4,0
+CUST-51159,2025-07-09,Standard,Month-to-Month,North America,Credit Card,17,98.63,1,22.3,98.0,9.0,0,4.8,0
+CUST-51160,2026-07-04,Pro,Month-to-Month,LATAM,Credit Card,5,142.41,3,14.8,94.3,9.0,3,1.2,1
+CUST-51161,2026-10-02,Pro,2-Year,EMEA,Digital Wallet,2,148.48,1,18.3,100.0,7.0,2,12.9,0
+CUST-51162,2025-06-09,Pro,1-Year,North America,Credit Card,18,141.26,2,19.9,87.1,,0,13.9,0
+CUST-51163,2026-10-02,Basic,Month-to-Month,LATAM,Credit Card,2,38.27,6,17.3,88.6,,0,2.6,1
+CUST-51164,2021-01-01,Standard,2-Year,North America,Credit Card,72,88.0,5,18.4,89.5,7.0,0,14.8,0
+CUST-51165,2026-10-02,Basic,Month-to-Month,EMEA,ACH Bank,2,42.81,6,6.4,81.0,6.0,0,7.3,1
+CUST-51166,2026-07-04,Standard,Month-to-Month,North America,Credit Card,5,81.92,4,14.1,61.1,5.0,0,3.5,1
+CUST-51167,2026-07-04,Enterprise,2-Year,North America,ACH Bank,5,480.45,0,14.6,64.6,9.0,0,15.0,0
+CUST-51168,2026-07-04,Pro,Month-to-Month,EMEA,ACH Bank,5,172.45,11,23.1,78.4,1.0,1,1.2,1
+CUST-51169,2026-07-04,Pro,1-Year,EMEA,Invoice,5,173.1,2,10.8,98.5,8.0,3,8.7,0
+CUST-51170,2023-11-17,Basic,Month-to-Month,LATAM,Invoice,37,37.1,3,15.9,80.7,7.0,1,0.5,0
+CUST-51171,2024-07-14,Basic,Month-to-Month,APAC,Credit Card,29,50.48,2,0.5,49.4,7.0,0,7.1,0
+CUST-51172,2021-01-01,Pro,1-Year,APAC,Digital Wallet,72,205.74,2,12.0,67.2,7.0,0,14.9,0
+CUST-51173,2026-05-05,Standard,Month-to-Month,APAC,Digital Wallet,7,81.29,2,13.7,75.8,8.0,2,3.1,0
+CUST-51174,2025-08-08,Basic,1-Year,APAC,Invoice,16,42.32,4,12.9,86.1,6.0,1,13.9,0
+CUST-51175,2026-02-04,Enterprise,2-Year,EMEA,Digital Wallet,10,391.54,0,16.7,100.0,8.0,2,19.7,0
+CUST-51176,2023-05-21,Standard,Month-to-Month,APAC,Credit Card,43,76.62,1,15.4,86.5,9.0,0,0.9,0
+CUST-51177,2024-09-12,Enterprise,Month-to-Month,North America,Credit Card,27,369.27,1,4.3,61.4,8.0,0,6.6,0
+CUST-51178,2026-11-01,Basic,Month-to-Month,EMEA,Digital Wallet,1,38.86,2,13.5,79.8,9.0,0,5.7,0
+CUST-51179,2025-09-07,Basic,Month-to-Month,EMEA,Credit Card,15,37.05,4,14.2,69.8,6.0,2,3.6,0
+CUST-51180,2024-11-11,Standard,2-Year,EMEA,Digital Wallet,25,95.58,1,15.8,100.0,9.0,0,14.2,0
+CUST-51181,2026-04-05,Basic,Month-to-Month,EMEA,ACH Bank,8,47.74,5,9.2,48.7,6.0,3,7.6,1
+CUST-51182,2026-07-04,Basic,Month-to-Month,North America,ACH Bank,5,50.2,2,19.2,95.7,10.0,0,1.3,0
+CUST-51183,2025-02-09,Standard,1-Year,APAC,Credit Card,22,96.97,2,16.1,79.9,8.0,0,8.1,0
+CUST-51184,2026-11-01,Standard,1-Year,LATAM,Credit Card,1,76.41,6,16.9,70.5,5.0,1,7.2,0
+CUST-51185,2026-02-04,Standard,Month-to-Month,North America,Digital Wallet,10,104.99,3,6.1,51.9,6.0,0,0.4,0
+CUST-51186,2026-06-04,Basic,Month-to-Month,EMEA,Digital Wallet,6,43.19,5,10.7,58.4,5.0,1,4.0,1
+CUST-51187,2026-02-04,Enterprise,Month-to-Month,APAC,ACH Bank,10,448.82,3,15.0,71.1,10.0,0,3.3,1
+CUST-51188,2022-05-26,Standard,Month-to-Month,North America,Credit Card,55,78.76,1,10.3,81.4,10.0,0,4.8,0
+CUST-51189,2026-06-04,Standard,Month-to-Month,APAC,Invoice,6,91.55,3,15.9,100.0,5.0,1,6.8,0
+CUST-51190,2023-02-20,Standard,2-Year,LATAM,ACH Bank,46,106.02,3,9.7,77.7,5.0,1,21.0,0
+CUST-51191,2026-10-02,Pro,Month-to-Month,APAC,Invoice,2,185.01,3,5.2,54.2,5.0,1,1.8,1
+CUST-51192,2025-07-09,Standard,2-Year,North America,Invoice,17,94.64,0,0.5,66.6,5.0,1,22.4,0
+CUST-51193,2025-06-09,Standard,2-Year,EMEA,Credit Card,18,92.41,0,16.5,94.2,9.0,1,12.5,0
+CUST-51194,2026-03-06,Standard,Month-to-Month,EMEA,Digital Wallet,9,97.08,5,6.8,42.5,4.0,0,1.8,1
+CUST-51195,2026-05-05,Pro,2-Year,North America,ACH Bank,7,196.58,0,17.5,75.6,8.0,1,19.8,0
+CUST-51196,2023-06-20,Standard,1-Year,APAC,Digital Wallet,42,109.6,2,21.9,84.6,8.0,0,9.9,0
+CUST-51197,2026-03-06,Pro,2-Year,EMEA,Digital Wallet,9,155.54,3,9.6,83.8,4.0,2,13.1,0
+CUST-51198,2025-07-09,Standard,2-Year,North America,Credit Card,17,75.49,1,15.7,85.7,10.0,0,17.6,0
+CUST-51199,2022-12-22,Pro,Month-to-Month,EMEA,Digital Wallet,48,155.02,3,8.7,73.4,8.0,0,2.9,0
