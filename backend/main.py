@@ -10,12 +10,14 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from backend.cleaner import clean_uploaded_file
+from backend.insight_rules import get_frontend_rules_payload
 from backend.ml_engine import MLResult, run_ml_pipeline, simulate_what_if
 from backend.powerbi_exporter import (
     POWERBI_FEED_DIR,
@@ -42,6 +44,8 @@ class AnalysisSession:
     ml_result: MLResult | None = None
     prescriptive: PrescriptiveResult | None = None
     export_info: dict[str, Any] | None = None
+    cleaning_report: dict[str, Any] | None = None
+    source_filename: str = "dataset.csv"
 
 
 SESSIONS: dict[str, AnalysisSession] = {}
@@ -129,6 +133,11 @@ def health() -> dict[str, Any]:
     }
 
 
+@app.get("/api/rules")
+def get_rules() -> dict[str, Any]:
+    return get_frontend_rules_payload()
+
+
 @app.get("/api/samples")
 def list_samples() -> dict[str, Any]:
     paths = ensure_sample_datasets()
@@ -148,22 +157,25 @@ def list_samples() -> dict[str, Any]:
 
 
 @app.post("/api/load-sample/{sample_id}")
-def load_sample(sample_id: str) -> dict[str, Any]:
+def load_sample(sample_id: str, max_rows: int | None = None) -> dict[str, Any]:
     global ACTIVE_SESSION_ID
     paths = ensure_sample_datasets()
     if sample_id not in paths:
         raise HTTPException(status_code=404, detail=f"Unknown sample dataset: {sample_id}")
 
     meta = SAMPLE_META[sample_id]
-    raw_df = pd.read_csv(paths[sample_id])
-    profile = profile_and_clean(raw_df)
+    content = paths[sample_id].read_bytes()
+    clean_res = clean_uploaded_file(content, meta["filename"], max_rows=max_rows)
+    profile = profile_and_clean(clean_res.cleaned_df)
 
     session_id = uuid.uuid4().hex[:12]
     SESSIONS[session_id] = AnalysisSession(
         session_id=session_id,
         dataset_name=meta["name"],
-        raw_df=raw_df,
+        raw_df=clean_res.cleaned_df,
         profile=profile,
+        cleaning_report=clean_res.to_dict(),
+        source_filename=meta["filename"],
     )
     ACTIVE_SESSION_ID = session_id
 
@@ -171,13 +183,17 @@ def load_sample(sample_id: str) -> dict[str, Any]:
         "session_id": session_id,
         "dataset_name": meta["name"],
         "filename": meta["filename"],
+        "cleaning_report": clean_res.to_dict(),
         "profile": profile.to_dict(),
         "preview_rows": _df_preview_records(profile.cleaned_df, 8),
     }
 
 
 @app.post("/api/upload")
-async def upload_dataset(file: UploadFile = File(...)) -> dict[str, Any]:
+async def upload_dataset(
+    file: UploadFile = File(...),
+    max_rows: int | None = Form(default=None),
+) -> dict[str, Any]:
     global ACTIVE_SESSION_ID
     if not file.filename:
         raise HTTPException(status_code=400, detail="Please choose a file before uploading.")
@@ -189,8 +205,8 @@ async def upload_dataset(file: UploadFile = File(...)) -> dict[str, Any]:
         )
 
     try:
-        raw_df = load_dataframe(content, file.filename)
-        profile = profile_and_clean(raw_df)
+        clean_res = clean_uploaded_file(content, file.filename, max_rows=max_rows)
+        profile = profile_and_clean(clean_res.cleaned_df)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception:
@@ -204,8 +220,10 @@ async def upload_dataset(file: UploadFile = File(...)) -> dict[str, Any]:
     SESSIONS[session_id] = AnalysisSession(
         session_id=session_id,
         dataset_name=display_name,
-        raw_df=raw_df,
+        raw_df=clean_res.cleaned_df,
         profile=profile,
+        cleaning_report=clean_res.to_dict(),
+        source_filename=file.filename,
     )
     ACTIVE_SESSION_ID = session_id
 
@@ -213,6 +231,7 @@ async def upload_dataset(file: UploadFile = File(...)) -> dict[str, Any]:
         "session_id": session_id,
         "dataset_name": display_name,
         "filename": file.filename,
+        "cleaning_report": clean_res.to_dict(),
         "profile": profile.to_dict(),
         "preview_rows": _df_preview_records(profile.cleaned_df, 8),
     }
@@ -256,7 +275,11 @@ def analyze_dataset(req: AnalyzeRequest) -> dict[str, Any]:
     if "Priority_Tier" in fact_df.columns:
         order = {"High": 0, "Medium": 1, "Low": 2}
         fact_df["_ord"] = fact_df["Priority_Tier"].map(order).fillna(3)
-        fact_df = fact_df.sort_values("_ord").drop(columns=["_ord"])
+        if "Prediction_Delta" in fact_df.columns:
+            fact_df["_delta_num"] = pd.to_numeric(fact_df["Prediction_Delta"], errors="coerce").fillna(0.0)
+            fact_df = fact_df.sort_values(["_ord", "_delta_num"], ascending=[True, True]).drop(columns=["_ord", "_delta_num"])
+        else:
+            fact_df = fact_df.sort_values("_ord").drop(columns=["_ord"])
 
     fact_total_rows = int(len(fact_df))
     fact_rows_out = _df_preview_records(fact_df, 2500)
@@ -301,6 +324,10 @@ def analyze_dataset(req: AnalyzeRequest) -> dict[str, Any]:
         "prescriptive": presc_dict,
         "rating_view": presc_dict.get("rating_view"),
         "summary_takeaway": presc_dict.get("summary_takeaway", ""),
+        "display_item_col": presc_dict.get("display_item_col"),
+        "outcome_meta": presc_dict.get("outcome_meta"),
+        "domain_info": presc_dict.get("domain_info"),
+        "target_unit": presc_dict.get("target_unit"),
         "export": export_info,
         "kpi_summary": kpi_summary,
         "model_metadata": meta_row,
@@ -321,6 +348,18 @@ def simulate(req: SimulateRequest) -> dict[str, Any]:
     if not session.ml_result:
         raise HTTPException(status_code=400, detail="Run analysis first before simulating What-If scenarios.")
     return simulate_what_if(session.ml_result, req.overrides)
+
+
+@app.get("/api/download/cleaned/{session_id}")
+def download_cleaned_csv(session_id: str):
+    session = _get_session(session_id)
+    csv_bytes = session.raw_df.to_csv(index=False, encoding="utf-8-sig").encode("utf-8-sig")
+    stem = Path(session.source_filename).stem.replace(" ", "_")
+    return StreamingResponse(
+        io.BytesIO(csv_bytes),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="cleaned_{stem}.csv"'},
+    )
 
 
 @app.get("/api/download/{artifact}")

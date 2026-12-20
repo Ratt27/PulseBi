@@ -41,6 +41,9 @@ ACCOUNTING_NEG_RE = re.compile(r"^\((.+)\)$")
 
 # Explicit outcome / decision columns rank highest over raw descriptive numbers
 EXPLICIT_OUTCOME_KEYWORDS = [
+    ("net_profit", 108),
+    ("gross_profit", 107),
+    ("profit", 106),
     ("rating", 104),
     ("stars", 102),
     ("review_score", 102),
@@ -48,9 +51,6 @@ EXPLICIT_OUTCOME_KEYWORDS = [
     ("attrition", 100),
     ("revenue", 100),
     ("sales", 98),
-    ("gross_profit", 98),
-    ("net_profit", 98),
-    ("profit", 96),
     ("target", 96),
     ("outcome", 95),
     ("result", 94),
@@ -125,43 +125,45 @@ UNIT_SUFFIX_MAP = {
 }
 DROP_SUFFIX_RE = re.compile(r"_(90d|30d|60d|12m|7d|flag|ind|bin|bool|num|val)$", re.IGNORECASE)
 
+SPORTS_TEAM_ABBR = {
+    "pak": "Pakistan",
+    "ind": "India",
+    "aus": "Australia",
+    "eng": "England",
+    "rsa": "South Africa",
+    "nz": "New Zealand",
+    "sl": "Sri Lanka",
+    "ban": "Bangladesh",
+    "afg": "Afghanistan",
+    "wi": "West Indies",
+    "zim": "Zimbabwe",
+    "ire": "Ireland",
+    "ned": "Netherlands",
+    "sco": "Scotland",
+}
+SPORTS_STAT_TOKENS = {
+    "runs", "run", "wkts", "wkt", "wickets", "wicket", "score", "scored",
+    "overs", "over", "rr", "nrr", "sr", "econ", "economy", "fours", "sixes",
+    "extras", "balls", "goals", "goal", "points", "pts", "wins", "win",
+    "losses", "loss", "margin", "target", "batting", "bowling", "innings",
+}
+SPORTS_STAT_LABEL_MAP = {
+    "wkts": "Wickets",
+    "wkt": "Wicket",
+    "rr": "Run Rate",
+    "nrr": "Net Run Rate",
+    "sr": "Strike Rate",
+    "econ": "Economy Rate",
+    "pts": "Points",
+}
 
-def humanize_column_name(name: str) -> str:
-    """Turn snake_case/camelCase column names into readable labels preserving units like (°C), (%), (hPa), (km/h)."""
-    s = str(name or "").strip()
-    if not s:
-        return ""
-    if s == "Record_Volume":
-        return "Record Count"
-    if s == "Predicted_Target":
-        return "Expected Result"
-    if s == "Prediction_Delta":
-        return "Difference from Expected"
-    if s == "Priority_Tier":
-        return "Status"
-    if s == "Row_Prescription":
-        return "What To Do Next"
-    if s == "Action_Category":
-        return "Focus Area"
 
-    # Drop purely technical time-window suffixes
-    s = DROP_SUFFIX_RE.sub("", s)
-    # Extract trailing unit suffix BEFORE camelCase splitting (so _hPa stays hPa, not h_Pa)
-    unit_suffix = ""
-    parts = [t for t in re.split(r"[_\-\s]+", s) if t]
-    if len(parts) >= 2 and parts[-1].lower() in UNIT_SUFFIX_MAP:
-        unit_suffix = f" {UNIT_SUFFIX_MAP[parts[-1].lower()]}"
-        parts = parts[:-1]
-    body = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", " ".join(parts))
-    tokens = [t for t in body.split(" ") if t]
-    if not tokens:
-        return str(name)
+from backend.insight_rules import detect_domain, humanize_col_smart, load_rules
 
-    words = [
-        t.upper() if t.lower() in PRESERVE_ACRONYMS else t.capitalize()
-        for t in tokens
-    ]
-    return f"{' '.join(words)}{unit_suffix}".strip()
+
+def humanize_column_name(name: str, domain_id: str | None = None) -> str:
+    """Turn snake_case/camelCase column names into readable labels using insight_rules.json."""
+    return humanize_col_smart(name, domain_id=domain_id)
 
 
 def _friendly_type_label(ctype: str) -> str:
@@ -729,11 +731,24 @@ def profile_and_clean(
             cleaned = cleaned.drop_duplicates().reset_index(drop=True)
             duplicates_removed = dup_cnt
 
-    # Candidate goals
+    # Keep currency_symbols metadata attached across copies/drops
+    curr_meta = dict(df.attrs.get("currency_symbols", {})) if hasattr(df, "attrs") else {}
+    if curr_meta:
+        cleaned.attrs["currency_symbols"] = curr_meta
+
+    # Candidate goals (domain-aware via insight_rules.json)
+    dom_info = detect_domain(cleaned)
+    dom_target_kws = load_rules()["domains"].get(dom_info["id"], {}).get("target_priority", [])
     candidates: list[dict[str, Any]] = []
     for col in cleaned.columns:
         ctype = column_types[col]
         score, reason = _score_target_candidate(col, ctype, cleaned[col])
+        if score > 0 and dom_target_kws:
+            cl = col.lower()
+            for rank_i, kw in enumerate(dom_target_kws):
+                if kw.lower() in cl:
+                    score = max(score, 108 - rank_i * 2)
+                    break
         if score > 0:
             candidates.append(
                 {

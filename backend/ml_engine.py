@@ -30,6 +30,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import LabelEncoder, OneHotEncoder
 
+from backend.insight_rules import is_leakage_pair
 from backend.profiler import ProfileResult
 
 warnings.filterwarnings("ignore", category=UserWarning)
@@ -157,6 +158,24 @@ def _detect_positive_class(classes: list[str]) -> str:
     return str(classes[-1])
 
 
+LEAKAGE_GROUPS = [
+    # When predicting Sales/Revenue, exclude Profit/Margin (derived outcome) so actionable levers lead
+    (
+        re.compile(r"(sales|revenue|gmv|turnover)", re.IGNORECASE),
+        re.compile(r"(profit|margin|ebitda|gross_?profit|net_?profit)", re.IGNORECASE),
+    ),
+    # When predicting Profit, exclude duplicate Profit/Margin variants
+    (
+        re.compile(r"(profit|margin|ebitda)", re.IGNORECASE),
+        re.compile(r"(gross_?profit|net_?profit|profit_?margin|profit_?ratio|margin_?pct)", re.IGNORECASE),
+    ),
+]
+
+
+def _is_leakage_col(target: str, col: str) -> bool:
+    return is_leakage_pair(target, col)
+
+
 def _prepare_feature_matrix(
     df: pd.DataFrame, profile: ProfileResult
 ) -> tuple[pd.DataFrame, list[str], list[str]]:
@@ -164,7 +183,9 @@ def _prepare_feature_matrix(
     excluded = set(profile.id_columns) | set(profile.context_columns) | {target} | set(profile.date_columns)
     base_cols = [
         c for c in df.columns
-        if c not in excluded and not _is_non_actionable_col(df, c)
+        if c not in excluded
+        and not _is_non_actionable_col(df, c)
+        and not _is_leakage_col(target, c)
     ]
 
     X = df[base_cols].copy()
@@ -603,9 +624,9 @@ def run_ml_pipeline(
         primary_metric_name = "R²"
         primary_metric_value = best_metrics["R2"]
 
-        # Full dataset predictions & residuals
+        # Full dataset predictions & Difference = Actual - Expected (negative = shortfall!)
         predictions = best_pipe.predict(X)
-        prediction_deltas = predictions - y
+        prediction_deltas = y - predictions
         baseline_kpi = float(np.mean(y))
         predicted_kpi = float(np.mean(predictions))
         y_num_for_dir = y
@@ -784,12 +805,13 @@ def _run_summary_pipeline(
     else:
         values = np.ones(len(df), dtype=float)
 
-    # Compute frequency-based driver weights across actionable non-ID, non-age columns
+    # Compute frequency-based driver weights across actionable non-ID, non-age, non-leakage columns
     candidate_cols = [
         c for c in df.columns
         if c not in set(profile.id_columns)
         and c != target
         and not _is_non_actionable_col(df, c)
+        and not _is_leakage_col(target, c)
     ]
     if not candidate_cols:
         candidate_cols = [c for c in df.columns if c != target][:5]

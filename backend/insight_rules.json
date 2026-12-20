@@ -1,0 +1,390 @@
+{
+  "version": "1.0.0",
+  "description": "Universal, dataset-agnostic rules for domain detection, leakage exclusion, column humanization, value formatting, and plain-English insight generation.",
+  "currency": {
+    "symbols": ["₹", "$", "€", "£", "¥"],
+    "default_symbol": "$",
+    "symbol_name_hints": {
+      "₹": ["inr", "rupee", "rupees", "rs", "₹"],
+      "$": ["usd", "dollar", "dollars", "$"],
+      "€": ["eur", "euro", "euros", "€"],
+      "£": ["gbp", "pound", "pounds", "£"],
+      "¥": ["jpy", "yen", "cny", "yuan", "¥"]
+    },
+    "column_keywords": [
+      "revenue", "sales", "profit", "cost", "charge", "charges", "spend", "spent",
+      "price", "mrr", "arr", "amount", "gmv", "income", "salary", "wage", "pay",
+      "billing", "bill", "fee", "fees", "expense", "budget", "margin", "ebitda",
+      "payout", "bonus", "compensation", "tuition", "rent", "fare", "turnover",
+      "arpu", "aov", "ltv", "clv"
+    ]
+  },
+  "percentage_keywords": [
+    "pct", "percent", "percentage", "rate", "ratio", "share", "margin_pct",
+    "conversion_rate", "churn_rate", "retention_rate", "utilization", "occupancy",
+    "attendance", "yield", "accuracy", "completion"
+  ],
+  "leakage_pairs": [
+    {
+      "group_a": ["sales", "revenue", "gmv", "turnover", "total_sales", "gross_sales", "net_sales"],
+      "group_b": ["profit", "net_profit", "gross_profit", "operating_profit", "margin", "ebitda", "profit_margin"],
+      "bidirectional": true,
+      "reason": "Profit and Sales are directly derived from each other; excluding the circular column highlights actionable levers."
+    },
+    {
+      "group_a": ["total_cost", "total_expense"],
+      "group_b": ["unit_cost", "cost_per_unit", "cogs", "net_profit"],
+      "bidirectional": true,
+      "reason": "Directly derived cost totals hide operational drivers."
+    },
+    {
+      "group_a": ["churn", "churned", "attrition", "cancelled", "canceled"],
+      "group_b": ["churn_date", "cancel_date", "cancel_reason", "churn_reason", "exit_date", "exit_reason", "termination_date"],
+      "bidirectional": false,
+      "reason": "Post-outcome fields are only known after the event occurs."
+    },
+    {
+      "group_a": ["salary", "compensation", "annual_pay"],
+      "group_b": ["net_pay", "gross_pay", "take_home", "monthly_salary", "hourly_wage"],
+      "bidirectional": true,
+      "reason": "Pay variants directly leak salary."
+    },
+    {
+      "group_a": ["readmitted", "readmission", "mortality", "outcome"],
+      "group_b": ["discharge_disposition", "death_date", "followup_outcome"],
+      "bidirectional": false,
+      "reason": "Post-discharge fields leak the clinical outcome."
+    }
+  ],
+  "identifier_rules": {
+    "skip_exact_or_regex": [
+      "^row[_\\s-]*id$",
+      "^index$",
+      "^unnamed",
+      "^sr[_\\s.-]*no$",
+      "^s[_\\s.-]*no$",
+      "^sl[_\\s.-]*no$",
+      "^serial",
+      "^id$",
+      "^uuid$",
+      "^guid$",
+      "^record[_\\s-]*id$"
+    ],
+    "allowed_descriptive_ids": ["order id", "transaction id", "invoice id", "ticket id", "case id"],
+    "preferred_item_patterns": [
+      ["product name", 100],
+      ["item name", 98],
+      ["service name", 96],
+      ["patient name", 96],
+      ["employee name", 96],
+      ["student name", 96],
+      ["match", 95],
+      ["fixture", 94],
+      ["customer name", 94],
+      ["account name", 92],
+      ["client name", 90],
+      ["company name", 88],
+      ["store name", 86],
+      ["venue", 86],
+      ["stadium", 85],
+      ["ground", 85],
+      ["sub-category", 84],
+      ["sub category", 84],
+      ["subcategory", 84],
+      ["product", 82],
+      ["tournament", 82],
+      ["diagnosis", 80],
+      ["condition", 78],
+      ["treatment", 78],
+      ["role", 76],
+      ["job title", 76],
+      ["order id", 74],
+      ["transaction id", 74],
+      ["invoice id", 74],
+      ["ticket id", 74],
+      ["case id", 74],
+      ["sku", 72],
+      ["title", 72],
+      ["name", 70],
+      ["city", 64],
+      ["department", 62],
+      ["category", 60],
+      ["segment", 54],
+      ["region", 50]
+    ]
+  },
+  "domains": {
+    "sales_finance": {
+      "label": "Sales & Finance",
+      "column_signals": ["sales", "revenue", "profit", "discount", "order", "sub-category", "product", "invoice", "gmv", "mrr", "arr", "margin", "cost", "price", "billing", "expense", "quantity", "ship mode"],
+      "target_priority": ["net_profit", "gross_profit", "profit", "revenue", "sales", "mrr", "arr", "gmv", "margin", "income", "amount", "cost"],
+      "outcome_style": "metric",
+      "context_cols": {
+        "entity": ["sub-category", "sub category", "product line", "category", "product name", "service", "department"],
+        "place": ["region", "territory", "market", "city", "country", "state", "store"],
+        "group": ["segment", "channel", "tier", "customer segment"],
+        "action": ["discount", "ship mode", "shipping", "quantity", "qty", "units", "promo", "coupon"]
+      }
+    },
+    "healthcare": {
+      "label": "Healthcare",
+      "column_signals": ["patient", "diagnosis", "hospital", "clinic", "readmitted", "readmission", "bmi", "glucose", "blood_pressure", "bp", "heart_rate", "symptom", "treatment", "ward", "doctor", "length_of_stay", "los", "dosage", "medication", "hemoglobin", "cholesterol", "age"],
+      "target_priority": ["readmitted", "readmission", "outcome", "mortality", "length_of_stay", "recovery", "billing", "cost", "charges", "risk", "diagnosis_confirmed", "status", "score"],
+      "outcome_style": "clinical",
+      "context_cols": {
+        "entity": ["diagnosis", "condition", "treatment", "procedure", "department", "ward", "specialty", "medication"],
+        "place": ["hospital", "clinic", "facility", "wing", "ward", "region", "city"],
+        "group": ["age_group", "insurance", "gender", "admission_type", "risk_tier"],
+        "action": ["length_of_stay", "dosage", "wait_time", "follow_up", "visits", "days_in_hospital"]
+      }
+    },
+    "sports": {
+      "label": "Sports",
+      "column_signals": ["winner", "match", "fixture", "tournament", "series", "venue", "stadium", "ground", "inning", "innings", "toss", "runs", "wkts", "wickets", "overs", "goals", "opponent", "player", "team", "league", "points", "run_rate", "strike_rate"],
+      "target_priority": ["winner", "match_result", "won", "victory", "result", "outcome", "points", "score", "runs", "goals", "margin"],
+      "outcome_style": "match",
+      "context_cols": {
+        "entity": ["tournament", "series", "league", "cup", "competition", "format", "event", "stage"],
+        "place": ["venue", "stadium", "ground", "city", "country"],
+        "group": ["opponent", "team", "toss_decision", "inning", "innings"],
+        "action": ["runs", "wickets", "wkts", "overs", "goals", "strike_rate", "run_rate", "margin"]
+      }
+    },
+    "hr": {
+      "label": "HR & People",
+      "column_signals": ["employee", "attrition", "salary", "department", "job_role", "job role", "tenure", "overtime", "satisfaction", "performance", "promotion", "manager", "headcount", "absenteeism", "training", "work_life_balance", "hiring", "turnover"],
+      "target_priority": ["attrition", "turnover", "left", "resigned", "retained", "performance", "rating", "satisfaction", "salary", "compensation", "promotion", "status"],
+      "outcome_style": "people",
+      "context_cols": {
+        "entity": ["job_role", "job role", "role", "title", "position", "department", "team"],
+        "place": ["office", "location", "city", "region", "branch"],
+        "group": ["level", "band", "education", "contract_type", "shift"],
+        "action": ["overtime", "training", "tenure", "years_at_company", "commute", "bonus", "raise"]
+      }
+    },
+    "operations": {
+      "label": "Operations",
+      "column_signals": ["delivery", "shipment", "dispatch", "lead_time", "delay", "defect", "downtime", "warehouse", "inventory", "stock", "supplier", "vendor", "fulfillment", "sla", "cycle_time", "throughput", "ticket", "resolution", "capacity", "plant", "factory", "machine"],
+      "target_priority": ["delayed", "on_time", "sla_met", "defect", "downtime", "lead_time", "cycle_time", "delivery_days", "resolution_time", "cost", "efficiency", "throughput", "status"],
+      "outcome_style": "ops",
+      "context_cols": {
+        "entity": ["supplier", "vendor", "warehouse", "plant", "factory", "machine", "line", "carrier", "process"],
+        "place": ["region", "zone", "hub", "route", "city", "facility", "site"],
+        "group": ["priority", "shift", "tier", "shipping_mode", "product_type"],
+        "action": ["lead_time", "delay", "stock", "inventory", "load", "downtime", "wait_time", "defect_count"]
+      }
+    },
+    "reviews_feedback": {
+      "label": "Customer Feedback",
+      "column_signals": ["review", "comment", "feedback", "rating", "stars", "sentiment", "nps", "csat", "complaint", "remarks"],
+      "target_priority": ["rating", "stars", "review_score", "nps", "csat", "satisfaction", "sentiment", "score"],
+      "outcome_style": "rating",
+      "context_cols": {
+        "entity": ["product", "service", "category", "source", "platform", "channel"],
+        "place": ["location", "branch", "store", "city"],
+        "group": ["sentiment", "source", "tier"],
+        "action": ["response_time", "wait_time", "delivery_days"]
+      }
+    },
+    "customer_retention": {
+      "label": "Customer Retention",
+      "column_signals": ["churn", "retention", "renew", "renewal", "subscription", "plan", "contract", "tenure", "support_ticket", "ticket", "usage", "login", "account", "member"],
+      "target_priority": ["churn", "churned", "retained", "renewal", "cancelled", "canceled", "status", "mrr", "ltv"],
+      "outcome_style": "retention",
+      "context_cols": {
+        "entity": ["plan", "tier", "product", "subscription", "package"],
+        "place": ["region", "country", "city", "market"],
+        "group": ["contract", "segment", "payment_method", "channel"],
+        "action": ["support_tickets", "monthly_charges", "usage", "logins", "tenure", "discount"]
+      }
+    },
+    "weather_environment": {
+      "label": "Weather & Environment",
+      "column_signals": ["temperature", "temp", "humidity", "rain", "precip", "cloud", "wind", "pressure", "uv", "aqi", "weather", "umbrella", "dew", "visibility", "solar"],
+      "target_priority": ["umbrella", "rain", "aqi", "temperature", "temp", "precip", "humidity", "index", "score"],
+      "outcome_style": "observation",
+      "context_cols": {
+        "entity": ["condition", "weather", "station", "city"],
+        "place": ["city", "station", "location", "region"],
+        "group": ["season", "month", "day_type"],
+        "action": []
+      }
+    },
+    "general": {
+      "label": "General Data",
+      "column_signals": [],
+      "target_priority": ["target", "outcome", "result", "status", "score", "value", "amount", "total"],
+      "outcome_style": "metric",
+      "context_cols": {
+        "entity": ["category", "group", "type", "department", "item", "name"],
+        "place": ["location", "region", "city", "country", "area"],
+        "group": ["segment", "tier", "class", "channel"],
+        "action": []
+      }
+    }
+  },
+  "abbreviations": {
+    "acronyms": [
+      "id", "nps", "csat", "roas", "roi", "mrr", "arr", "aov", "clv", "ltv", "gmv",
+      "hr", "it", "ai", "sku", "url", "api", "usa", "uk", "eu", "emea", "apac",
+      "usd", "eur", "inr", "gbp", "gdp", "aqi", "bmi", "bp", "los", "sla", "rpm",
+      "mph", "uae", "kpi", "ebitda", "cogs", "qty"
+    ],
+    "general_word_expansions": {
+      "avg": "Average",
+      "num": "Number of",
+      "cnt": "Count",
+      "qty": "Quantity",
+      "amt": "Amount",
+      "pct": "Percent",
+      "rev": "Revenue",
+      "disc": "Discount",
+      "cust": "Customer",
+      "emp": "Employee",
+      "dept": "Department",
+      "mgmt": "Management",
+      "perf": "Performance",
+      "sat": "Satisfaction",
+      "resp": "Response",
+      "req": "Request",
+      "los": "Length of Stay",
+      "bp": "Blood Pressure",
+      "hr": "HR",
+      "wk": "Week",
+      "wkly": "Weekly",
+      "mo": "Month",
+      "yr": "Year",
+      "yrs": "Years"
+    },
+    "sports_teams": {
+      "pak": "Pakistan",
+      "ind": "India",
+      "aus": "Australia",
+      "eng": "England",
+      "rsa": "South Africa",
+      "nz": "New Zealand",
+      "sl": "Sri Lanka",
+      "ban": "Bangladesh",
+      "afg": "Afghanistan",
+      "wi": "West Indies",
+      "zim": "Zimbabwe",
+      "ire": "Ireland",
+      "ned": "Netherlands",
+      "sco": "Scotland"
+    },
+    "sports_stats": {
+      "runs": "Runs",
+      "run": "Run",
+      "wkts": "Wickets",
+      "wkt": "Wicket",
+      "wickets": "Wickets",
+      "wicket": "Wicket",
+      "rr": "Run Rate",
+      "nrr": "Net Run Rate",
+      "sr": "Strike Rate",
+      "econ": "Economy Rate",
+      "pts": "Points"
+    },
+    "unit_suffixes": {
+      "pct": "(%)",
+      "percent": "(%)",
+      "percentage": "(%)",
+      "c": "(°C)",
+      "celsius": "(°C)",
+      "degc": "(°C)",
+      "f": "(°F)",
+      "fahrenheit": "(°F)",
+      "degf": "(°F)",
+      "hpa": "(hPa)",
+      "kpa": "(kPa)",
+      "kmh": "(km/h)",
+      "kph": "(km/h)",
+      "mph": "(mph)",
+      "ms": "(m/s)",
+      "mm": "(mm)",
+      "cm": "(cm)",
+      "km": "(km)",
+      "mi": "(mi)",
+      "kg": "(kg)",
+      "kgs": "(kg)",
+      "lb": "(lb)",
+      "lbs": "(lb)",
+      "gm": "(g)",
+      "gms": "(g)",
+      "usd": "(USD)",
+      "eur": "(EUR)",
+      "inr": "(INR)",
+      "gbp": "(GBP)",
+      "hrs": "(hrs)",
+      "hr": "(hr)",
+      "min": "(min)",
+      "sec": "(sec)",
+      "days": "(days)",
+      "yrs": "(yrs)"
+    }
+  },
+  "banned_phrases": [
+    {
+      "pattern": "watch\\s+.+?\\s+as an early clue[^.]*\\.?",
+      "replacement": "This factor closely tracks changes in your outcome."
+    },
+    {
+      "pattern": "\\bas an early clue\\b",
+      "replacement": "as a useful signal"
+    },
+    {
+      "pattern": "\\bplan ahead when\\b",
+      "replacement": "keep an eye on periods when"
+    },
+    {
+      "pattern": "\\bnegative drag\\b",
+      "replacement": "downward pressure"
+    },
+    {
+      "pattern": "\\bvariance\\b",
+      "replacement": "shift"
+    },
+    {
+      "pattern": "\\bregression\\b",
+      "replacement": "estimate"
+    },
+    {
+      "pattern": "\\bclassification\\b",
+      "replacement": "outcome check"
+    },
+    {
+      "pattern": "\\bfeature importance\\b",
+      "replacement": "key factors"
+    },
+    {
+      "pattern": "\\brandom forest\\b",
+      "replacement": "Smart Forecast Engine"
+    },
+    {
+      "pattern": "\\bgradient boosting\\b",
+      "replacement": "Smart Forecast Engine"
+    },
+    {
+      "pattern": "\\bPredicted_Target\\b",
+      "replacement": "expected result"
+    },
+    {
+      "pattern": "\\bPrediction_Delta\\b",
+      "replacement": "difference from expected"
+    },
+    {
+      "pattern": "\\bPriority_Tier\\b",
+      "replacement": "status"
+    },
+    {
+      "pattern": "\\bRow_Prescription\\b",
+      "replacement": "next step"
+    }
+  ],
+  "formatting": {
+    "positive_color_light_ui": "#15803D",
+    "negative_color_light_ui": "#E5484D",
+    "neutral_color_light_ui": "#3A3C42",
+    "watch_color_light_ui": "#8A5A00"
+  }
+}

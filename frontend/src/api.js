@@ -19,14 +19,16 @@ export async function fetchSamples() {
   return handleResponse(res);
 }
 
-export async function loadSampleDataset(sampleId) {
-  const res = await fetch(`${API_BASE}/load-sample/${sampleId}`, { method: 'POST' });
+export async function loadSampleDataset(sampleId, maxRows = null) {
+  const qs = maxRows ? `?max_rows=${encodeURIComponent(maxRows)}` : '';
+  const res = await fetch(`${API_BASE}/load-sample/${sampleId}${qs}`, { method: 'POST' });
   return handleResponse(res);
 }
 
-export async function uploadDatasetFile(file) {
+export async function uploadDatasetFile(file, maxRows = null) {
   const form = new FormData();
   form.append('file', file);
+  if (maxRows) form.append('max_rows', String(maxRows));
   const res = await fetch(`${API_BASE}/upload`, { method: 'POST', body: form });
   return handleResponse(res);
 }
@@ -56,4 +58,8 @@ export async function runWhatIfSimulation({ sessionId, overrides }) {
 
 export function getDownloadUrl(artifact) {
   return `${API_BASE}/download/${artifact}`;
+}
+
+export function getCleanedCsvUrl(sessionId) {
+  return `${API_BASE}/download/cleaned/${sessionId}`;
 }

@@ -1,10 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { Check, Loader2, X } from 'lucide-react';
-import { humanizeLabel } from '../utils/formatLabel';
+import {
+  formatCallBadge,
+  formatMetricValue,
+  formatProbabilityLabel,
+  formatSignedDelta,
+  humanizeLabel,
+  isCurrencyColumn,
+} from '../utils/formatLabel';
 
 const STATUS_LABEL = { High: 'Urgent', Medium: 'Watch', Low: 'On Track' };
 
-export default function DetailDrawer({ item, isReviewed, onMarkReviewed, onClose, targetCol }) {
+export default function DetailDrawer({ item, isReviewed, onMarkReviewed, onClose, targetCol, outcomeMeta, targetUnit }) {
   const [ctaState, setCtaState] = useState(isReviewed ? 'done' : 'idle');
 
   useEffect(() => {
@@ -32,6 +39,15 @@ export default function DetailDrawer({ item, isReviewed, onMarkReviewed, onClose
   };
 
   const prio = item.priority || 'Medium';
+  const isClassification = Boolean(outcomeMeta?.is_classification);
+  const unitFmt = !isClassification ? (targetUnit || isCurrencyColumn(targetCol)) : null;
+  const deltaVal =
+    typeof item.delta === 'number'
+      ? item.delta
+      : typeof item.actual === 'number' && typeof item.expected === 'number'
+      ? item.actual - item.expected
+      : null;
+  const callMeta = isClassification ? formatCallBadge(item.delta, item.expected, outcomeMeta) : null;
 
   return (
     <div
@@ -73,25 +89,64 @@ export default function DetailDrawer({ item, isReviewed, onMarkReviewed, onClose
         </div>
 
         {(item.actual !== undefined || item.expected !== undefined || item.impact) && (
-          <div className="mt-5 grid grid-cols-2 gap-3">
+          <div className={`mt-5 grid gap-3 ${deltaVal !== null ? 'grid-cols-3' : 'grid-cols-2'}`}>
             {item.actual !== undefined && (
               <div className="rounded-[16px] border border-[#111216]/[0.07] bg-white p-4">
-                <p className="halden-micro">Actual {humanizeLabel(targetCol)}</p>
-                <p className="halden-num mt-1.5 text-[24px] font-light text-[#111216]">
+                <p className="halden-micro">{outcomeMeta?.is_match ? 'Winner' : `Actual ${humanizeLabel(targetCol)}`}</p>
+                <p
+                  className={`halden-num mt-1.5 text-[22px] font-light ${
+                    typeof item.actual === 'number' && item.actual < 0 ? 'text-[#E5484D]' : 'text-[#111216]'
+                  }`}
+                >
                   {typeof item.actual === 'number'
-                    ? item.actual.toLocaleString(undefined, { maximumFractionDigits: 2 })
+                    ? formatMetricValue(item.actual, unitFmt)
                     : String(item.actual)}
                 </p>
               </div>
             )}
             {item.expected !== undefined && (
               <div className="rounded-[16px] border border-[#111216]/[0.07] bg-[#FDF0D3]/60 p-4">
-                <p className="halden-micro text-[#8A5A00]">Expected Result</p>
-                <p className="halden-num mt-1.5 text-[24px] font-light text-[#111216]">
-                  {typeof item.expected === 'number'
-                    ? item.expected.toLocaleString(undefined, { maximumFractionDigits: 2 })
+                <p className="halden-micro text-[#8A5A00]">{outcomeMeta?.expected_header || 'Expected'}</p>
+                <p className="halden-num mt-1.5 text-[22px] font-light text-[#111216]">
+                  {isClassification && typeof item.expected === 'number'
+                    ? `${Math.round(Math.max(0, Math.min(1, item.expected)) * 100)}%`
+                    : typeof item.expected === 'number'
+                    ? formatMetricValue(item.expected, unitFmt)
                     : String(item.expected)}
                 </p>
+                {isClassification && typeof item.expected === 'number' && (
+                  <p className="mt-0.5 text-[10.5px] text-[#8A5A00]">
+                    {formatProbabilityLabel(item.expected, outcomeMeta)}
+                  </p>
+                )}
+              </div>
+            )}
+            {deltaVal !== null && (
+              <div className="rounded-[16px] border border-[#111216]/[0.07] bg-white p-4">
+                <p className="halden-micro">
+                  {isClassification ? (outcomeMeta?.call_header || 'Result vs Odds') : 'Difference'}
+                </p>
+                {isClassification ? (
+                  <p
+                    className={`mt-2 text-[17px] font-semibold ${
+                      callMeta?.tone === 'urgent'
+                        ? 'text-[#E5484D]'
+                        : callMeta?.tone === 'watch'
+                        ? 'text-[#8A5A00]'
+                        : 'text-[#111216]'
+                    }`}
+                  >
+                    {callMeta?.label}
+                  </p>
+                ) : (
+                  <p
+                    className={`halden-num mt-1.5 text-[22px] font-light ${
+                      deltaVal < 0 ? 'text-[#E5484D]' : deltaVal > 0 ? 'text-[#15803D]' : 'text-[#111216]'
+                    }`}
+                  >
+                    {formatSignedDelta(deltaVal, unitFmt)}
+                  </p>
+                )}
               </div>
             )}
           </div>

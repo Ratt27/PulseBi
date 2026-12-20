@@ -21,6 +21,8 @@ export default function App() {
   const [sessionId, setSessionId] = useState(null);
   const [datasetName, setDatasetName] = useState('');
   const [activeProfile, setActiveProfile] = useState(null);
+  const [cleaningReport, setCleaningReport] = useState(null);
+  const [maxRows, setMaxRows] = useState('');
   const [targetOverride, setTargetOverride] = useState('');
   const [capOutliers, setCapOutliers] = useState(true);
   const [forecastHorizon, setForecastHorizon] = useState(12);
@@ -79,6 +81,7 @@ export default function App() {
     setSessionId(payload.session_id);
     setDatasetName(payload.dataset_name);
     setActiveProfile(payload.profile);
+    setCleaningReport(payload.cleaning_report || null);
     setTargetOverride(payload.profile.selected_target);
     setAnalysisResult(null);
     setShowUploadPanel(true);
@@ -95,7 +98,7 @@ export default function App() {
     setIsLoadingProfile(true);
     setError('');
     try {
-      const payload = await loadSampleDataset(sampleId);
+      const payload = await loadSampleDataset(sampleId, maxRows ? Number(maxRows) : null);
       applyProfilePayload(payload);
     } catch (err) {
       setError(err.message);
@@ -108,7 +111,7 @@ export default function App() {
     setIsLoadingProfile(true);
     setError('');
     try {
-      const payload = await uploadDatasetFile(file);
+      const payload = await uploadDatasetFile(file, maxRows ? Number(maxRows) : null);
       applyProfilePayload(payload);
     } catch (err) {
       setError(err.message);
@@ -314,6 +317,8 @@ export default function App() {
           {(!analysisResult || showUploadPanel) && (
             <UploadAndProfile
               samples={samples}
+              sessionId={sessionId}
+              cleaningReport={cleaningReport}
               activeProfile={activeProfile}
               datasetName={datasetName}
               targetOverride={targetOverride}
@@ -322,6 +327,8 @@ export default function App() {
               setCapOutliers={setCapOutliers}
               forecastHorizon={forecastHorizon}
               setForecastHorizon={setForecastHorizon}
+              maxRows={maxRows}
+              setMaxRows={setMaxRows}
               onUploadFile={handleUploadFile}
               onLoadSample={handleLoadSample}
               onRunAnalysis={handleRunAnalysis}
@@ -365,6 +372,10 @@ export default function App() {
                   factForecast={analysisResult.fact_forecast}
                   factRows={analysisResult.fact_rows || analysisResult.fact_preview_rows || []}
                   targetCol={analysisResult.ml.target_column}
+                  displayItemCol={analysisResult.display_item_col}
+                  outcomeMeta={analysisResult.outcome_meta}
+                  domainInfo={analysisResult.domain_info}
+                  targetUnit={analysisResult.target_unit}
                   activeFilter={priorityFilter}
                   onSelectFilter={setPriorityFilter}
                   onOpenActions={() => handleSelectNav('actions')}
@@ -388,6 +399,9 @@ export default function App() {
                   columns={analysisResult.fact_columns || analysisResult.fact_preview_columns || []}
                   totalRows={analysisResult.fact_total_rows || 0}
                   targetCol={analysisResult.ml.target_column}
+                  displayItemCol={analysisResult.display_item_col}
+                  outcomeMeta={analysisResult.outcome_meta}
+                  targetUnit={analysisResult.target_unit}
                   priorityFilter={priorityFilter}
                   onPriorityFilterChange={setPriorityFilter}
                   searchQuery={searchQuery}
@@ -418,6 +432,8 @@ export default function App() {
         onMarkReviewed={handleMarkDone}
         onClose={() => setSelectedItem(null)}
         targetCol={analysisResult?.ml?.target_column || 'Result'}
+        outcomeMeta={analysisResult?.outcome_meta}
+        targetUnit={analysisResult?.target_unit}
       />
 
       {/* Export / Power BI Modal */}

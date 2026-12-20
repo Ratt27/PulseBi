@@ -8,7 +8,15 @@ import {
   ChevronRight,
   RotateCcw,
 } from 'lucide-react';
-import { humanizeLabel } from '../utils/formatLabel';
+import {
+  formatCallBadge,
+  formatMetricValue,
+  formatProbabilityLabel,
+  formatSignedDelta,
+  humanizeLabel,
+  isCurrencyColumn,
+  pickDisplayItemCol,
+} from '../utils/formatLabel';
 
 const STATUS_LABEL = { High: 'Urgent', Medium: 'Watch', Low: 'On Track' };
 const PRIORITY_RANK = { High: 0, Medium: 1, Low: 2 };
@@ -24,6 +32,9 @@ export default function PrescriptiveActionsTab({
   columns,
   totalRows,
   targetCol,
+  displayItemCol,
+  outcomeMeta,
+  targetUnit,
   priorityFilter,
   onPriorityFilterChange,
   searchQuery,
@@ -31,11 +42,13 @@ export default function PrescriptiveActionsTab({
   onOpenDetail,
   reviewedIds,
 }) {
+  const isClassification = Boolean(outcomeMeta?.is_classification);
   const [categoryFilter, setCategoryFilter] = useState('All');
-  const [sortCol, setSortCol] = useState('Prediction_Delta');
-  const [sortDir, setSortDir] = useState('desc');
+  const [sortCol, setSortCol] = useState(isClassification ? 'Priority_Tier' : 'Prediction_Delta');
+  const [sortDir, setSortDir] = useState('asc');
   const [pageSize, setPageSize] = useState(15);
   const [page, setPage] = useState(1);
+  const unitFmt = !isClassification ? (targetUnit || isCurrencyColumn(targetCol)) : null;
 
   const categories = useMemo(() => {
     const s = new Set();
@@ -45,10 +58,10 @@ export default function PrescriptiveActionsTab({
     return Array.from(s).sort();
   }, [rows]);
 
-  const contextCol = useMemo(() => {
-    const skip = new Set([targetCol, 'Predicted_Target', 'Prediction_Delta', 'Priority_Tier', 'Row_Prescription', 'Action_Category']);
-    return columns.find((c) => !skip.has(c)) || null;
-  }, [columns, targetCol]);
+  const contextCol = useMemo(
+    () => pickDisplayItemCol(columns, rows, targetCol, displayItemCol),
+    [columns, rows, targetCol, displayItemCol]
+  );
 
   const displayCols = useMemo(() => {
     const cols = [];
@@ -103,12 +116,12 @@ export default function PrescriptiveActionsTab({
   };
 
   const headerText = (col) => {
-    if (col === targetCol) return `Actual ${humanizeLabel(col)}`;
-    if (col === 'Predicted_Target') return 'Expected';
-    if (col === 'Prediction_Delta') return 'Difference';
+    if (col === targetCol) return outcomeMeta?.is_match ? 'Winner' : `Actual ${humanizeLabel(col)}`;
+    if (col === 'Predicted_Target') return outcomeMeta?.expected_header || 'Expected';
+    if (col === 'Prediction_Delta') return isClassification ? (outcomeMeta?.call_header || 'Result vs Odds') : 'Difference';
     if (col === 'Priority_Tier') return 'Status';
     if (col === 'Row_Prescription') return 'What To Do Next';
-    if (col === contextCol) return `Item`;
+    if (col === contextCol) return 'Item';
     return humanizeLabel(col);
   };
 
@@ -200,6 +213,7 @@ export default function PrescriptiveActionsTab({
                       priority: row.Priority_Tier,
                       actual: row[targetCol],
                       expected: row.Predicted_Target,
+                      delta: row.Prediction_Delta,
                       actionText: row.Row_Prescription,
                       meta: `${STATUS_LABEL[row.Priority_Tier] || row.Priority_Tier} item`,
                     })
@@ -229,15 +243,58 @@ export default function PrescriptiveActionsTab({
                       );
                     }
                     if (col === 'Prediction_Delta' && typeof val === 'number') {
+                      if (isClassification) {
+                        const call = formatCallBadge(val, row.Predicted_Target, outcomeMeta);
+                        return (
+                          <td key={col} className="whitespace-nowrap px-5 py-3.5">
+                            <span
+                              className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                                call.tone === 'urgent'
+                                  ? 'bg-[#E5484D]/12 text-[#C8282E]'
+                                  : call.tone === 'watch'
+                                  ? 'bg-[#FDF0D3] text-[#8A5A00]'
+                                  : 'bg-[#111216]/[0.05] text-[#3A3C42]'
+                              }`}
+                            >
+                              {call.label}
+                            </span>
+                          </td>
+                        );
+                      }
                       return (
                         <td
                           key={col}
                           className={`halden-num whitespace-nowrap px-5 py-3.5 font-semibold ${
-                            val < 0 ? 'text-[#E5484D]' : 'text-[#3A3C42]'
+                            val < 0 ? 'text-[#E5484D]' : val > 0 ? 'text-[#15803D]' : 'text-[#3A3C42]'
                           }`}
                         >
-                          {val > 0 ? '+' : ''}
-                          {val.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                          {formatSignedDelta(val, unitFmt)}
+                        </td>
+                      );
+                    }
+                    if (col === 'Predicted_Target' && isClassification && typeof val === 'number') {
+                      return (
+                        <td key={col} className="whitespace-nowrap px-5 py-3.5 font-medium text-[#111216]">
+                          {formatProbabilityLabel(val, outcomeMeta)}
+                        </td>
+                      );
+                    }
+                    if ((col === targetCol || col === 'Predicted_Target') && typeof val === 'number') {
+                      return (
+                        <td
+                          key={col}
+                          className={`halden-num whitespace-nowrap px-5 py-3.5 font-medium ${
+                            col === targetCol && val < 0 ? 'text-[#E5484D]' : 'text-[#111216]'
+                          }`}
+                        >
+                          {formatMetricValue(val, unitFmt)}
+                        </td>
+                      );
+                    }
+                    if (col === contextCol) {
+                      return (
+                        <td key={col} className="max-w-[230px] truncate px-5 py-3.5 font-medium text-[#111216]" title={String(val ?? '')}>
+                          {val ?? '—'}
                         </td>
                       );
                     }

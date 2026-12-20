@@ -8,7 +8,13 @@ import {
   Zap,
 } from 'lucide-react';
 import { useCountUp } from '../utils/useCountUp';
-import { humanizeLabel } from '../utils/formatLabel';
+import {
+  formatCallBadge,
+  formatSignedDelta,
+  humanizeLabel,
+  isCurrencyColumn,
+  pickDisplayItemCol,
+} from '../utils/formatLabel';
 
 const STATUS_LABEL = { High: 'Urgent', Medium: 'Watch', Low: 'On Track' };
 const TABS = [
@@ -25,24 +31,26 @@ function isCurrencyName(name = '') {
   );
 }
 
-function fmtHeroNum(val, isCurr, isPct, isRating) {
+function fmtHeroNum(val, isCurr, isPct, isRating, currSym = '$') {
   if (!Number.isFinite(val)) return '—';
   if (isRating) return `${val.toFixed(2)}`;
   if (isPct) return `${(val * 100).toFixed(1)}%`;
   const abs = Math.abs(val);
-  let body = val.toLocaleString(undefined, { maximumFractionDigits: abs >= 100 ? 0 : 1 });
-  if (abs >= 1_000_000) body = `${(val / 1_000_000).toFixed(2)}M`;
-  else if (abs >= 10_000) body = `${(val / 1_000).toFixed(1)}K`;
-  return isCurr ? `$${body}` : body;
+  const sign = val < 0 ? '-' : '';
+  let body = abs.toLocaleString(undefined, { maximumFractionDigits: abs >= 100 ? 0 : 1 });
+  if (abs >= 1_000_000) body = `${(abs / 1_000_000).toFixed(2)}M`;
+  else if (abs >= 10_000) body = `${(abs / 1_000).toFixed(1)}K`;
+  return isCurr ? `${sign}${currSym}${body}` : `${sign}${body}`;
 }
 
-function fmtShort(val, isCurr) {
+function fmtShort(val, isCurr, currSym = '$') {
   if (!Number.isFinite(val)) return '—';
   const abs = Math.abs(val);
-  let body = val.toLocaleString(undefined, { maximumFractionDigits: abs >= 100 ? 0 : 1 });
-  if (abs >= 1_000_000) body = `${(val / 1_000_000).toFixed(1)}M`;
-  else if (abs >= 10_000) body = `${(val / 1_000).toFixed(1)}K`;
-  return isCurr ? `$${body}` : body;
+  const sign = val < 0 ? '-' : '';
+  let body = abs.toLocaleString(undefined, { maximumFractionDigits: abs >= 100 ? 0 : 1 });
+  if (abs >= 1_000_000) body = `${(abs / 1_000_000).toFixed(1)}M`;
+  else if (abs >= 10_000) body = `${(abs / 1_000).toFixed(1)}K`;
+  return isCurr ? `${sign}${currSym}${body}` : `${sign}${body}`;
 }
 
 export default function HaldenOverview({
@@ -54,6 +62,10 @@ export default function HaldenOverview({
   factForecast,
   factRows,
   targetCol,
+  displayItemCol,
+  outcomeMeta,
+  domainInfo,
+  targetUnit,
   activeFilter,
   onSelectFilter,
   onOpenActions,
@@ -70,7 +82,9 @@ export default function HaldenOverview({
 }) {
   const isRating = Boolean(ratingView?.is_rating);
   const problemType = String(kpiSummary?.problem_type || ml.problem_type || '').toLowerCase();
-  const isCurr = !isRating && isCurrencyName(targetCol);
+  const isCurr = !isRating && (targetUnit ? targetUnit.unit_type === 'currency' : isCurrencyColumn(targetCol));
+  const currSym = targetUnit?.currency_symbol || '$';
+  const unitObj = targetUnit || (isCurr ? { unit_type: 'currency', currency_symbol: '$', decimals: 2 } : null);
   const isPct = !isRating && problemType === 'classification';
 
   const baseTarget = isRating
@@ -204,9 +218,8 @@ export default function HaldenOverview({
   const contextCol = useMemo(() => {
     const sample = factRows?.[0];
     if (!sample) return null;
-    const skip = new Set([targetCol, 'Predicted_Target', 'Prediction_Delta', 'Priority_Tier', 'Row_Prescription', 'Action_Category']);
-    return Object.keys(sample).find((k) => !skip.has(k)) || null;
-  }, [factRows, targetCol]);
+    return pickDisplayItemCol(Object.keys(sample), factRows, targetCol, displayItemCol);
+  }, [factRows, targetCol, displayItemCol]);
 
   const tableRows = useMemo(() => {
     const base = (factRows || []).filter((r) => tableTab === 'All' || r.Priority_Tier === tableTab);
@@ -221,19 +234,26 @@ export default function HaldenOverview({
           {/* Left Column: Huge light-weight metric + delta chip + 3 hairline stat rows */}
           <div className="flex flex-col justify-between xl:col-span-4">
             <div>
-              <p className="halden-micro">
-                {isRating
-                  ? 'Average Rating'
-                  : ml.has_forecast && ml.forecast_summary
-                  ? `Current ${ml.forecast_summary.frequency} Average · ${humanizeLabel(targetCol)}`
-                  : `Current Average · ${humanizeLabel(targetCol)}`}
-              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="halden-micro">
+                  {isRating
+                    ? 'Average Rating'
+                    : ml.has_forecast && ml.forecast_summary
+                    ? `Current ${ml.forecast_summary.frequency} Average · ${humanizeLabel(targetCol)}`
+                    : `Current Average · ${humanizeLabel(targetCol)}`}
+                </p>
+                {domainInfo?.label && domainInfo.id !== 'general' && (
+                  <span className="rounded-full bg-[#111216]/[0.06] px-2 py-0.5 text-[10px] font-medium text-[#3A3C42]">
+                    {domainInfo.label}
+                  </span>
+                )}
+              </div>
               <div className="mt-2 flex flex-wrap items-baseline gap-3">
                 <span
                   className="halden-num text-[72px] leading-[0.95] text-[#111216] sm:text-[84px]"
                   style={{ fontWeight: 260, letterSpacing: '-0.06em' }}
                 >
-                  {fmtHeroNum(animHero, isCurr, isPct, isRating)}
+                  {fmtHeroNum(animHero, isCurr, isPct, isRating, currSym)}
                 </span>
                 {isRating && (
                   <span className="halden-num text-[22px] font-light text-[#8A8D94]">/ 5</span>
@@ -263,7 +283,7 @@ export default function HaldenOverview({
                   {isRating ? '5-Star Reviews' : 'Expected Next Period'}
                 </span>
                 <span className="halden-num font-semibold text-[#111216]">
-                  {isRating ? nextTarget : fmtHeroNum(nextTarget, isCurr, isPct, false)}
+                  {isRating ? nextTarget : fmtHeroNum(nextTarget, isCurr, isPct, false, currSym)}
                 </span>
               </div>
               <div className="flex items-center justify-between py-3 text-[12.5px]">
@@ -390,7 +410,7 @@ export default function HaldenOverview({
                     {bars[hoveredBar.idx].label}{bars[hoveredBar.idx].isForecast ? ' · Forecast' : ''}
                   </p>
                   <p className="halden-num text-[12px] font-semibold text-white">
-                    {fmtShort(bars[hoveredBar.idx].value, isCurr && !isRating && !(ml.feature_importance && !factForecast?.length))}
+                    {fmtShort(bars[hoveredBar.idx].value, isCurr && !isRating && !(ml.feature_importance && !factForecast?.length), currSym)}
                   </p>
                 </div>
               )}
@@ -504,10 +524,13 @@ export default function HaldenOverview({
                   const prio = row.Priority_Tier || 'Low';
                   const actual = Number(row[targetCol]);
                   const expected = Number(row.Predicted_Target);
-                  const ratio = Number.isFinite(actual) && Number.isFinite(expected) && expected !== 0
+                  const ratio = isPct && Number.isFinite(expected)
+                    ? Math.min(100, Math.max(8, Math.round(expected * 100)))
+                    : Number.isFinite(actual) && Number.isFinite(expected) && expected !== 0
                     ? Math.min(100, Math.max(15, (Math.abs(actual) / Math.abs(expected)) * 70))
                     : 50;
                   const title = contextCol ? String(row[contextCol]) : `Item #${idx + 1}`;
+                  const callMeta = isPct ? formatCallBadge(row.Prediction_Delta, expected, outcomeMeta) : null;
                   return (
                     <tr
                       key={idx}
@@ -519,6 +542,7 @@ export default function HaldenOverview({
                           priority: prio,
                           actual: row[targetCol],
                           expected: row.Predicted_Target,
+                          delta: row.Prediction_Delta,
                           actionText: row.Row_Prescription,
                           meta: STATUS_LABEL[prio] || prio,
                         })
@@ -557,12 +581,44 @@ export default function HaldenOverview({
                           />
                         </div>
                       </td>
-                      <td className="halden-num whitespace-nowrap px-3 py-3.5 text-right font-semibold text-[#111216]">
-                        {isRating && Number.isFinite(actual)
-                          ? `${actual} / 5`
-                          : Number.isFinite(actual)
-                          ? fmtShort(actual, isCurr)
-                          : String(row[targetCol] ?? '—')}
+                      <td className="halden-num whitespace-nowrap px-3 py-3.5 text-right">
+                        {isPct && Number.isFinite(expected) ? (
+                          <>
+                            <p className="font-semibold text-[#111216]">
+                              {Math.round(expected * 100)}%
+                            </p>
+                            <p
+                              className={`text-[10.5px] font-medium ${
+                                callMeta?.tone === 'urgent' ? 'text-[#E5484D]' : 'text-[#8A8D94]'
+                              }`}
+                            >
+                              {callMeta?.label || String(row[targetCol] ?? '')}
+                            </p>
+                          </>
+                        ) : (
+                          <>
+                            <p className={`font-semibold ${Number.isFinite(actual) && actual < 0 ? 'text-[#E5484D]' : 'text-[#111216]'}`}>
+                              {isRating && Number.isFinite(actual)
+                                ? `${actual} / 5`
+                                : Number.isFinite(actual)
+                                ? fmtShort(actual, isCurr, currSym)
+                                : String(row[targetCol] ?? '—')}
+                            </p>
+                            {!isRating && typeof row.Prediction_Delta === 'number' && (
+                              <p
+                                className={`text-[10.5px] font-medium ${
+                                  row.Prediction_Delta < 0
+                                    ? 'text-[#E5484D]'
+                                    : row.Prediction_Delta > 0
+                                    ? 'text-[#15803D]'
+                                    : 'text-[#8A8D94]'
+                                }`}
+                              >
+                                {formatSignedDelta(row.Prediction_Delta, unitObj || isCurr)}
+                              </p>
+                            )}
+                          </>
+                        )}
                       </td>
                       <td className="whitespace-nowrap px-6 py-3.5 text-right">
                         <span

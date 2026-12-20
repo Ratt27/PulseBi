@@ -42,6 +42,38 @@ const UNIT_MAP = {
 
 const DROP_SUFFIX_RE = /_(90d|30d|60d|12m|7d|flag|ind|bin|bool|num|val)$/i;
 
+const SPORTS_TEAM_ABBR = {
+  pak: 'Pakistan',
+  ind: 'India',
+  aus: 'Australia',
+  eng: 'England',
+  rsa: 'South Africa',
+  nz: 'New Zealand',
+  sl: 'Sri Lanka',
+  ban: 'Bangladesh',
+  afg: 'Afghanistan',
+  wi: 'West Indies',
+  zim: 'Zimbabwe',
+  ire: 'Ireland',
+  ned: 'Netherlands',
+  sco: 'Scotland',
+};
+const SPORTS_STAT_TOKENS = new Set([
+  'runs', 'run', 'wkts', 'wkt', 'wickets', 'wicket', 'score', 'scored',
+  'overs', 'over', 'rr', 'nrr', 'sr', 'econ', 'economy', 'fours', 'sixes',
+  'extras', 'balls', 'goals', 'goal', 'points', 'pts', 'wins', 'win',
+  'losses', 'loss', 'margin', 'target', 'batting', 'bowling', 'innings',
+]);
+const SPORTS_STAT_LABEL_MAP = {
+  wkts: 'Wickets',
+  wkt: 'Wicket',
+  rr: 'Run Rate',
+  nrr: 'Net Run Rate',
+  sr: 'Strike Rate',
+  econ: 'Economy Rate',
+  pts: 'Points',
+};
+
 export function humanizeLabel(name) {
   if (!name) return '';
   let s = String(name).trim();
@@ -65,8 +97,172 @@ export function humanizeLabel(name) {
     .split(/\s+/)
     .filter(Boolean);
   if (!tokens.length) return String(name);
-  const words = tokens.map((w) =>
-    ACRONYMS.has(w.toLowerCase()) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()
-  );
+  const isSports = tokens.some((w) => SPORTS_STAT_TOKENS.has(w.toLowerCase()));
+  const words = tokens.map((w) => {
+    const wl = w.toLowerCase();
+    if (isSports && SPORTS_TEAM_ABBR[wl]) return SPORTS_TEAM_ABBR[wl];
+    if (isSports && SPORTS_STAT_LABEL_MAP[wl]) return SPORTS_STAT_LABEL_MAP[wl];
+    return ACRONYMS.has(wl) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+  });
   return `${words.join(' ')}${unit}`.trim();
+}
+
+const CURRENCY_KEYS = [
+  'revenue', 'sales', 'profit', 'cost', 'charge', 'spend',
+  'price', 'mrr', 'arr', 'amount', 'gmv', 'income', 'salary',
+];
+
+export function isCurrencyColumn(name = '') {
+  const l = String(name).toLowerCase();
+  return CURRENCY_KEYS.some((k) => l.includes(k));
+}
+
+export function formatMetricValue(val, isCurrOrUnit = false, decimals = 2) {
+  if (val === null || val === undefined || !Number.isFinite(Number(val))) return '—';
+  const num = Number(val);
+  const abs = Math.abs(num);
+  let sym = '';
+  let isPct = false;
+  let dec = decimals;
+  if (isCurrOrUnit && typeof isCurrOrUnit === 'object') {
+    if (isCurrOrUnit.unit_type === 'currency') sym = isCurrOrUnit.currency_symbol || '$';
+    else if (isCurrOrUnit.unit_type === 'percentage') isPct = true;
+    else if (isCurrOrUnit.unit_type === 'probability') return `${Math.round(Math.max(0, Math.min(1, num)) * 100)}%`;
+    else if (isCurrOrUnit.unit_type === 'rating') return `${num.toFixed(2)} / ${isCurrOrUnit.scale_max || 5}`;
+    if (typeof isCurrOrUnit.decimals === 'number') dec = isCurrOrUnit.decimals;
+  } else if (isCurrOrUnit === true) {
+    sym = '$';
+  }
+  const body = abs.toLocaleString(undefined, {
+    minimumFractionDigits: sym && dec === 2 ? 2 : 0,
+    maximumFractionDigits: dec,
+  });
+  const sign = num < 0 ? '-' : '';
+  if (isPct) return `${sign}${body}%`;
+  return sym ? `${sign}${sym}${body}` : `${sign}${body}`;
+}
+
+export function formatSignedDelta(val, isCurrOrUnit = false) {
+  if (val === null || val === undefined || !Number.isFinite(Number(val))) return '—';
+  const num = Number(val);
+  const abs = Math.abs(num);
+  let sym = '';
+  let isPct = false;
+  let dec = 2;
+  if (isCurrOrUnit && typeof isCurrOrUnit === 'object') {
+    if (isCurrOrUnit.unit_type === 'currency') sym = isCurrOrUnit.currency_symbol || '$';
+    else if (isCurrOrUnit.unit_type === 'percentage') isPct = true;
+    if (typeof isCurrOrUnit.decimals === 'number') dec = isCurrOrUnit.decimals;
+  } else if (isCurrOrUnit === true) {
+    sym = '$';
+  }
+  const body = abs.toLocaleString(undefined, {
+    minimumFractionDigits: sym && dec === 2 ? 2 : 0,
+    maximumFractionDigits: dec,
+  });
+  const sign = num < 0 ? '-' : num > 0 ? '+' : '';
+  if (isPct) return `${sign}${body}%`;
+  return sym ? `${sign}${sym}${body}` : `${sign}${body}`;
+}
+
+const SKIP_ITEM_RE = /^(row[_\s-]*id|index|unnamed|sr[_\s.-]*no|s[_\s.-]*no|sl[_\s.-]*no|serial|id)$/i;
+const PREFERRED_ITEM_PATTERNS = [
+  ['product name', 100],
+  ['item name', 98],
+  ['service name', 96],
+  ['patient name', 96],
+  ['employee name', 96],
+  ['student name', 96],
+  ['match', 95],
+  ['fixture', 94],
+  ['customer name', 94],
+  ['account name', 92],
+  ['client name', 90],
+  ['company name', 88],
+  ['store name', 86],
+  ['venue', 86],
+  ['stadium', 85],
+  ['ground', 85],
+  ['sub-category', 84],
+  ['sub category', 84],
+  ['subcategory', 84],
+  ['product', 82],
+  ['tournament', 82],
+  ['diagnosis', 80],
+  ['condition', 78],
+  ['treatment', 78],
+  ['role', 76],
+  ['job title', 76],
+  ['order id', 74],
+  ['transaction id', 74],
+  ['invoice id', 74],
+  ['ticket id', 74],
+  ['case id', 74],
+  ['sku', 72],
+  ['title', 72],
+  ['name', 70],
+  ['city', 64],
+  ['department', 62],
+  ['category', 60],
+  ['segment', 54],
+  ['region', 50],
+];
+
+export function pickDisplayItemCol(columns = [], rows = [], targetCol = '', preferredCol = null) {
+  const internal = new Set([
+    targetCol,
+    'Predicted_Target',
+    'Prediction_Delta',
+    'Priority_Tier',
+    'Row_Prescription',
+    'Action_Category',
+  ]);
+  if (preferredCol && columns.includes(preferredCol) && !internal.has(preferredCol)) {
+    return preferredCol;
+  }
+  const sampleRows = rows.slice(0, 40);
+  const candidates = [];
+  columns.forEach((col, idx) => {
+    if (internal.has(col)) return;
+    const low = String(col).trim().toLowerCase();
+    const norm = low.replace(/[_\s-]+/g, ' ');
+    if (SKIP_ITEM_RE.test(low)) return;
+    if (norm.endsWith(' id') && !['order id', 'transaction id', 'invoice id', 'ticket id', 'case id'].includes(norm)) return;
+    const vals = sampleRows.map((r) => r?.[col]).filter((v) => v !== null && v !== undefined && v !== '');
+    if (!vals.length) return;
+    const allNums = vals.every((v) => typeof v === 'number');
+    if (allNums) {
+      const allInts = vals.every((v) => Number.isInteger(v));
+      const uniqRatio = new Set(vals).size / vals.length;
+      if (allInts && uniqRatio >= 0.85) return; // Skip sequential numeric IDs
+    }
+    let score = 0;
+    for (const [pat, pts] of PREFERRED_ITEM_PATTERNS) {
+      if (norm === pat) score = Math.max(score, pts);
+      else if (norm.includes(pat)) score = Math.max(score, pts - 5);
+    }
+    if (!allNums && score === 0) score = 35 - Math.min(idx, 10);
+    if (score > 0) candidates.push({ col, score, idx });
+  });
+  candidates.sort((a, b) => b.score - a.score || a.idx - b.idx);
+  return candidates[0]?.col || null;
+}
+
+export function formatProbabilityLabel(val, outcomeMeta) {
+  if (val === null || val === undefined || !Number.isFinite(Number(val))) return '—';
+  const pct = Math.round(Math.max(0, Math.min(1, Number(val))) * 100);
+  const suffix = outcomeMeta?.expected_suffix || (outcomeMeta?.positive_class ? `likely: ${outcomeMeta.positive_class}` : 'chance');
+  return `${pct}% ${suffix}`;
+}
+
+export function formatCallBadge(delta, prob, outcomeMeta) {
+  const d = Number(delta);
+  const p = Number(prob);
+  const isMatch = Boolean(outcomeMeta?.is_match);
+  if (!Number.isFinite(d)) return { label: '—', tone: 'neutral' };
+  const surprise = Math.abs(d);
+  if (surprise >= 0.7) return { label: isMatch ? 'Big upset' : 'Big surprise', tone: 'urgent' };
+  if (Number.isFinite(p) && p >= 0.3 && p <= 0.7) return { label: 'Close call', tone: 'watch' };
+  if (surprise >= 0.45) return { label: isMatch ? 'Unexpected' : 'Surprise', tone: 'watch' };
+  return { label: 'As expected', tone: 'neutral' };
 }
