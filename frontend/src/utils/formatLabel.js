@@ -104,7 +104,11 @@ export function humanizeLabel(name) {
     if (isSports && SPORTS_STAT_LABEL_MAP[wl]) return SPORTS_STAT_LABEL_MAP[wl];
     return ACRONYMS.has(wl) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
   });
-  return `${words.join(' ')}${unit}`.trim();
+  return `${words.join(' ')}${unit}`
+    .replace(/\(\s*[cC]\s*\)/g, '(°C)')
+    .replace(/\(\s*[fF]\s*\)/g, '(°F)')
+    .replace(/\(\s*[pP][cC][tT]\s*\)/g, '(%)')
+    .trim();
 }
 
 const CURRENCY_KEYS = [
@@ -208,19 +212,31 @@ const PREFERRED_ITEM_PATTERNS = [
   ['region', 50],
 ];
 
+function isBinaryFlagValues(vals) {
+  if (!vals.length) return true;
+  const uniq = new Set(vals.map((v) => String(v).trim().toLowerCase()));
+  if (uniq.size <= 2) {
+    const flags = new Set(['0', '1', '0.0', '1.0', 'true', 'false', 'yes', 'no', 'y', 'n']);
+    if ([...uniq].every((u) => flags.has(u))) return true;
+  }
+  return false;
+}
+
 export function pickDisplayItemCol(columns = [], rows = [], targetCol = '', preferredCol = null) {
   const internal = new Set([
     targetCol,
     'Predicted_Target',
+    'Predicted_Confidence',
     'Prediction_Delta',
     'Priority_Tier',
     'Row_Prescription',
     'Action_Category',
   ]);
-  if (preferredCol && columns.includes(preferredCol) && !internal.has(preferredCol)) {
-    return preferredCol;
-  }
   const sampleRows = rows.slice(0, 40);
+  if (preferredCol && columns.includes(preferredCol) && !internal.has(preferredCol)) {
+    const pVals = sampleRows.map((r) => r?.[preferredCol]).filter((v) => v !== null && v !== undefined && v !== '');
+    if (!isBinaryFlagValues(pVals)) return preferredCol;
+  }
   const candidates = [];
   columns.forEach((col, idx) => {
     if (internal.has(col)) return;
@@ -230,6 +246,7 @@ export function pickDisplayItemCol(columns = [], rows = [], targetCol = '', pref
     if (norm.endsWith(' id') && !['order id', 'transaction id', 'invoice id', 'ticket id', 'case id'].includes(norm)) return;
     const vals = sampleRows.map((r) => r?.[col]).filter((v) => v !== null && v !== undefined && v !== '');
     if (!vals.length) return;
+    if (isBinaryFlagValues(vals)) return; // Never pick raw 0/1 or Yes/No flags as Item label
     const allNums = vals.every((v) => typeof v === 'number');
     if (allNums) {
       const allInts = vals.every((v) => Number.isInteger(v));
@@ -246,6 +263,52 @@ export function pickDisplayItemCol(columns = [], rows = [], targetCol = '', pref
   });
   candidates.sort((a, b) => b.score - a.score || a.idx - b.idx);
   return candidates[0]?.col || null;
+}
+
+export function formatBinaryWord(val) {
+  if (val === null || val === undefined) return '—';
+  const s = String(val).trim().toLowerCase();
+  if (['1', '1.0', 'true', 'yes', 'y'].includes(s)) return 'Yes';
+  if (['0', '0.0', 'false', 'no', 'n'].includes(s)) return 'No';
+  return String(val);
+}
+
+export function formatTargetClassValue(val, outcomeMeta) {
+  if (val === null || val === undefined) return '—';
+  const raw = String(val).trim();
+  const lmap = outcomeMeta?.class_label_map;
+  if (lmap && Object.prototype.hasOwnProperty.call(lmap, raw)) {
+    return lmap[raw];
+  }
+  if (outcomeMeta?.is_true_yes_no || outcomeMeta?.is_binary_zero_one) {
+    return formatBinaryWord(val);
+  }
+  return raw;
+}
+
+export function formatRowItemLabel(row, rowIdx, contextCol) {
+  if (contextCol && row && row[contextCol] !== null && row[contextCol] !== undefined) {
+    const raw = String(row[contextCol]).trim();
+    if (raw !== '' && !['0', '1', '0.0', '1.0'].includes(raw)) {
+      return raw;
+    }
+  }
+  // Smart readable badge fallback (e.g. "Age 34 · Male") or "Record #1"
+  if (row) {
+    const keys = Object.keys(row);
+    const ageKey = keys.find((k) => /^age$/i.test(k.trim()));
+    const genderKey = keys.find((k) => /^(gender|sex)$/i.test(k.trim()));
+    const bits = [];
+    if (ageKey && row[ageKey] !== null && row[ageKey] !== undefined && row[ageKey] !== '') {
+      bits.push(`Age ${row[ageKey]}`);
+    }
+    if (genderKey && row[genderKey] !== null && row[genderKey] !== undefined && row[genderKey] !== '') {
+      const gv = String(row[genderKey]).trim();
+      if (!['0', '1'].includes(gv)) bits.push(gv);
+    }
+    if (bits.length > 0) return bits.join(' · ');
+  }
+  return `Record #${rowIdx + 1}`;
 }
 
 export function formatProbabilityLabel(val, outcomeMeta) {

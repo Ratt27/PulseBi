@@ -33,8 +33,14 @@ def _build_fact_analytics_df(
     if ml_result.problem_type == "regression":
         fact["Predicted_Target"] = pd.Series(ml_result.predictions).round(4)
         fact["Prediction_Delta"] = pd.Series(ml_result.prediction_deltas).round(4)
+    elif getattr(ml_result, "is_multiclass", False):
+        fact["Predicted_Target"] = pd.Series(ml_result.predictions)
+        if ml_result.prediction_probas is not None:
+            fact["Predicted_Confidence"] = pd.Series(ml_result.prediction_probas).round(4)
+        fact["Prediction_Delta"] = pd.Series(ml_result.prediction_deltas).round(4)
     elif ml_result.prediction_probas is not None:
         fact["Predicted_Target"] = pd.Series(ml_result.prediction_probas).round(4)
+        fact["Predicted_Confidence"] = pd.Series(ml_result.prediction_probas).round(4)
         fact["Prediction_Delta"] = pd.Series(ml_result.prediction_deltas).round(4)
     else:
         fact["Predicted_Target"] = pd.Series(ml_result.predictions)

@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 from backend.insight_rules import (
+    compute_target_distribution,
     detect_domain,
     detect_target_unit,
     format_value_with_unit,
@@ -19,6 +20,7 @@ from backend.insight_rules import (
     layman_check_sentence,
     natural_col_phrase,
     pick_best_item_col,
+    resolve_binary_labels,
 )
 from backend.ml_engine import MLResult
 from backend.profiler import (
@@ -224,6 +226,63 @@ def _extract_score_note(row: pd.Series, df: pd.DataFrame, pos_label: str) -> str
     return ""
 
 
+def _is_binary_zero_one_series(s: pd.Series) -> bool:
+    vals = {str(x).strip().lower() for x in s.dropna().unique()}
+    return len(vals) > 0 and vals <= {"0", "1", "0.0", "1.0"}
+
+
+def _extract_active_row_clues(
+    row: pd.Series,
+    df: pd.DataFrame,
+    top_drivers: list[dict[str, Any]],
+    target_col: str,
+    domain_id: str | None = None,
+    max_clues: int = 3,
+    include_absent_top: bool = False,
+) -> list[str]:
+    """Extract top 2–3 human-readable active clues on this row (binary flags as words, never 0/1)."""
+    clues: list[str] = []
+    absent_clues: list[str] = []
+    for d in top_drivers[:8]:
+        col = d["feature"]
+        if col == target_col or col not in df.columns:
+            continue
+        val = row.get(col)
+        if val is None or pd.isna(val):
+            continue
+        phrase = natural_phrase_for_col(col, possessive=False, domain_id=domain_id)
+        label = humanize_col(col, domain_id=domain_id)
+        s = df[col]
+        if _is_binary_zero_one_series(s):
+            num_v = pd.to_numeric(val, errors="coerce")
+            if np.isfinite(num_v):
+                if float(num_v) >= 0.5:
+                    clues.append(label)
+                else:
+                    absent_clues.append(f"no {phrase}")
+        elif pd.api.types.is_numeric_dtype(s):
+            num_v = pd.to_numeric(val, errors="coerce")
+            col_num = pd.to_numeric(s, errors="coerce").dropna()
+            if np.isfinite(num_v) and len(col_num) >= 5 and float(col_num.std()) > 0:
+                med = float(col_num.median())
+                std = float(col_num.std())
+                if float(num_v) >= med + 0.6 * std:
+                    clues.append(f"High {label}")
+                elif float(num_v) <= med - 0.6 * std:
+                    clues.append(f"Low {label}")
+        else:
+            txt = str(val).strip()
+            if txt.lower() in ("yes", "true", "y"):
+                clues.append(label)
+            elif txt.lower() in ("no", "false", "n"):
+                absent_clues.append(f"no {phrase}")
+        if len(clues) >= max_clues:
+            break
+    if include_absent_top and len(clues) < max_clues and absent_clues:
+        clues.extend(absent_clues[: max_clues - len(clues)])
+    return clues[:max_clues]
+
+
 def _build_specific_classification_action(
     row: pd.Series,
     df: pd.DataFrame,
@@ -236,10 +295,17 @@ def _build_specific_classification_action(
     is_match: bool,
     num_drivers: list[dict[str, Any]],
     idx: int,
+    top_drivers: list[dict[str, Any]] | None = None,
+    domain_id: str | None = None,
+    class_label_map: dict[str, str] | None = None,
 ) -> tuple[str, str, str]:
     """Return (priority, category, plain_english_sentence) using actual row values."""
     pct = int(round(p * 100.0))
-    actual_raw = _friendly_outcome(str(row.get(target_col, "")).strip())
+    raw_val_str = str(row.get(target_col, "")).strip()
+    if class_label_map and raw_val_str in class_label_map:
+        actual_raw = class_label_map[raw_val_str]
+    else:
+        actual_raw = _friendly_outcome(raw_val_str)
     actual_is_pos = actual_raw.lower() == pos_label.lower()
     opp_name = other_label or (f"another team" if is_match else f"not {pos_label}")
 
@@ -326,45 +392,47 @@ def _build_specific_classification_action(
         ]
         return ("Low", "Expected Loss", templates[idx % len(templates)])
 
-    # --- Generic Yes/No or Non-Sports Classification ---
-    top_d = num_drivers[0] if num_drivers else None
-    driver_note = ""
-    if top_d and top_d["feature"] in df.columns:
-        dv = pd.to_numeric(row.get(top_d["feature"]), errors="coerce")
-        if np.isfinite(dv):
-            phrase = natural_phrase_for_col(top_d["feature"], possessive=False)
-            driver_note = f" with {phrase} at {_fmt_num(float(dv), _is_currency_col(top_d['feature']))}"
-
-    t_phrase = natural_phrase_for_col(target_col, possessive=False)
+    # --- Generic Yes/No or Non-Sports Binary Classification (Headline + Why Clue, zero raw 0/1) ---
+    clues = _extract_active_row_clues(
+        row=row,
+        df=df,
+        top_drivers=top_drivers or num_drivers,
+        target_col=target_col,
+        domain_id=domain_id,
+        max_clues=3,
+        include_absent_top=True,
+    )
+    clue_txt = f" Clue: {', '.join(clues[:2]).lower()}." if clues else ""
     if actual_is_pos and p < 0.30:
-        templates = [
-            f"{prefix}Surprise outcome — only a {pct}% chance of {pos_label} for {t_phrase}, yet it happened{driver_note}.",
-            f"{prefix}Unexpected {pos_label} despite low odds ({pct}%){driver_note} — worth a quick check.",
+        headlines = [
+            f"Unexpected {pos_label} — low predicted odds ({pct}%).",
+            f"Surprise {pos_label} despite just {pct}% odds.",
+            f"Flagged {pos_label} — came through against {pct}% odds.",
         ]
-        return ("High", "Big Surprise", templates[idx % len(templates)])
+        return ("High", "Big Surprise", f"{prefix}{headlines[idx % len(headlines)]}{clue_txt}")
     if (not actual_is_pos) and p > 0.70:
-        templates = [
-            f"{prefix}High odds ({pct}% for {pos_label}), yet the actual result was {actual_raw}{driver_note}.",
-            f"{prefix}Unexpected miss — expected {pos_label} ({pct}%), ended up {actual_raw}{driver_note}.",
+        headlines = [
+            f"Unexpected {actual_raw} — high odds ({pct}%) pointed to {pos_label}.",
+            f"Surprise miss — {pct}% pointed to {pos_label}, actual was {actual_raw}.",
         ]
-        return ("High", "Big Surprise", templates[idx % len(templates)])
+        return ("High", "Big Surprise", f"{prefix}{headlines[idx % len(headlines)]}{clue_txt}")
     if 0.35 <= p <= 0.65:
-        templates = [
-            f"{prefix}Close call — {pct}% chance of {pos_label}{driver_note}; actual result was {actual_raw}.",
-            f"{prefix}Borderline case ({pct}% likely {pos_label}){driver_note} — review what tipped it to {actual_raw}.",
+        headlines = [
+            f"Close call ({pct}% likely {pos_label}) — actual was {actual_raw}.",
+            f"Borderline case at {pct}% for {pos_label}; ended up {actual_raw}.",
         ]
-        return ("Medium", "Close Call", templates[idx % len(templates)])
+        return ("Medium", "Close Call", f"{prefix}{headlines[idx % len(headlines)]}{clue_txt}")
     if actual_is_pos:
-        templates = [
-            f"{prefix}As expected — {pct}% chance of {pos_label}{driver_note} and it came through.",
-            f"{prefix}Clear {pos_label} signal ({pct}% chance){driver_note} matched the outcome.",
+        headlines = [
+            f"Matches expected {pos_label} ({pct}% likely).",
+            f"Clear {pos_label} signal ({pct}% confidence).",
         ]
-        return ("Low", "Expected Outcome", templates[idx % len(templates)])
-    templates = [
-        f"{prefix}Low likelihood ({pct}% for {pos_label}){driver_note} — stayed {actual_raw} as expected.",
-        f"{prefix}Steady {actual_raw} result ({pct}% chance of {pos_label}){driver_note}.",
+        return ("Low", "Confirmed", f"{prefix}{headlines[idx % len(headlines)]}{clue_txt}")
+    headlines = [
+        f"Stayed {actual_raw} as expected ({pct}% chance of {pos_label}).",
+        f"Clear {actual_raw} signal ({100 - pct}% confident).",
     ]
-    return ("Low", "Steady", templates[idx % len(templates)])
+    return ("Low", "On Track", f"{prefix}{headlines[idx % len(headlines)]}{clue_txt}")
 
 
 def _is_sequential_index_col(series: pd.Series) -> bool:
@@ -850,18 +918,19 @@ def _yes_no_pattern(
             break
     if len(hints) == 2:
         (f1, l1), (f2, l2) = hints
+        dir1 = "higher" if l1 == "high" else "lower"
+        dir2 = "higher" if l2 == "high" else "lower"
         if pos_label.lower() in ("yes", "no", "true", "false"):
             if l1 == l2:
-                return f"When {f1} and {f2} are {l1}, {target_label} is usually {pos_label}."
-            return f"When {f1} is {l1} and {f2} is {l2}, {target_label} is usually {pos_label}."
-        if l1 == l2:
-            return f"When {f1} and {f2} are {l1}, {pos_label} usually comes out ahead."
-        return f"When {f1} is {l1} and {f2} is {l2}, {pos_label} usually comes out ahead."
+                return f"when {f1} and {f2} are {l1}, {target_label} is usually {pos_label}."
+            return f"when {f1} is {l1} and {f2} is {l2}, {target_label} is usually {pos_label}."
+        return f"{dir1} {f1} and {dir2} {f2} lean toward {pos_label}."
     if len(hints) == 1:
         f1, l1 = hints[0]
+        dir1 = "higher" if l1 == "high" else "lower"
         if pos_label.lower() in ("yes", "no", "true", "false"):
-            return f"When {f1} is {l1}, {target_label} is usually {pos_label}."
-        return f"When {f1} is {l1}, {pos_label} is usually the result."
+            return f"when {f1} is {l1}, {target_label} is usually {pos_label}."
+        return f"{dir1} {f1} leans toward {pos_label}."
     return None
 
 
@@ -879,6 +948,9 @@ class PrescriptiveResult:
     outcome_meta: dict[str, Any] | None = None
     domain_info: dict[str, Any] | None = None
     target_unit: dict[str, Any] | None = None
+    target_distribution: list[dict[str, Any]] | None = None
+    grouped_actions: list[dict[str, Any]] | None = None
+    group_column: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -891,7 +963,253 @@ class PrescriptiveResult:
             "outcome_meta": self.outcome_meta,
             "domain_info": self.domain_info,
             "target_unit": self.target_unit,
+            "target_distribution": self.target_distribution,
+            "grouped_actions": self.grouped_actions,
+            "group_column": self.group_column,
         }
+
+
+def _pick_group_column(
+    df: pd.DataFrame,
+    target_col: str,
+    cat_cols: list[str],
+    is_multiclass: bool,
+) -> str | None:
+    """Pick the best readable category column for Grouped Action Cards (fallback: Priority_Tier)."""
+    if is_multiclass and target_col in df.columns and 2 <= int(df[target_col].nunique()) <= 16:
+        return target_col
+    preferred_order = (
+        "prognosis", "diagnosis", "disease", "sub-category", "sub category", "subcategory",
+        "category", "product", "department", "region", "channel", "segment", "venue",
+        "tournament", "plan", "tier", "ward", "role", "job role", "source", "city",
+    )
+    scored: list[tuple[int, str]] = []
+    for c in cat_cols:
+        if c not in df.columns or c == target_col:
+            continue
+        nu = int(df[c].nunique(dropna=True))
+        if not (2 <= nu <= 14):
+            continue
+        norm = re.sub(r"[_\s-]+", " ", str(c).strip().lower())
+        score = 20
+        for rank_i, pat in enumerate(preferred_order):
+            if norm == pat:
+                score = 100 - rank_i
+                break
+            if pat in norm:
+                score = max(score, 85 - rank_i)
+        scored.append((score, c))
+    if not scored:
+        return None
+    scored.sort(key=lambda x: (-x[0], int(df[x[1]].nunique())))
+    return scored[0][1]
+
+
+def _build_grouped_actions(
+    df: pd.DataFrame,
+    target_col: str,
+    target_label: str,
+    problem_type: str,
+    ml_result: MLResult,
+    priority_tiers: list[str],
+    top_drivers: list[dict[str, Any]],
+    outcome_meta: dict[str, Any] | None,
+    target_unit: dict[str, Any],
+    cat_cols: list[str],
+    domain_id: str | None,
+) -> tuple[str, list[dict[str, Any]]]:
+    """Aggregate row-level results into clean Grouped Action Cards for any uploaded dataset."""
+    is_multiclass = bool(outcome_meta and outcome_meta.get("is_multiclass"))
+    is_cls = problem_type == "classification"
+    is_curr = target_unit.get("unit_type") == "currency"
+    curr_sym = target_unit.get("currency_symbol") or "$"
+    n_total = len(df)
+    prio_arr = np.asarray(priority_tiers)
+
+    chosen_col = _pick_group_column(df, target_col, cat_cols, is_multiclass)
+    if chosen_col is None:
+        grp_col_name = "Priority_Tier"
+        grp_col_label = "Priority Status"
+        lbl_map = {"High": "Urgent", "Medium": "Watch", "Low": "On Track"}
+        grp_series = pd.Series([lbl_map.get(p, p) for p in priority_tiers])
+        unique_groups = [g for g in ("Urgent", "Watch", "On Track") if (grp_series == g).any()]
+    else:
+        grp_col_name = chosen_col
+        grp_col_label = humanize_col(chosen_col, domain_id=domain_id)
+        grp_series = df[chosen_col].astype(str).str.strip().fillna("Other")
+        vc = grp_series.value_counts()
+        unique_groups = [str(g) for g in vc.head(12).index.tolist()]
+
+    # Precompute global numeric stats for spotting group-level high/low clues
+    num_stats: dict[str, tuple[float, float]] = {}
+    for d in top_drivers[:10]:
+        c = d["feature"]
+        if c in df.columns and pd.api.types.is_numeric_dtype(df[c]) and not _is_binary_zero_one_series(df[c]):
+            s = pd.to_numeric(df[c], errors="coerce").dropna()
+            if len(s) >= 5 and float(s.std()) > 0:
+                num_stats[c] = (float(s.median()), float(s.std()))
+
+    preds_arr = np.asarray(ml_result.predictions)
+    probas_arr = np.asarray(ml_result.prediction_probas, dtype=float) if ml_result.prediction_probas is not None else None
+    y_num_all = pd.to_numeric(df[target_col], errors="coerce").to_numpy(dtype=float) if not is_cls else None
+    class_label_map = (outcome_meta or {}).get("class_label_map") or {}
+    pos_label = (outcome_meta or {}).get("positive_class") or "Yes"
+
+    cards: list[dict[str, Any]] = []
+    for g_idx, g_name in enumerate(unique_groups):
+        mask = (grp_series == g_name).to_numpy()
+        g_cnt = int(mask.sum())
+        if g_cnt == 0:
+            continue
+        g_df = df.iloc[mask]
+        g_prios = prio_arr[mask]
+        u_cnt = int(np.sum(g_prios == "High"))
+        w_cnt = int(np.sum(g_prios == "Medium"))
+        o_cnt = int(np.sum(g_prios == "Low"))
+
+        # Determine overall group status
+        u_share = u_cnt / g_cnt
+        w_share = w_cnt / g_cnt
+        if u_cnt > 0 and (u_share >= 0.30 or (u_cnt >= w_cnt and u_cnt >= o_cnt)):
+            overall_status, overall_label = "High", "Urgent"
+        elif w_cnt > 0 and (w_share >= 0.35 or w_cnt >= o_cnt):
+            overall_status, overall_label = "Medium", "Watch"
+        else:
+            overall_status, overall_label = "Low", "On Track"
+
+        # Top 2–3 common clues/factors in this group
+        clue_candidates: list[tuple[float, str, str]] = []  # (strength, display_clue, raw_col)
+        for d in top_drivers[:10]:
+            col = d["feature"]
+            if col == grp_col_name or col == target_col or col not in g_df.columns:
+                continue
+            d_lbl = humanize_col(col, domain_id=domain_id)
+            s_g = g_df[col]
+            if _is_binary_zero_one_series(df[col]):
+                rate = float(pd.to_numeric(s_g, errors="coerce").fillna(0).mean())
+                if rate >= 0.55:
+                    clue_candidates.append((rate, d_lbl, col))
+            elif col in num_stats:
+                g_med, _ = float(pd.to_numeric(s_g, errors="coerce").median()), 0.0
+                all_med, all_std = num_stats[col]
+                z = (g_med - all_med) / max(all_std, 1e-6)
+                if abs(z) >= 0.35:
+                    direction_word = "High" if z > 0 else "Low"
+                    clue_candidates.append((min(1.5, abs(z)), f"{direction_word} {d_lbl}", col))
+            else:
+                vc_g = s_g.astype(str).value_counts(normalize=True)
+                if not vc_g.empty and float(vc_g.iloc[0]) >= 0.65:
+                    clue_candidates.append((float(vc_g.iloc[0]), f"{vc_g.index[0]} ({d_lbl})", col))
+
+        clue_candidates.sort(key=lambda x: -x[0])
+        top_clues = [c[1] for c in clue_candidates[:3]]
+        top_raw_cols = [c[2] for c in clue_candidates[:3]]
+        has_controllable = any(_is_controllable(rc) for rc in top_raw_cols)
+
+        # Comparison metrics (Actual vs Expected)
+        if is_multiclass:
+            act_g = df[target_col].iloc[mask].astype(str).str.strip().to_numpy()
+            pred_g = preds_arr[mask].astype(str)
+            match_rate = float(np.mean([a.lower() == p.lower() for a, p in zip(act_g, pred_g)])) * 100.0
+            conf_avg = float(np.mean(probas_arr[mask])) * 100.0 if probas_arr is not None else match_rate
+            actual_avg = round(match_rate, 1)
+            expected_avg = round(conf_avg, 1)
+            actual_display = f"{match_rate:.0f}% match"
+            expected_display = f"{conf_avg:.0f}% confidence"
+            comparison_label = "Match vs Confidence"
+            gap_note = f"{u_cnt} mismatched case{'s' if u_cnt != 1 else ''}" if u_cnt > 0 else "patterns align well"
+        elif is_cls:
+            act_mapped = df[target_col].iloc[mask].astype(str).str.strip().map(lambda v: class_label_map.get(v, _friendly_outcome(v)))
+            pos_pct = float((act_mapped.str.lower() == pos_label.lower()).mean()) * 100.0
+            exp_pct = float(np.mean(probas_arr[mask])) * 100.0 if probas_arr is not None else pos_pct
+            actual_avg = round(pos_pct, 1)
+            expected_avg = round(exp_pct, 1)
+            actual_display = f"{pos_pct:.0f}% {pos_label}"
+            expected_display = f"{exp_pct:.0f}% expected"
+            comparison_label = f"Actual vs Expected {pos_label}"
+            gap_note = f"{abs(pos_pct - exp_pct):.0f}pt gap vs expected"
+        else:
+            act_g = y_num_all[mask]
+            exp_g = preds_arr[mask].astype(float)
+            a_mean = float(np.nanmean(act_g)) if len(act_g) else 0.0
+            e_mean = float(np.nanmean(exp_g)) if len(exp_g) else 0.0
+            actual_avg = round(a_mean, 2)
+            expected_avg = round(e_mean, 2)
+            actual_display = _fmt_num(a_mean, is_curr).replace("$", curr_sym) if is_curr else _fmt_num(a_mean, False)
+            expected_display = _fmt_num(e_mean, is_curr).replace("$", curr_sym) if is_curr else _fmt_num(e_mean, False)
+            comparison_label = f"Avg {target_label}"
+            diff_g = a_mean - e_mean
+            gap_note = "below expected" if diff_g < 0 else "above expected"
+
+        # Plain-English group Headline & Action (controllable vs observation!)
+        clue_phrase = ", ".join(top_clues[:2]) if top_clues else ""
+        if overall_status == "High":
+            if is_multiclass:
+                headline = f"{u_cnt} unexpected {g_name} case{'s' if u_cnt != 1 else ''} need review"
+                action_txt = (
+                    f"Double-check the distinguishing clues ({clue_phrase}) on flagged {g_name} records to confirm why predictions differed."
+                    if clue_phrase
+                    else f"Open the {u_cnt} flagged {g_name} rows to compare expected vs. actual outcomes."
+                )
+            elif has_controllable:
+                headline = f"Priority opportunity to lift {g_name}"
+                action_txt = (
+                    f"Focus first on {clue_phrase} for {g_name} — {u_cnt} of {g_cnt} records are flagged ({gap_note})."
+                    if clue_phrase
+                    else f"Review the {u_cnt} urgent records in {g_name} ({gap_note}) and address the largest gaps first."
+                )
+            else:
+                headline = f"Noticeable gap vs. expected pattern"
+                action_txt = (
+                    f"Track {g_name} closely around {clue_phrase} — {u_cnt} of {g_cnt} records shifted away from typical results."
+                    if clue_phrase
+                    else f"Monitor {g_name} closely — {u_cnt} of {g_cnt} records diverged from expected patterns."
+                )
+        elif overall_status == "Medium":
+            headline = f"Mixed signals across {g_name} ({w_cnt} to watch)"
+            if has_controllable and clue_phrase:
+                action_txt = f"Test targeted adjustments to {clue_phrase} on borderline {g_name} records before they slip further."
+            elif clue_phrase:
+                action_txt = f"Keep an eye on {clue_phrase} in {g_name} to anticipate shifts early ({g_cnt} records)."
+            else:
+                action_txt = f"Check the {w_cnt} borderline records in {g_name} to spot early changes."
+        else:
+            headline = f"{g_name} is tracking reliably"
+            action_txt = (
+                f"Maintain the current approach on {g_name} — consistent patterns tied to {clue_phrase}."
+                if clue_phrase
+                else f"No urgent intervention needed for {g_name}; keep monitoring periodically."
+            )
+
+        cards.append(
+            {
+                "group_id": f"GRP-{g_idx + 1:02d}",
+                "group_name": g_name,
+                "group_column": grp_col_name,
+                "group_column_label": grp_col_label,
+                "filter_value": g_name,
+                "record_count": g_cnt,
+                "status_breakdown": {
+                    "urgent_count": u_cnt,
+                    "watch_count": w_cnt,
+                    "on_track_count": o_cnt,
+                },
+                "overall_status": overall_status,
+                "overall_status_label": overall_label,
+                "actual_avg": actual_avg,
+                "expected_avg": expected_avg,
+                "actual_display": actual_display,
+                "expected_display": expected_display,
+                "comparison_label": comparison_label,
+                "top_drivers": top_clues,
+                "summary_headline": headline,
+                "group_action": action_txt,
+            }
+        )
+
+    prio_rank = {"High": 0, "Medium": 1, "Low": 2}
+    cards.sort(key=lambda c: (prio_rank.get(c["overall_status"], 9), -c["status_breakdown"]["urgent_count"], -c["record_count"]))
+    return grp_col_name, cards
 
 
 def generate_prescriptions(
@@ -1128,12 +1446,128 @@ def generate_prescriptions(
 
     # --- GENERAL NUMERIC / YES-NO / SUMMARY MODES (Patterns A, B, D) ---
     else:
-        if ml_result.problem_type == "classification" and ml_result.prediction_probas is not None:
+        if ml_result.problem_type == "classification" and getattr(ml_result, "is_multiclass", False):
+            # --- MULTI-CLASS CLASSIFICATION (e.g. Prognosis, Disease, Category) ---
+            preds_cls = np.asarray(ml_result.predictions).astype(str)
+            confs = (
+                np.asarray(ml_result.prediction_probas, dtype=float)
+                if ml_result.prediction_probas is not None
+                else np.full(n, 0.75)
+            )
+            y_actual_str = df[target].astype(str).str.strip().to_numpy()
+            y_vals = confs
+            is_binary_rate = False
+            match_arr = np.array([a.lower() == p.lower() for a, p in zip(y_actual_str, preds_cls)])
+            acc_pct = float(match_arr.mean() * 100.0) if n else 0.0
+            mismatch_cnt = int((~match_arr).sum())
+
+            outcome_meta = {
+                "is_classification": True,
+                "is_multiclass": True,
+                "is_match": False,
+                "is_binary_zero_one": False,
+                "positive_class": None,
+                "other_class": None,
+                "expected_header": "Expected",
+                "expected_suffix": "confidence",
+                "call_header": "Match / Confidence",
+            }
+
+            for i in range(n):
+                act_lbl = y_actual_str[i]
+                pred_lbl = str(preds_cls[i]).strip()
+                conf = float(confs[i])
+                conf_pct = int(round(max(0.0, min(1.0, conf)) * 100))
+                is_hit = bool(match_arr[i])
+                clues = _extract_active_row_clues(
+                    row=df.iloc[i],
+                    df=df,
+                    top_drivers=top_drivers,
+                    target_col=target,
+                    domain_id=domain_id,
+                    max_clues=3,
+                    include_absent_top=False,
+                )
+                clues_str = ", ".join(clues)
+
+                if not is_hit:
+                    prio = "High"
+                    cat_txt = "Mismatch"
+                    clue_tail = f" — double-check distinguishing factors ({clues_str})." if clues_str else " — double-check distinguishing factors."
+                    row_txt = f"Flagged: predicted {pred_lbl} ({conf_pct}%), actual was {act_lbl}{clue_tail}"
+                elif conf < 0.78:
+                    prio = "Medium"
+                    cat_txt = "Close Call"
+                    if clues_str:
+                        row_txt = f"Active clues: {clues_str} — matches {pred_lbl} pattern ({conf_pct}% confidence)."
+                    else:
+                        row_txt = f"Matches {pred_lbl} ({conf_pct}% confidence) — review borderline signals."
+                else:
+                    prio = "Low"
+                    cat_txt = "Confirmed"
+                    if clues_str:
+                        templates = [
+                            f"Active clues: {clues_str} — matches expected {pred_lbl} pattern ({conf_pct}% match).",
+                            f"Strong {pred_lbl} match ({conf_pct}%) backed by {clues_str}.",
+                        ]
+                        row_txt = templates[i % len(templates)]
+                    else:
+                        row_txt = f"High-confidence {pred_lbl} match ({conf_pct}%)."
+
+                priority_tiers.append(prio)
+                row_categories.append(cat_txt)
+                row_prescriptions.append(row_txt)
+
+            # Summary takeaway + top mismatch/pattern card
+            uniq_classes = int(df[target].nunique())
+            top_cls = str(df[target].mode().iloc[0]) if n else target_label
+            lead_lbl = humanize_col(lead_driver["feature"], domain_id=domain_id) if lead_driver else None
+            summary_takeaway = (
+                f"{target_label} spans {uniq_classes} categories (most common: {top_cls}), "
+                f"matching expected in {acc_pct:.0f}% of {n:,} records"
+                + (f" — {mismatch_cnt} mismatch{'es' if mismatch_cnt != 1 else ''} flagged for review." if mismatch_cnt > 0 else ".")
+            )
+            if mismatch_cnt > 0:
+                strategic_recs.append(
+                    {
+                        "Priority": "High",
+                        "Category": "Mismatches",
+                        "Target_Segment": f"{mismatch_cnt} flagged case{'s' if mismatch_cnt != 1 else ''}",
+                        "Top_Driver": lead_lbl or target_label,
+                        "Driver_Weight_Pct": round(float(lead_driver["importance_pct"]), 1) if lead_driver else 0.0,
+                        "Records_Impacted": mismatch_cnt,
+                        "Expected_Impact_Value": float(mismatch_cnt),
+                        "Expected_Impact": f"{mismatch_cnt} of {n:,} mismatched",
+                        "Headline": f"Review {mismatch_cnt} Unexpected {target_label} Case{'s' if mismatch_cnt != 1 else ''}",
+                        "Detail": f"Expected and actual {target_label} disagreed on {mismatch_cnt} records ({acc_pct:.0f}% overall match rate).",
+                        "Next_Step": "Filter the Action Plan to Urgent to compare predicted vs. actual categories and check distinguishing clues.",
+                        "Action_Title": f"Review {mismatch_cnt} Unexpected Cases",
+                        "Action_Text": f"Filter to Urgent in Action Plan to inspect {mismatch_cnt} mismatched {target_label} records.",
+                        "Confidence_Score": round(acc_pct, 1),
+                    }
+                )
+
+        elif ml_result.problem_type == "classification" and ml_result.prediction_probas is not None:
             y_vals = ml_result.prediction_probas
             is_binary_rate = True
+            raw_unique_target = [str(v).strip() for v in df[target].dropna().unique()]
+            bin_info = resolve_binary_labels(target, raw_unique_target)
+            is_true_yes_no = bool(bin_info["is_true_yes_no"])
+            class_label_map = bin_info["class_label_map"]
+            class_labels = bin_info["class_labels"]
+
+            # Resolve exact friendly label matching ml_result.positive_class!
+            raw_pos_str = str(ml_result.positive_class).strip() if ml_result.positive_class is not None else (raw_unique_target[-1] if raw_unique_target else "1")
+            pos_label = class_label_map.get(raw_pos_str, bin_info["positive_label"])
+            other_label = next((lbl for lbl in class_labels if lbl.lower() != pos_label.lower()), bin_info["negative_label"])
+
+            # Compute TRUE actual share of pos_label from the dataset column (not model predicted >= 0.5!)
+            actual_mapped = df[target].astype(str).str.strip().map(lambda v: class_label_map.get(v, v))
+            pos_actual_share = float((actual_mapped.str.lower() == pos_label.lower()).mean()) * 100.0 if n else 0.0
+            neg_actual_share = max(0.0, 100.0 - pos_actual_share)
             avg_rate = float(np.mean((y_vals >= 0.5).astype(float)))
-            is_match = _is_match_dataset(df, target, ml_result.positive_class)
-            other_label = _detect_other_class(df, target, pos_label)
+            is_match = _is_match_dataset(df, target, pos_label)
+            is_bin_01 = _is_binary_zero_one_series(df[target])
 
             cls_cols_map = {
                 "venue": _find_col(df, ("venue", "stadium", "ground", "city", "location", "branch")),
@@ -1145,15 +1579,26 @@ def generate_prescriptions(
                 expected_suffix = f"chance {pos_label} wins"
                 expected_header = "Win Chance"
                 call_header = "Match Call"
-            else:
+            elif is_true_yes_no:
                 expected_suffix = f"likely: {pos_label}"
                 expected_header = "Likelihood"
-                call_header = "Result vs Odds"
+                call_header = "Likelihood / Result"
+            else:
+                expected_suffix = f"chance {pos_label}"
+                expected_header = "Likelihood"
+                call_header = "Likelihood / Result"
 
             outcome_meta = {
                 "is_classification": True,
+                "is_multiclass": False,
                 "is_match": is_match,
+                "is_true_yes_no": is_true_yes_no,
+                "is_binary_zero_one": is_bin_01,
+                "class_labels": class_labels,
+                "class_label_map": class_label_map,
+                "mapping_note": bin_info.get("mapping_note"),
                 "positive_class": pos_label,
+                "negative_class": other_label,
                 "other_class": other_label,
                 "expected_header": expected_header,
                 "expected_suffix": expected_suffix,
@@ -1173,47 +1618,57 @@ def generate_prescriptions(
                     is_match=is_match,
                     num_drivers=num_drivers,
                     idx=i,
+                    top_drivers=top_drivers,
+                    domain_id=domain_id,
+                    class_label_map=class_label_map,
                 )
                 priority_tiers.append(prio)
                 row_categories.append(cat_txt)
                 row_prescriptions.append(act_txt)
 
-            # Yes/No or Match Winner natural pattern card
+            # Natural pattern card using REAL class labels (never "When Gender Turns Yes"!)
             yn_sentence = _yes_no_pattern(df, (y_vals >= 0.5).astype(float), top_drivers, target_label, pos_label)
             if yn_sentence:
-                headline_txt = (
-                    f"What Tips Matches Toward {pos_label}"
-                    if is_match
-                    else f"When {target_label} Turns {pos_label}"
-                )
+                yn_display = yn_sentence[0].upper() + yn_sentence[1:]
+                if is_match:
+                    headline_txt = f"What Tips Matches Toward {pos_label}"
+                elif is_true_yes_no:
+                    headline_txt = f"When {target_label} Is {pos_label}"
+                else:
+                    headline_txt = f"What Points Toward {pos_label} vs {other_label}"
                 strategic_recs.append(
                     {
                         "Priority": "High",
                         "Category": "Key Pattern",
-                        "Target_Segment": f"{pos_label} outcomes",
-                        "Top_Driver": humanize_col(lead_driver["feature"]) if lead_driver else target_label,
+                        "Target_Segment": f"{pos_label} vs {other_label}" if not is_true_yes_no else f"{pos_label} outcomes",
+                        "Top_Driver": humanize_col(lead_driver["feature"], domain_id=domain_id) if lead_driver else target_label,
                         "Driver_Weight_Pct": round(float(lead_driver["importance_pct"]), 1) if lead_driver else 0.0,
-                        "Records_Impacted": int((y_vals >= 0.5).sum()),
-                        "Expected_Impact_Value": round(avg_rate * 100.0, 1),
-                        "Expected_Impact": f"{avg_rate*100:.0f}% {pos_label} across {n:,} {'matches' if is_match else 'records'}",
+                        "Records_Impacted": int((actual_mapped.str.lower() == pos_label.lower()).sum()),
+                        "Expected_Impact_Value": round(pos_actual_share, 1),
+                        "Expected_Impact": f"{pos_actual_share:.1f}% {pos_label} across {n:,} {'matches' if is_match else 'records'}",
                         "Headline": headline_txt,
-                        "Detail": yn_sentence,
-                        "Next_Step": _guidance_sentence(lead_driver["feature"], lead_driver.get("direction", "neutral"), f"{pos_label} wins" if is_match else target_label) if lead_driver else f"Compare strong and close {pos_label} outcomes.",
+                        "Detail": yn_display,
+                        "Next_Step": _guidance_sentence(lead_driver["feature"], lead_driver.get("direction", "neutral"), f"{pos_label} wins" if is_match else f"{pos_label} outcomes") if lead_driver else f"Compare {pos_label} and {other_label} records.",
                         "Action_Title": headline_txt,
-                        "Action_Text": yn_sentence,
+                        "Action_Text": yn_display,
                         "Confidence_Score": round(min(96.0, max(55.0, max(0.0, float(ml_result.primary_metric_value) * 100.0))), 1),
                     }
                 )
             unit_noun = "matches" if is_match else "records"
             if is_match:
                 summary_takeaway = (
-                    f"{pos_label} comes out ahead in {avg_rate*100:.0f}% of {n:,} {unit_noun}"
-                    + (f" — {yn_sentence[0].lower() + yn_sentence[1:]}" if yn_sentence else ".")
+                    f"{pos_label} wins {pos_actual_share:.1f}% of {n:,} {unit_noun} (vs {neg_actual_share:.1f}% {other_label})"
+                    + (f" — {yn_sentence}" if yn_sentence else ".")
+                )
+            elif is_true_yes_no:
+                summary_takeaway = (
+                    f"{target_label} is {pos_label} in {pos_actual_share:.1f}% of {n:,} {unit_noun}"
+                    + (f" — {yn_sentence}" if yn_sentence else ".")
                 )
             else:
                 summary_takeaway = (
-                    f"{target_label} is {pos_label} in {avg_rate*100:.0f}% of {n:,} {unit_noun}"
-                    + (f" — {yn_sentence[0].lower() + yn_sentence[1:]}" if yn_sentence else ".")
+                    f"{pos_label} accounts for {pos_actual_share:.1f}% of {unit_noun} (vs {neg_actual_share:.1f}% {other_label})"
+                    + (f" — {yn_sentence}" if yn_sentence else ".")
                 )
 
         elif ml_result.problem_type == "regression":
@@ -1305,15 +1760,16 @@ def generate_prescriptions(
 
         # --- Pattern A cards: Numeric Trends (actual correlation direction!) ---
         is_match_ctx = bool(outcome_meta and outcome_meta.get("is_match"))
+        is_multiclass_ctx = bool(outcome_meta and outcome_meta.get("is_multiclass"))
         pat_target_lbl = (
             f"{pos_label} wins"
             if is_match_ctx
-            else (f"{pos_label} outcomes" if outcome_meta else target_label)
+            else (target_label if is_multiclass_ctx else (f"{pos_label} outcomes" if outcome_meta else target_label))
         )
         pat_target_title = (
             f"{pos_label} Wins"
             if is_match_ctx
-            else (f"{pos_label} Outcomes" if outcome_meta else target_label)
+            else (target_label if is_multiclass_ctx else (f"{pos_label} Outcomes" if outcome_meta else target_label))
         )
         for rank_idx, drv in enumerate(num_drivers[:3]):
             pct = float(drv["importance_pct"])
@@ -1321,19 +1777,26 @@ def generate_prescriptions(
                 continue
             col = drv["feature"]
             corr = float(drv.get("correlation", 0.0))
-            if is_match_ctx:
-                phrase = natural_phrase_for_col(col, possessive=False)
+            d_lbl = humanize_col(col, domain_id=domain_id)
+            if is_multiclass_ctx:
+                phrase = natural_phrase_for_col(col, possessive=False, domain_id=domain_id)
+                trend_line = f"{phrase.capitalize()} is a key separator across {target_label} categories ({pct:.1f}% influence)."
+                guide_line = f"Check {phrase} first when reviewing borderline or mismatched {target_label} cases."
+                verb_word = "Shapes"
+            elif is_match_ctx:
+                phrase = natural_phrase_for_col(col, possessive=False, domain_id=domain_id)
                 if corr >= 0.05:
                     trend_line = f"Higher {phrase} tends to favor a {pos_label} win."
                 elif corr <= -0.05:
                     trend_line = f"Higher {phrase} makes a {pos_label} win less likely."
                 else:
                     trend_line = f"{phrase.capitalize()} shifts closely with {pos_label} match outcomes."
+                guide_line = _guidance_sentence(col, drv.get("direction", "neutral"), pat_target_lbl)
+                verb_word = "Lifts" if corr >= 0.05 else ("Lowers" if corr <= -0.05 else "Shapes")
             else:
                 trend_line = _pattern_a_sentence(col, corr, pat_target_lbl)
-            guide_line = _guidance_sentence(col, drv.get("direction", "neutral"), pat_target_lbl)
-            d_lbl = humanize_col(col)
-            verb_word = "Lifts" if corr >= 0.05 else ("Lowers" if corr <= -0.05 else "Shapes")
+                guide_line = _guidance_sentence(col, drv.get("direction", "neutral"), pat_target_lbl)
+                verb_word = "Lifts" if corr >= 0.05 else ("Lowers" if corr <= -0.05 else "Shapes")
             strategic_recs.append(
                 {
                     "Priority": "High" if pct >= 20 else "Medium",
@@ -1360,10 +1823,11 @@ def generate_prescriptions(
 
         # --- Pattern B cards: Group / Category Comparisons ---
         comps = []
-        for c_col in cat_cols[:3]:
-            c_res = _pattern_b_comparison(df, c_col, y_vals, target_label, is_curr, is_binary_rate=is_binary_rate)
-            if c_res:
-                comps.append(c_res)
+        if not is_multiclass_ctx:
+            for c_col in cat_cols[:3]:
+                c_res = _pattern_b_comparison(df, c_col, y_vals, target_label, is_curr, is_binary_rate=is_binary_rate)
+                if c_res:
+                    comps.append(c_res)
         comps.sort(key=lambda x: x["diff"], reverse=True)
         for c_res in comps[:3]:
             grp_ctrl = _is_controllable(c_res["group_col"])
@@ -1478,6 +1942,33 @@ def generate_prescriptions(
                 else:
                     rec[field_k] = _polish(str(rec[field_k]))
 
+    # Compute dynamic target distribution slices for the Overview Donut Chart
+    target_distribution = compute_target_distribution(
+        df=df,
+        target_col=target,
+        problem_type=ml_result.problem_type,
+        class_label_map=(outcome_meta or {}).get("class_label_map"),
+        max_slices=6,
+    )
+
+    # Compute Grouped Action Cards for the Action Plan tab
+    group_column, grouped_actions = _build_grouped_actions(
+        df=df,
+        target_col=target,
+        target_label=target_label,
+        problem_type=ml_result.problem_type,
+        ml_result=ml_result,
+        priority_tiers=priority_tiers,
+        top_drivers=top_drivers,
+        outcome_meta=outcome_meta,
+        target_unit=target_unit,
+        cat_cols=cat_cols,
+        domain_id=domain_id,
+    )
+    for gc in grouped_actions:
+        gc["summary_headline"] = _polish(gc["summary_headline"])
+        gc["group_action"] = _polish(gc["group_action"])
+
     return PrescriptiveResult(
         priority_tiers=priority_tiers,
         row_prescriptions=row_prescriptions,
@@ -1491,4 +1982,7 @@ def generate_prescriptions(
         outcome_meta=outcome_meta,
         domain_info=domain_info,
         target_unit=target_unit,
+        target_distribution=target_distribution,
+        grouped_actions=grouped_actions,
+        group_column=group_column,
     )

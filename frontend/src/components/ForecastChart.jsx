@@ -62,8 +62,8 @@ export default function ForecastChart({ forecastSummary, factForecast, targetCol
     <div id="forecast-section" className="halden-glass h-rise flex h-full flex-col p-6" style={{ animationDelay: '240ms' }}>
       <p className="halden-micro">Outlook</p>
       <h3 className="mt-1 text-[16px] font-semibold text-[#111216]">Trend &amp; Future Projection</h3>
-      <p className="mt-0.5 text-[12px] text-[#8A8D94]">
-        Past {humanizeLabel(targetCol)} in ink alongside the saffron projected path and likely range.
+      <p className="mt-0.5 text-[12px] text-[#717684]">
+        Past {humanizeLabel(targetCol)} in royal blue alongside the saffron forecast path and teal likely range.
       </p>
 
       <div className="mt-5 h-[330px] min-h-[330px] w-full">
@@ -115,13 +115,13 @@ export default function ForecastChart({ forecastSummary, factForecast, targetCol
               }}
             />
             <Area type="monotone" dataKey="bandBase" stackId="band" stroke="none" fill="transparent" legendType="none" isAnimationActive={false} />
-            <Area type="monotone" dataKey="bandSpan" stackId="band" stroke="none" fill="#F4B43A" fillOpacity={0.18} isAnimationActive={false} />
-            <Line type="monotone" dataKey="actual" stroke="#111216" strokeWidth={2.1} dot={{ r: 2.2, fill: '#111216' }} connectNulls={false} isAnimationActive={false} />
+            <Area type="monotone" dataKey="bandSpan" stackId="band" stroke="none" fill="#2A9D8F" fillOpacity={0.14} isAnimationActive={false} />
+            <Line type="monotone" dataKey="actual" stroke="#3B82F6" strokeWidth={2.3} dot={{ r: 2.5, fill: '#3B82F6' }} connectNulls={false} isAnimationActive={false} />
             <Line
               type="monotone"
               dataKey="forecastLine"
               stroke="#F4B43A"
-              strokeWidth={2.4}
+              strokeWidth={2.6}
               strokeDasharray="6 4"
               dot={(props) => {
                 const { cx, cy, index } = props;

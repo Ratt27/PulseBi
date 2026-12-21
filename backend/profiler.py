@@ -41,9 +41,14 @@ ACCOUNTING_NEG_RE = re.compile(r"^\((.+)\)$")
 
 # Explicit outcome / decision columns rank highest over raw descriptive numbers
 EXPLICIT_OUTCOME_KEYWORDS = [
+    ("prognosis", 110),
+    ("diagnosis", 109),
+    ("disease", 108),
     ("net_profit", 108),
     ("gross_profit", 107),
     ("profit", 106),
+    ("readmitted", 105),
+    ("readmission", 105),
     ("rating", 104),
     ("stars", 102),
     ("review_score", 102),
@@ -51,9 +56,11 @@ EXPLICIT_OUTCOME_KEYWORDS = [
     ("attrition", 100),
     ("revenue", 100),
     ("sales", 98),
+    ("outcome", 97),
+    ("condition", 96),
+    ("illness", 96),
     ("target", 96),
-    ("outcome", 95),
-    ("result", 94),
+    ("result", 95),
     ("conversion", 94),
     ("converted", 94),
     ("default", 94),
@@ -593,8 +600,13 @@ def _score_target_candidate(col: str, col_type: str, s: pd.Series) -> tuple[int,
 
     if col_type == "binary":
         vc = s.dropna().value_counts(normalize=True)
+        # Rank generic individual binary flags below high-level outcome columns (prognosis, diagnosis, churn, status, etc.)
         if len(vc) == 2 and vc.min() >= 0.02:
-            return 78, "Yes / No decision column"
+            # Pure 0/1 numeric symptom/feature flags should score lower than named Yes/No decisions
+            uniq_str = {str(x).strip().lower() for x in s.dropna().unique()}
+            if uniq_str <= {"0", "1", "0.0", "1.0"}:
+                return 48, "Yes / No indicator flag"
+            return 62, "Yes / No decision column"
         return 35, "Two-value column"
 
     if col_type == "numeric_kpi":

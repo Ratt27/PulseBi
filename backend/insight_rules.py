@@ -259,7 +259,12 @@ def humanize_col_smart(name: str, domain_id: str | None = None) -> str:
             words.append(t.upper())
         else:
             words.append(t.capitalize())
-    return f"{' '.join(words)}{unit_suffix}".strip()
+    out = f"{' '.join(words)}{unit_suffix}".strip()
+    # Normalize inline temperature unit casing: (c)/(C) -> (°C), (f)/(F) -> (°F)
+    out = re.sub(r"\(\s*[cC]\s*\)", "(°C)", out)
+    out = re.sub(r"\(\s*[fF]\s*\)", "(°F)", out)
+    out = re.sub(r"\(\s*[pP][cC][tT]\s*\)", "(%)", out)
+    return out
 
 
 def natural_col_phrase(col_name: str, domain_id: str | None = None, possessive: bool = True) -> str:
@@ -317,13 +322,28 @@ def _is_sequential_int_col(series: pd.Series) -> bool:
     return (float(s.nunique()) / max(len(s), 1)) >= 0.90
 
 
+def _is_binary_flag_col(series: pd.Series) -> bool:
+    """Return True for raw binary 0/1 or boolean indicator columns — never use as Item labels."""
+    if pd.api.types.is_bool_dtype(series):
+        return True
+    non_null = series.dropna()
+    if non_null.empty:
+        return True
+    uniq = non_null.unique()
+    if len(uniq) <= 2:
+        uniq_strs = {str(x).strip().lower() for x in uniq}
+        if uniq_strs <= {"0", "1", "0.0", "1.0", "true", "false", "yes", "no", "y", "n"}:
+            return True
+    return False
+
+
 def pick_best_item_col(
     df: pd.DataFrame,
     target_col: str,
     date_cols: list[str] | None = None,
     domain_id: str | None = None,
 ) -> str | None:
-    """Pick the most human-readable descriptive column for row labels (falls back to date, never raw row IDs)."""
+    """Pick the most human-readable descriptive column for row labels (never raw 0/1 flags or row IDs)."""
     rules = load_rules()
     id_rules = rules["identifier_rules"]
     skip_res = [re.compile(p, re.IGNORECASE) for p in id_rules.get("skip_exact_or_regex", [])]
@@ -333,6 +353,7 @@ def pick_best_item_col(
     internal = {
         target_col,
         "Predicted_Target",
+        "Predicted_Confidence",
         "Prediction_Delta",
         "Priority_Tier",
         "Row_Prescription",
@@ -349,6 +370,8 @@ def pick_best_item_col(
         if any(rx.search(low) for rx in skip_res):
             continue
         if norm.endswith(" id") and norm not in allowed_ids:
+            continue
+        if _is_binary_flag_col(df[col]):
             continue
         if _is_sequential_int_col(df[col]):
             continue
@@ -381,7 +404,7 @@ def pick_best_item_col(
         candidates.sort(key=lambda x: (-x[0], df.columns.get_loc(x[1])))
         return candidates[0][1]
 
-    # Clean fallback: use primary date column instead of showing raw row index numbers
+    # Clean fallback: use primary date column instead of showing raw 0/1 or row index numbers
     for dc in (date_cols or []):
         if dc in df.columns and dc not in internal:
             return dc
@@ -432,6 +455,135 @@ def layman_check_sentence(
     if s:
         s = s[0].upper() + s[1:]
     return s
+
+
+TRUE_FLAG_NAME_RE = re.compile(
+    r"(^(is|has|was|will|can|did|should)_|churn|stockout|default|fraud|readmit|approved|cancel|active|subscrib|convert|flag|indicator|present|umbrella|rain|fever|cough|chills|headache|diarrhea|fatigue|nausea|rash|symptom|breathing|smok|diabet|pain|ache|sore|vomit|sweat|dizzy|swell)",
+    re.IGNORECASE,
+)
+GENDER_NAME_RE = re.compile(r"^(gender|sex|patient_?gender|emp_?gender|customer_?gender)$", re.IGNORECASE)
+
+
+def resolve_binary_labels(col_name: str, unique_values: list[Any]) -> dict[str, Any]:
+    """Resolve friendly display labels for any 2-value column without blindly renaming to Yes/No."""
+    cleaned = [str(v).strip() for v in unique_values if v is not None and str(v).strip() != ""]
+    dedup: list[str] = []
+    for c in cleaned:
+        if c not in dedup:
+            dedup.append(c)
+    low_set = {c.lower() for c in dedup}
+
+    # Case 1: Literal Yes/No or True/False
+    if low_set <= {"yes", "no", "y", "n", "true", "false"} and len(dedup) == 2:
+        lmap = {
+            c: ("Yes" if c.lower() in ("yes", "y", "true") else "No")
+            for c in dedup
+        }
+        return {
+            "is_true_yes_no": True,
+            "class_label_map": lmap,
+            "class_labels": ["No", "Yes"],
+            "positive_label": "Yes",
+            "negative_label": "No",
+            "mapping_note": None,
+        }
+
+    # Case 2: Numeric 0/1 encoding
+    if low_set <= {"0", "1", "0.0", "1.0"} and len(dedup) <= 2:
+        neg_raw = next((c for c in dedup if c in ("0", "0.0")), "0")
+        pos_raw = next((c for c in dedup if c in ("1", "1.0")), "1")
+        if GENDER_NAME_RE.search(str(col_name or "").strip()):
+            lmap = {neg_raw: "Female", pos_raw: "Male", "0": "Female", "1": "Male", "0.0": "Female", "1.0": "Male"}
+            return {
+                "is_true_yes_no": False,
+                "class_label_map": lmap,
+                "class_labels": ["Female", "Male"],
+                "positive_label": "Male",
+                "negative_label": "Female",
+                "mapping_note": "0 = Female, 1 = Male",
+            }
+        if TRUE_FLAG_NAME_RE.search(str(col_name or "").strip()):
+            lmap = {neg_raw: "No", pos_raw: "Yes", "0": "No", "1": "Yes", "0.0": "No", "1.0": "Yes"}
+            return {
+                "is_true_yes_no": True,
+                "class_label_map": lmap,
+                "class_labels": ["No", "Yes"],
+                "positive_label": "Yes",
+                "negative_label": "No",
+                "mapping_note": "0 = No, 1 = Yes",
+            }
+        lmap = {neg_raw: "Group 0", pos_raw: "Group 1", "0": "Group 0", "1": "Group 1", "0.0": "Group 0", "1.0": "Group 1"}
+        return {
+            "is_true_yes_no": False,
+            "class_label_map": lmap,
+            "class_labels": ["Group 0", "Group 1"],
+            "positive_label": "Group 1",
+            "negative_label": "Group 0",
+            "mapping_note": "0 = Group 0, 1 = Group 1",
+        }
+
+    # Case 3: Real named categories (e.g. Male vs Female, Online vs In-Store, Win vs Loss)
+    lmap = {c: c for c in dedup}
+    pos_l = dedup[-1] if dedup else "Group 1"
+    neg_l = dedup[0] if len(dedup) >= 2 else "Other"
+    return {
+        "is_true_yes_no": False,
+        "class_label_map": lmap,
+        "class_labels": dedup,
+        "positive_label": pos_l,
+        "negative_label": neg_l,
+        "mapping_note": None,
+    }
+
+
+def compute_target_distribution(
+    df: pd.DataFrame,
+    target_col: str,
+    problem_type: str,
+    class_label_map: dict[str, str] | None = None,
+    max_slices: int = 6,
+) -> list[dict[str, Any]]:
+    """Compute clean donut-chart slices for ANY target type (binary, multi-class, or numeric)."""
+    if target_col not in df.columns or df.empty:
+        return []
+    n_total = len(df)
+    lmap = class_label_map or {}
+
+    if str(problem_type).lower() == "classification":
+        s = df[target_col].dropna().astype(str).str.strip()
+        if lmap:
+            s = s.map(lambda v: lmap.get(v, v))
+        vc = s.value_counts()
+        if vc.empty:
+            return []
+        slices: list[dict[str, Any]] = []
+        if len(vc) > max_slices:
+            top = vc.head(max_slices - 1)
+            other_cnt = int(vc.iloc[max_slices - 1 :].sum())
+            for lbl, cnt in top.items():
+                slices.append({"name": str(lbl), "value": int(cnt), "pct": round(int(cnt) / max(n_total, 1) * 100.0, 1)})
+            if other_cnt > 0:
+                slices.append({"name": "Other", "value": other_cnt, "pct": round(other_cnt / max(n_total, 1) * 100.0, 1)})
+        else:
+            for lbl, cnt in vc.items():
+                slices.append({"name": str(lbl), "value": int(cnt), "pct": round(int(cnt) / max(n_total, 1) * 100.0, 1)})
+        return slices
+
+    # Numeric / regression: use best low-cardinality category split if present, else quartiles
+    num_s = pd.to_numeric(df[target_col], errors="coerce").dropna()
+    if num_s.empty:
+        return []
+    try:
+        bins = pd.qcut(num_s, q=4, duplicates="drop")
+        vc = bins.value_counts().sort_index()
+        names = ["Low", "Below Avg", "Above Avg", "Top"]
+        slices = []
+        for idx, (_, cnt) in enumerate(vc.items()):
+            lbl = names[idx] if idx < len(names) else f"Tier {idx + 1}"
+            slices.append({"name": lbl, "value": int(cnt), "pct": round(int(cnt) / max(len(num_s), 1) * 100.0, 1)})
+        return slices
+    except Exception:
+        return []
 
 
 def get_frontend_rules_payload() -> dict[str, Any]:

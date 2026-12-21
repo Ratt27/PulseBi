@@ -40,7 +40,16 @@ export default function DetailDrawer({ item, isReviewed, onMarkReviewed, onClose
 
   const prio = item.priority || 'Medium';
   const isClassification = Boolean(outcomeMeta?.is_classification);
+  const isMulticlass = Boolean(outcomeMeta?.is_multiclass);
   const unitFmt = !isClassification ? (targetUnit || isCurrencyColumn(targetCol)) : null;
+  const confNum = typeof item.confidence === 'number'
+    ? item.confidence
+    : (!isMulticlass && isClassification && typeof item.expected === 'number' ? item.expected : null);
+  const confPct = confNum !== null ? Math.round(Math.max(0, Math.min(1, confNum)) * 100) : null;
+  const barColor = prio === 'High' ? '#E5484D' : prio === 'Medium' ? '#F4B43A' : '#111216';
+  const isMcMatch = isMulticlass
+    ? String(item.actual ?? '').trim().toLowerCase() === String(item.expected ?? '').trim().toLowerCase()
+    : true;
   const deltaVal =
     typeof item.delta === 'number'
       ? item.delta
@@ -108,13 +117,13 @@ export default function DetailDrawer({ item, isReviewed, onMarkReviewed, onClose
               <div className="rounded-[16px] border border-[#111216]/[0.07] bg-[#FDF0D3]/60 p-4">
                 <p className="halden-micro text-[#8A5A00]">{outcomeMeta?.expected_header || 'Expected'}</p>
                 <p className="halden-num mt-1.5 text-[22px] font-light text-[#111216]">
-                  {isClassification && typeof item.expected === 'number'
+                  {isClassification && !isMulticlass && typeof item.expected === 'number'
                     ? `${Math.round(Math.max(0, Math.min(1, item.expected)) * 100)}%`
                     : typeof item.expected === 'number'
                     ? formatMetricValue(item.expected, unitFmt)
                     : String(item.expected)}
                 </p>
-                {isClassification && typeof item.expected === 'number' && (
+                {isClassification && !isMulticlass && typeof item.expected === 'number' && (
                   <p className="mt-0.5 text-[10.5px] text-[#8A5A00]">
                     {formatProbabilityLabel(item.expected, outcomeMeta)}
                   </p>
@@ -124,20 +133,42 @@ export default function DetailDrawer({ item, isReviewed, onMarkReviewed, onClose
             {deltaVal !== null && (
               <div className="rounded-[16px] border border-[#111216]/[0.07] bg-white p-4">
                 <p className="halden-micro">
-                  {isClassification ? (outcomeMeta?.call_header || 'Result vs Odds') : 'Difference'}
+                  {isMulticlass ? 'Match / Confidence' : isClassification ? (outcomeMeta?.call_header || 'Result vs Odds') : 'Difference'}
                 </p>
-                {isClassification ? (
-                  <p
-                    className={`mt-2 text-[17px] font-semibold ${
-                      callMeta?.tone === 'urgent'
-                        ? 'text-[#E5484D]'
-                        : callMeta?.tone === 'watch'
-                        ? 'text-[#8A5A00]'
-                        : 'text-[#111216]'
-                    }`}
-                  >
-                    {callMeta?.label}
-                  </p>
+                {isMulticlass ? (
+                  <>
+                    <p
+                      className={`mt-1.5 text-[17px] font-semibold ${
+                        !isMcMatch ? 'text-[#E5484D]' : (confPct ?? 0) < 78 ? 'text-[#8A5A00]' : 'text-[#111216]'
+                      }`}
+                    >
+                      {!isMcMatch ? `Mismatch` : `${confPct ?? 85}% match`}
+                    </p>
+                    {confPct !== null && (
+                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#111216]/[0.08]">
+                        <div className="h-full rounded-full" style={{ width: `${Math.max(8, confPct)}%`, background: barColor }} />
+                      </div>
+                    )}
+                  </>
+                ) : isClassification ? (
+                  <>
+                    <p
+                      className={`mt-2 text-[17px] font-semibold ${
+                        callMeta?.tone === 'urgent'
+                          ? 'text-[#E5484D]'
+                          : callMeta?.tone === 'watch'
+                          ? 'text-[#8A5A00]'
+                          : 'text-[#111216]'
+                      }`}
+                    >
+                      {callMeta?.label}
+                    </p>
+                    {confPct !== null && (
+                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#111216]/[0.08]">
+                        <div className="h-full rounded-full" style={{ width: `${Math.max(8, confPct)}%`, background: barColor }} />
+                      </div>
+                    )}
+                  </>
                 ) : (
                   <p
                     className={`halden-num mt-1.5 text-[22px] font-light ${

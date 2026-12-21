@@ -376,6 +376,7 @@ export default function App() {
                   outcomeMeta={analysisResult.outcome_meta}
                   domainInfo={analysisResult.domain_info}
                   targetUnit={analysisResult.target_unit}
+                  targetDistribution={analysisResult.target_distribution}
                   activeFilter={priorityFilter}
                   onSelectFilter={setPriorityFilter}
                   onOpenActions={() => handleSelectNav('actions')}
@@ -402,6 +403,8 @@ export default function App() {
                   displayItemCol={analysisResult.display_item_col}
                   outcomeMeta={analysisResult.outcome_meta}
                   targetUnit={analysisResult.target_unit}
+                  groupedActions={analysisResult.grouped_actions}
+                  groupColumn={analysisResult.group_column}
                   priorityFilter={priorityFilter}
                   onPriorityFilterChange={setPriorityFilter}
                   searchQuery={searchQuery}
@@ -418,6 +421,7 @@ export default function App() {
                   ml={analysisResult.ml}
                   featureRows={analysisResult.dim_feature_importance}
                   factForecast={analysisResult.fact_forecast}
+                  targetUnit={analysisResult.target_unit}
                 />
               )}
             </>

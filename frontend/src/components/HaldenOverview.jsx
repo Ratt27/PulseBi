@@ -1,16 +1,22 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Activity,
   AlertCircle,
   ArrowRight,
   Check,
   Loader2,
+  ShieldCheck,
   Star,
+  TrendingUp,
   Zap,
 } from 'lucide-react';
 import { useCountUp } from '../utils/useCountUp';
+import OverviewDonutRow from './OverviewDonutRow';
 import {
   formatCallBadge,
+  formatRowItemLabel,
   formatSignedDelta,
+  formatTargetClassValue,
   humanizeLabel,
   isCurrencyColumn,
   pickDisplayItemCol,
@@ -66,6 +72,7 @@ export default function HaldenOverview({
   outcomeMeta,
   domainInfo,
   targetUnit,
+  targetDistribution,
   activeFilter,
   onSelectFilter,
   onOpenActions,
@@ -85,6 +92,8 @@ export default function HaldenOverview({
   const isCurr = !isRating && (targetUnit ? targetUnit.unit_type === 'currency' : isCurrencyColumn(targetCol));
   const currSym = targetUnit?.currency_symbol || '$';
   const unitObj = targetUnit || (isCurr ? { unit_type: 'currency', currency_symbol: '$', decimals: 2 } : null);
+  const isMulticlass = Boolean(outcomeMeta?.is_multiclass);
+  const isBinary01 = Boolean(outcomeMeta?.is_binary_zero_one);
   const isPct = !isRating && problemType === 'classification';
 
   const baseTarget = isRating
@@ -229,12 +238,16 @@ export default function HaldenOverview({
   return (
     <div className="space-y-4">
       {/* MAIN TOP CARD — Headline Metric & Dense Bar Chart + Bottom White Insight Strip */}
-      <section className="halden-glass h-rise p-6" style={{ animationDelay: '210ms' }}>
+      <section className="halden-glass h-rise group relative overflow-hidden p-6" style={{ animationDelay: '210ms' }}>
+        <div className="pointer-events-none absolute left-0 right-0 top-0 h-[3px] bg-gradient-to-r from-[#3B82F6] via-[#F4B43A] to-[#2A9D8F] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         <div className="grid gap-6 xl:grid-cols-12">
           {/* Left Column: Huge light-weight metric + delta chip + 3 hairline stat rows */}
           <div className="flex flex-col justify-between xl:col-span-4">
             <div>
               <div className="flex flex-wrap items-center gap-2">
+                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#DBEAFE] text-[#1D4ED8]">
+                  <Activity className="h-3.5 w-3.5" />
+                </span>
                 <p className="halden-micro">
                   {isRating
                     ? 'Average Rating'
@@ -243,7 +256,7 @@ export default function HaldenOverview({
                     : `Current Average · ${humanizeLabel(targetCol)}`}
                 </p>
                 {domainInfo?.label && domainInfo.id !== 'general' && (
-                  <span className="rounded-full bg-[#111216]/[0.06] px-2 py-0.5 text-[10px] font-medium text-[#3A3C42]">
+                  <span className="rounded-full bg-[#E0E7FF] px-2 py-0.5 text-[10px] font-semibold text-[#4338CA]">
                     {domainInfo.label}
                   </span>
                 )}
@@ -276,33 +289,44 @@ export default function HaldenOverview({
               </div>
             </div>
 
-            {/* 3 Hairline-Separated Stat Rows */}
+            {/* 3 Hairline-Separated Stat Rows with Tinted Semantic Icon Tiles */}
             <div className="mt-6 divide-y divide-[#111216]/[0.07] border-t border-[#111216]/[0.07]">
-              <div className="flex items-center justify-between py-3 text-[12.5px]">
-                <span className="text-[#8A8D94]">
+              <div className="flex items-center justify-between py-2.5 text-[12.5px]">
+                <span className="flex items-center gap-2.5 text-[#3A3C42]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-[10px] bg-[#D1FAE5] text-[#047857]">
+                    <TrendingUp className="h-3.5 w-3.5" />
+                  </span>
                   {isRating ? '5-Star Reviews' : 'Expected Next Period'}
                 </span>
-                <span className="halden-num font-semibold text-[#111216]">
+                <span className="halden-num font-semibold text-[#047857]">
                   {isRating ? nextTarget : fmtHeroNum(nextTarget, isCurr, isPct, false, currSym)}
                 </span>
               </div>
-              <div className="flex items-center justify-between py-3 text-[12.5px]">
-                <span className="text-[#8A8D94]">
+              <div className="flex items-center justify-between py-2.5 text-[12.5px]">
+                <span className="flex items-center gap-2.5 text-[#3A3C42]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-[10px] bg-[#FFE4E6] text-[#BE123C]">
+                    <AlertCircle className="h-3.5 w-3.5" />
+                  </span>
                   {isRating ? 'Low Ratings to Fix' : 'Urgent Items'}
                 </span>
-                <span className={`halden-num font-semibold ${urgentCount > 0 ? 'text-[#E5484D]' : 'text-[#111216]'}`}>
+                <span className={`halden-num font-semibold ${urgentCount > 0 ? 'text-[#BE123C]' : 'text-[#111216]'}`}>
                   {urgentCount.toLocaleString()}
                 </span>
               </div>
               <div
-                className="flex cursor-help items-center justify-between py-3 text-[12.5px]"
+                className="flex cursor-help items-center justify-between py-2.5 text-[12.5px]"
                 title={confTooltip}
               >
-                <span className="text-[#8A8D94]">Reliability</span>
-                <span className="inline-flex items-center gap-1.5 font-semibold text-[#111216]">
+                <span className="flex items-center gap-2.5 text-[#3A3C42]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-[10px] bg-[#E0E7FF] text-[#4338CA]">
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                  </span>
+                  Reliability
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#4338CA]">
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${
-                      confTier === 'High' ? 'bg-[#111216]' : 'bg-[#F4B43A]'
+                      confTier === 'High' ? 'bg-[#10B981]' : 'bg-[#F4B43A]'
                     }`}
                   />
                   {confTier}
@@ -314,16 +338,16 @@ export default function HaldenOverview({
           {/* Right Column: Legend + Open Action Plan + Dense Bar Chart */}
           <div className="flex flex-col justify-between xl:col-span-8 xl:border-l xl:border-[#111216]/[0.07] xl:pl-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-4 text-[11.5px] text-[#8A8D94]">
+              <div className="flex flex-wrap items-center gap-4 text-[11.5px] text-[#717684]">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-[3px] bg-[#111216]/20" /> Past / supporting
+                  <span className="h-2.5 w-2.5 rounded-[3px] bg-[#93C5FD]" /> Past / supporting
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-[3px] bg-[#F4B43A]" /> Current / key
                 </span>
                 {factForecast?.length > 0 && (
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-[3px] border border-dashed border-[#111216]/40 bg-transparent" /> Forecast
+                    <span className="h-2.5 w-2.5 rounded-[3px] bg-[#2A9D8F]" /> Forecast
                   </span>
                 )}
               </div>
@@ -379,9 +403,9 @@ export default function HaldenOverview({
                           background: b.isCurrent
                             ? '#F4B43A'
                             : b.isForecast
-                            ? 'rgba(255, 255, 255, 0.35)'
-                            : 'rgba(17, 18, 22, 0.16)',
-                          border: b.isForecast ? '1.5px dashed rgba(17, 18, 22, 0.36)' : 'none',
+                            ? 'rgba(42, 157, 143, 0.72)'
+                            : '#93C5FD',
+                          border: b.isForecast ? '1.5px solid #2A9D8F' : 'none',
                         }}
                       />
                     </div>
@@ -425,16 +449,19 @@ export default function HaldenOverview({
             style={{ borderRadius: '16px' }}
           >
             <div className="flex min-w-0 flex-1 items-start gap-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[#FDF0D3] text-[#8A5A00]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[#E0E7FF] text-[#4338CA]">
                 <Zap className="h-4.5 w-4.5" />
               </div>
               <div className="min-w-0">
-                <p className="text-[13.5px] font-semibold text-[#111216]">
-                  {leadInsight.Headline || leadInsight.Action_Title}
-                  {stripState === 'done' && (
-                    <span className="ml-2 text-[11px] font-medium text-[#8A5A00]">· Reviewed</span>
-                  )}
-                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="pill-ai rounded-full px-2 py-0.5 text-[10px] font-semibold">Key Takeaway</span>
+                  <p className="text-[13.5px] font-semibold text-[#111216]">
+                    {leadInsight.Headline || leadInsight.Action_Title}
+                    {stripState === 'done' && (
+                      <span className="ml-2 text-[11px] font-medium text-[#047857]">· Reviewed</span>
+                    )}
+                  </p>
+                </div>
                 <p className="mt-0.5 text-[12.5px] text-[#3A3C42]">
                   {leadInsight.Detail || leadInsight.Action_Text}
                 </p>
@@ -478,6 +505,18 @@ export default function HaldenOverview({
           </div>
         )}
       </section>
+
+      {/* BALANCED 2-DONUT VISUAL ROW: Target / Outcome Split + Priority / Action Split */}
+      <OverviewDonutRow
+        targetCol={targetCol}
+        targetDistribution={targetDistribution}
+        outcomeMeta={outcomeMeta}
+        priorityCounts={prescriptive?.priority_counts}
+        onSelectFilter={(tier) => {
+          setTableTab(tier);
+          onSelectFilter?.(tier);
+        }}
+      />
 
       {/* BOTTOM GRID: Breakdown Table (Left) + Needs Attention (Right) */}
       <div className="grid gap-4 xl:grid-cols-12">
@@ -524,13 +563,19 @@ export default function HaldenOverview({
                   const prio = row.Priority_Tier || 'Low';
                   const actual = Number(row[targetCol]);
                   const expected = Number(row.Predicted_Target);
-                  const ratio = isPct && Number.isFinite(expected)
-                    ? Math.min(100, Math.max(8, Math.round(expected * 100)))
+                  const rowConf = typeof row.Predicted_Confidence === 'number'
+                    ? row.Predicted_Confidence
+                    : (isPct && Number.isFinite(expected) ? expected : null);
+                  const ratio = isPct && rowConf !== null
+                    ? Math.min(100, Math.max(8, Math.round(rowConf * 100)))
                     : Number.isFinite(actual) && Number.isFinite(expected) && expected !== 0
                     ? Math.min(100, Math.max(15, (Math.abs(actual) / Math.abs(expected)) * 70))
                     : 50;
-                  const title = contextCol ? String(row[contextCol]) : `Item #${idx + 1}`;
-                  const callMeta = isPct ? formatCallBadge(row.Prediction_Delta, expected, outcomeMeta) : null;
+                  const title = formatRowItemLabel(row, idx, contextCol);
+                  const isMcMatch = isMulticlass
+                    ? String(row[targetCol] ?? '').trim().toLowerCase() === String(row.Predicted_Target ?? '').trim().toLowerCase()
+                    : true;
+                  const callMeta = isPct && !isMulticlass ? formatCallBadge(row.Prediction_Delta, expected, outcomeMeta) : null;
                   return (
                     <tr
                       key={idx}
@@ -540,8 +585,9 @@ export default function HaldenOverview({
                           title,
                           category: row.Action_Category || 'Item',
                           priority: prio,
-                          actual: row[targetCol],
+                          actual: (isPct && !isMulticlass) || isBinary01 ? formatTargetClassValue(row[targetCol], outcomeMeta) : row[targetCol],
                           expected: row.Predicted_Target,
+                          confidence: rowConf,
                           delta: row.Prediction_Delta,
                           actionText: row.Row_Prescription,
                           meta: STATUS_LABEL[prio] || prio,
@@ -582,7 +628,16 @@ export default function HaldenOverview({
                         </div>
                       </td>
                       <td className="halden-num whitespace-nowrap px-3 py-3.5 text-right">
-                        {isPct && Number.isFinite(expected) ? (
+                        {isMulticlass && rowConf !== null ? (
+                          <>
+                            <p className="font-semibold text-[#111216]">
+                              {Math.round(rowConf * 100)}%
+                            </p>
+                            <p className={`text-[10.5px] font-medium ${!isMcMatch ? 'text-[#E5484D]' : 'text-[#8A8D94]'}`}>
+                              {!isMcMatch ? 'Mismatch' : String(row[targetCol] ?? '')}
+                            </p>
+                          </>
+                        ) : isPct && Number.isFinite(expected) ? (
                           <>
                             <p className="font-semibold text-[#111216]">
                               {Math.round(expected * 100)}%
@@ -592,7 +647,9 @@ export default function HaldenOverview({
                                 callMeta?.tone === 'urgent' ? 'text-[#E5484D]' : 'text-[#8A8D94]'
                               }`}
                             >
-                              {callMeta?.label || String(row[targetCol] ?? '')}
+                              {isBinary01 || (isPct && !isMulticlass)
+                                ? formatTargetClassValue(row[targetCol], outcomeMeta)
+                                : (callMeta?.label || String(row[targetCol] ?? ''))}
                             </p>
                           </>
                         ) : (
@@ -624,10 +681,10 @@ export default function HaldenOverview({
                         <span
                           className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                             prio === 'High'
-                              ? 'bg-[#E5484D]/12 text-[#C8282E]'
+                              ? 'pill-urgent'
                               : prio === 'Medium'
-                              ? 'bg-[#F4B43A] text-[#111216]'
-                              : 'bg-[#111216]/[0.06] text-[#3A3C42]'
+                              ? 'pill-watch'
+                              : 'pill-on-track'
                           }`}
                         >
                           {STATUS_LABEL[prio] || prio}

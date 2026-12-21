@@ -51,9 +51,9 @@ export default function FrostedSidebar({
   const ROW_GAP = 4;
 
   const statusRows = [
-    { id: 'Low', label: 'On Track', count: statusCounts?.Low ?? 0, dot: 'bg-[#111216] h-pulse-dot', numCls: 'text-[#3A3C42]' },
-    { id: 'Medium', label: 'Watch', count: statusCounts?.Medium ?? 0, dot: 'bg-[#F4B43A]', numCls: 'text-[#8A5A00]' },
-    { id: 'High', label: 'Urgent', count: statusCounts?.High ?? 0, dot: 'bg-[#E5484D]', numCls: 'text-[#E5484D] font-semibold' },
+    { id: 'Low', label: 'On Track', count: statusCounts?.Low ?? 0, dot: 'bg-[#10B981] h-pulse-dot', numCls: 'text-[#047857] font-semibold' },
+    { id: 'Medium', label: 'Watch', count: statusCounts?.Medium ?? 0, dot: 'bg-[#F4B43A]', numCls: 'text-[#92400E] font-semibold' },
+    { id: 'High', label: 'Urgent', count: statusCounts?.High ?? 0, dot: 'bg-[#E5484D]', numCls: 'text-[#BE123C] font-semibold' },
   ];
 
   return (

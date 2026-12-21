@@ -50,7 +50,7 @@ export default function DarkIconRail({ activeNav, onSelectNav, disabled, onReset
                 disabled
                   ? 'cursor-not-allowed opacity-35'
                   : isActive
-                  ? 'bg-white text-[#14151A] shadow-sm'
+                  ? 'bg-gradient-to-br from-[#F4B43A] to-[#F59E0B] text-[#14151A] shadow-[0_0_0_3px_rgba(244,180,58,0.28),0_6px_16px_-4px_rgba(244,180,58,0.65)]'
                   : 'text-white/55 hover:bg-white/10 hover:text-white'
               }`}
               style={{ transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}

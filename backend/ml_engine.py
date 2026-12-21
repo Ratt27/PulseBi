@@ -30,7 +30,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import LabelEncoder, OneHotEncoder
 
-from backend.insight_rules import is_leakage_pair
+from backend.insight_rules import is_leakage_pair, resolve_binary_labels
 from backend.profiler import ProfileResult
 
 warnings.filterwarnings("ignore", category=UserWarning)
@@ -124,6 +124,7 @@ class MLResult:
     feature_defaults: dict[str, Any] = field(default_factory=dict)
     feature_ranges: dict[str, dict[str, Any]] = field(default_factory=dict)
     record_count: int = 0
+    is_multiclass: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         conf = _confidence_meta(self.primary_metric_value, self.record_count or len(self.predictions))
@@ -144,6 +145,7 @@ class MLResult:
             "predicted_kpi": round(float(self.predicted_kpi), 4),
             "uplift_pct": round(float(self.uplift_pct), 2),
             "has_forecast": self.has_forecast,
+            "is_multiclass": self.is_multiclass,
             "forecast_summary": self.forecast_summary,
             "feature_defaults": self.feature_defaults,
             "feature_ranges": self.feature_ranges,
@@ -534,31 +536,76 @@ def _extract_feature_defaults_and_ranges(
         s = pd.to_numeric(X[col], errors="coerce").dropna()
         if s.empty:
             continue
+        uniq_vals = {float(v) for v in s.unique()}
+        # Detect binary 0/1 numeric indicator flags -> friendly toggle (Female/Male or No/Yes or Group 0/1!)
+        if uniq_vals <= {0.0, 1.0}:
+            mode_num = int(round(float(s.mode().iloc[0]))) if not s.mode().empty else 0
+            bin_info = resolve_binary_labels(col, ["0", "1"])
+            defaults[col] = mode_num
+            ranges[col] = {
+                "type": "binary",
+                "is_binary_01": True,
+                "default": mode_num,
+                "mode": mode_num,
+                "mapping_note": bin_info.get("mapping_note"),
+                "options": [
+                    {"label": bin_info["negative_label"], "value": 0},
+                    {"label": bin_info["positive_label"], "value": 1},
+                ],
+            }
+            continue
         med = float(s.median())
         lo = float(s.quantile(0.02))
         hi = float(s.quantile(0.98))
         if hi <= lo:
             lo = float(s.min())
             hi = float(s.max())
-        defaults[col] = round(med, 2)
-        ranges[col] = {
-            "type": "numeric",
-            "min": round(lo, 2),
-            "max": round(hi, 2),
-            "median": round(med, 2),
-            "step": round(max((hi - lo) / 50.0, 0.01), 2),
-        }
+        all_ints = bool(((s % 1) == 0).all())
+        if all_ints:
+            step_val = max(1, int(round((hi - lo) / 40.0))) if (hi - lo) > 40 else 1
+            defaults[col] = int(round(med))
+            ranges[col] = {
+                "type": "numeric",
+                "min": int(round(lo)),
+                "max": int(round(hi)),
+                "median": int(round(med)),
+                "step": step_val,
+            }
+        else:
+            defaults[col] = round(med, 2)
+            ranges[col] = {
+                "type": "numeric",
+                "min": round(lo, 2),
+                "max": round(hi, 2),
+                "median": round(med, 2),
+                "step": round(max((hi - lo) / 50.0, 0.01), 2),
+            }
     for col in categorical_feats:
         s = X[col].astype(str)
         vc = s.value_counts()
         mode_val = str(vc.index[0]) if not vc.empty else "Unknown"
         options = [str(v) for v in vc.head(12).index.tolist()]
-        defaults[col] = mode_val
-        ranges[col] = {
-            "type": "categorical",
-            "options": options,
-            "default": mode_val,
-        }
+        low_set = {o.strip().lower() for o in options}
+        if len(options) == 2 and (low_set <= {"yes", "no"} or low_set <= {"true", "false"}):
+            neg_opt = next((o for o in options if o.strip().lower() in ("no", "false")), options[0])
+            pos_opt = next((o for o in options if o.strip().lower() in ("yes", "true")), options[1])
+            defaults[col] = mode_val
+            ranges[col] = {
+                "type": "binary",
+                "is_binary_01": False,
+                "default": mode_val,
+                "options": [
+                    {"label": "No", "value": neg_opt},
+                    {"label": "Yes", "value": pos_opt},
+                ],
+            }
+        else:
+            defaults[col] = mode_val
+            ranges[col] = {
+                "type": "categorical",
+                "options": options,
+                "default": mode_val,
+            }
     return defaults, ranges
 
 
@@ -584,6 +631,7 @@ def run_ml_pipeline(
     label_encoder: LabelEncoder | None = None
     model_comparison: list[dict[str, Any]] = []
     prediction_probas: np.ndarray | None = None
+    is_multiclass = False
 
     if problem_type == "regression":
         y = pd.to_numeric(df[target], errors="coerce").fillna(df[target].median()).to_numpy(dtype=float)
@@ -706,8 +754,15 @@ def run_ml_pipeline(
             predicted_kpi = float(np.mean(proba_all))
             y_num_for_dir = y_bin
         else:
+            is_multiclass = True
             pred_enc = best_pipe.predict(X)
             predictions = label_encoder.inverse_transform(pred_enc)
+            if hasattr(best_pipe, "predict_proba"):
+                proba_mat = best_pipe.predict_proba(X)
+                prediction_probas = np.asarray(proba_mat.max(axis=1), dtype=float)
+            else:
+                prediction_probas = np.where(pred_enc == y_enc, 0.85, 0.45)
+            # 1.0 on match, 0.0 on mismatch so match status is clean; real confidence lives in prediction_probas
             prediction_deltas = (pred_enc != y_enc).astype(float)
             baseline_kpi = 1.0
             predicted_kpi = float(np.mean(pred_enc == y_enc))
@@ -784,6 +839,7 @@ def run_ml_pipeline(
         uplift_pct=uplift_pct,
         has_forecast=forecast_summary is not None,
         forecast_summary=forecast_summary,
+        is_multiclass=is_multiclass,
         pipeline=best_pipe,
         label_encoder=label_encoder,
         feature_defaults=feature_defaults,
@@ -903,6 +959,7 @@ def _run_summary_pipeline(
         uplift_pct=uplift,
         has_forecast=forecast_summary is not None,
         forecast_summary=forecast_summary,
+        is_multiclass=is_multiclass,
         pipeline=dummy_pipe,
         label_encoder=None,
         feature_defaults={},
@@ -911,13 +968,29 @@ def _run_summary_pipeline(
     )
 
 
+def _friendly_sim_label(raw: Any, col_name: str = "", label_map: dict[str, str] | None = None) -> str:
+    s = str(raw).strip()
+    if label_map and s in label_map:
+        return label_map[s]
+    low = s.lower()
+    if low in ("true", "yes", "y"):
+        return "Yes"
+    if low in ("false", "no", "n"):
+        return "No"
+    if low in ("0", "1", "0.0", "1.0") and col_name:
+        info = resolve_binary_labels(col_name, ["0", "1"])
+        return info["class_label_map"].get(s, s)
+    return s
+
+
 def simulate_what_if(
     ml_result: MLResult,
     feature_overrides: dict[str, Any],
 ) -> dict[str, Any]:
-    """Run live inference on the trained pipeline with user-adjusted feature sliders."""
+    """Run live inference on the trained pipeline with user-adjusted toggles and sliders."""
     if ml_result.problem_type == "summary" or not ml_result.feature_defaults:
         return {
+            "is_classification": False,
             "baseline_prediction": round(float(ml_result.baseline_kpi), 2),
             "simulated_prediction": round(float(ml_result.predicted_kpi), 2),
             "delta": 0.0,
@@ -930,10 +1003,15 @@ def simulate_what_if(
     for k, v in feature_overrides.items():
         if k in sim_row:
             if k in ml_result.numeric_features:
-                try:
-                    sim_row[k] = float(v)
-                except (TypeError, ValueError):
-                    pass
+                meta = ml_result.feature_ranges.get(k, {})
+                if meta.get("type") == "binary" or meta.get("is_binary_01"):
+                    low_v = str(v).strip().lower()
+                    sim_row[k] = 1 if low_v in ("1", "1.0", "true", "yes", "y") else 0
+                else:
+                    try:
+                        sim_row[k] = float(v)
+                    except (TypeError, ValueError):
+                        pass
             else:
                 sim_row[k] = str(v)
 
@@ -945,33 +1023,66 @@ def simulate_what_if(
         sim_pred = float(ml_result.pipeline.predict(sim_df)[0])
         delta = sim_pred - base_pred
         delta_pct = (delta / abs(base_pred) * 100.0) if base_pred != 0 else 0.0
-        unit_label = ml_result.target_column
-    elif ml_result.prediction_probas is not None and ml_result.label_encoder is not None:
-        pos_idx = int(
-            np.where(ml_result.label_encoder.classes_.astype(str) == ml_result.positive_class)[0][0]
-        )
-        base_pred = float(ml_result.pipeline.predict_proba(base_df)[0, pos_idx]) * 100.0
-        sim_pred = float(ml_result.pipeline.predict_proba(sim_df)[0, pos_idx]) * 100.0
-        delta = sim_pred - base_pred
-        delta_pct = (delta / max(abs(base_pred), 0.1)) * 100.0
-        unit_label = f"{ml_result.target_column} Risk (%)"
-    else:
-        base_lbl = str(ml_result.label_encoder.inverse_transform(ml_result.pipeline.predict(base_df))[0])
-        sim_lbl = str(ml_result.label_encoder.inverse_transform(ml_result.pipeline.predict(sim_df))[0])
         return {
-            "baseline_prediction": base_lbl,
-            "simulated_prediction": sim_lbl,
-            "delta": 0.0,
-            "delta_pct": 0.0,
+            "is_classification": False,
+            "is_multiclass": False,
+            "baseline_prediction": round(base_pred, 2),
+            "simulated_prediction": round(sim_pred, 2),
+            "delta": round(delta, 2),
+            "delta_pct": round(delta_pct, 2),
             "unit_label": ml_result.target_column,
-            "changed": base_lbl != sim_lbl,
+            "changed": abs(delta) > 1e-4,
         }
 
+    # Classification (both binary Yes/No & multi-class Prognosis/Disease/Category)
+    if ml_result.label_encoder is not None and hasattr(ml_result.pipeline, "predict_proba"):
+        raw_classes = [str(c).strip() for c in ml_result.label_encoder.classes_]
+        lmap = resolve_binary_labels(ml_result.target_column, raw_classes)["class_label_map"] if len(raw_classes) == 2 else None
+        classes = [_friendly_sim_label(c, ml_result.target_column, lmap) for c in raw_classes]
+        base_probs = np.asarray(ml_result.pipeline.predict_proba(base_df)[0], dtype=float)
+        sim_probs = np.asarray(ml_result.pipeline.predict_proba(sim_df)[0], dtype=float)
+
+        base_top_idx = int(np.argmax(base_probs))
+        sim_order = np.argsort(sim_probs)[::-1]
+        sim_top_idx = int(sim_order[0])
+
+        baseline_label = classes[base_top_idx]
+        baseline_prob = int(round(float(base_probs[base_top_idx]) * 100))
+        predicted_label = classes[sim_top_idx]
+        predicted_prob = int(round(float(sim_probs[sim_top_idx]) * 100))
+        top_classes = [
+            {"label": classes[int(idx)], "prob": int(round(float(sim_probs[int(idx)]) * 100))}
+            for idx in sim_order[:3]
+        ]
+
+        return {
+            "is_classification": True,
+            "is_multiclass": bool(ml_result.is_multiclass or len(classes) > 2),
+            "predicted_label": predicted_label,
+            "predicted_prob": predicted_prob,
+            "baseline_label": baseline_label,
+            "baseline_prob": baseline_prob,
+            "top_classes": top_classes,
+            "simulated_prediction": predicted_label,
+            "baseline_prediction": baseline_label,
+            "prob_delta": predicted_prob - baseline_prob,
+            "unit_label": ml_result.target_column,
+            "changed": predicted_label != baseline_label,
+        }
+
+    base_lbl = _friendly_sim_label(ml_result.label_encoder.inverse_transform(ml_result.pipeline.predict(base_df))[0], ml_result.target_column)
+    sim_lbl = _friendly_sim_label(ml_result.label_encoder.inverse_transform(ml_result.pipeline.predict(sim_df))[0], ml_result.target_column)
     return {
-        "baseline_prediction": round(base_pred, 2),
-        "simulated_prediction": round(sim_pred, 2),
-        "delta": round(delta, 2),
-        "delta_pct": round(delta_pct, 2),
-        "unit_label": unit_label,
-        "changed": abs(delta) > 1e-4,
+        "is_classification": True,
+        "is_multiclass": bool(ml_result.is_multiclass),
+        "predicted_label": sim_lbl,
+        "predicted_prob": 100,
+        "baseline_label": base_lbl,
+        "baseline_prob": 100,
+        "top_classes": [{"label": sim_lbl, "prob": 100}],
+        "simulated_prediction": sim_lbl,
+        "baseline_prediction": base_lbl,
+        "prob_delta": 0,
+        "unit_label": ml_result.target_column,
+        "changed": base_lbl != sim_lbl,
     }

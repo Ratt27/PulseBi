@@ -3,7 +3,7 @@ import FeatureImportanceChart from './FeatureImportanceChart';
 import ForecastChart from './ForecastChart';
 import WhatIfSimulator from './WhatIfSimulator';
 
-export default function DriversForecastTab({ sessionId, ml, featureRows, factForecast }) {
+export default function DriversForecastTab({ sessionId, ml, featureRows, factForecast, targetUnit }) {
   return (
     <div className="space-y-4">
       <div className="grid gap-4 lg:grid-cols-12">
@@ -19,7 +19,7 @@ export default function DriversForecastTab({ sessionId, ml, featureRows, factFor
         </div>
       </div>
 
-      <WhatIfSimulator sessionId={sessionId} ml={ml} />
+      <WhatIfSimulator sessionId={sessionId} ml={ml} targetUnit={targetUnit} />
     </div>
   );
 }
