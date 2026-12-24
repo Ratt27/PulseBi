@@ -1,97 +1,273 @@
 table Fact_Analytics
-	column Order_ID
-		dataType: string
-		summarizeBy: none
-		sourceColumn: Order_ID
-
-	column Date
-		dataType: string
-		summarizeBy: none
-		sourceColumn: Date
-
-	column Region
-		dataType: string
-		summarizeBy: none
-		sourceColumn: Region
-
-	column Product
-		dataType: string
-		summarizeBy: none
-		sourceColumn: Product
-
-	column Sales_Channel
-		dataType: string
-		summarizeBy: none
-		sourceColumn: Sales_Channel
-
-	column Customer_Segment
-		dataType: string
-		summarizeBy: none
-		sourceColumn: Customer_Segment
-
-	column Unit_Price_INR
+	column Age
 		dataType: int64
 		summarizeBy: sum
-		sourceColumn: Unit_Price_INR
+		sourceColumn: Age
 
-	column Discount_Pct
+	column Gender
 		dataType: int64
 		summarizeBy: sum
-		sourceColumn: Discount_Pct
+		sourceColumn: Gender
 
-	column Units_Sold
-		dataType: int64
-		summarizeBy: sum
-		sourceColumn: Units_Sold
-
-	column Ad_Spend_INR
-		dataType: string
-		summarizeBy: none
-		sourceColumn: Ad_Spend_INR
-
-	column Revenue_INR
+	column 'Temperature (C)'
 		dataType: double
 		formatString: #,##0.00
 		summarizeBy: sum
-		sourceColumn: Revenue_INR
+		sourceColumn: Temperature (C)
 
-	column Profit_INR
+	column Humidity
 		dataType: double
 		formatString: #,##0.00
 		summarizeBy: sum
-		sourceColumn: Profit_INR
+		sourceColumn: Humidity
 
-	column Avg_Temp_C
+	column 'Wind Speed (km/h)'
 		dataType: double
 		formatString: #,##0.00
 		summarizeBy: sum
-		sourceColumn: Avg_Temp_C
+		sourceColumn: Wind Speed (km/h)
 
-	column Delivery_Days
+	column nausea
 		dataType: int64
 		summarizeBy: sum
-		sourceColumn: Delivery_Days
+		sourceColumn: nausea
 
-	column Stockout_Flag
-		dataType: string
-		summarizeBy: none
-		sourceColumn: Stockout_Flag
-
-	column Customer_Rating
+	column joint_pain
 		dataType: int64
 		summarizeBy: sum
-		sourceColumn: Customer_Rating
+		sourceColumn: joint_pain
 
-	column Customer_Feedback
+	column abdominal_pain
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: abdominal_pain
+
+	column high_fever
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: high_fever
+
+	column chills
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: chills
+
+	column fatigue
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: fatigue
+
+	column runny_nose
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: runny_nose
+
+	column pain_behind_the_eyes
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: pain_behind_the_eyes
+
+	column dizziness
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: dizziness
+
+	column headache
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: headache
+
+	column chest_pain
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: chest_pain
+
+	column vomiting
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: vomiting
+
+	column cough
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: cough
+
+	column shivering
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: shivering
+
+	column asthma_history
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: asthma_history
+
+	column high_cholesterol
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: high_cholesterol
+
+	column diabetes
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: diabetes
+
+	column obesity
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: obesity
+
+	column hiv_aids
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: hiv_aids
+
+	column nasal_polyps
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: nasal_polyps
+
+	column asthma
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: asthma
+
+	column high_blood_pressure
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: high_blood_pressure
+
+	column severe_headache
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: severe_headache
+
+	column weakness
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: weakness
+
+	column trouble_seeing
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: trouble_seeing
+
+	column fever
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: fever
+
+	column body_aches
 		dataType: string
 		summarizeBy: none
-		sourceColumn: Customer_Feedback
+		sourceColumn: body_aches
+
+	column sore_throat
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: sore_throat
+
+	column sneezing
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: sneezing
+
+	column diarrhea
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: diarrhea
+
+	column rapid_breathing
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: rapid_breathing
+
+	column rapid_heart_rate
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: rapid_heart_rate
+
+	column pain_behind_eyes
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: pain_behind_eyes
+
+	column swollen_glands
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: swollen_glands
+
+	column rashes
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: rashes
+
+	column sinus_headache
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: sinus_headache
+
+	column facial_pain
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: facial_pain
+
+	column shortness_of_breath
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: shortness_of_breath
+
+	column reduced_smell_and_taste
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: reduced_smell_and_taste
+
+	column skin_irritation
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: skin_irritation
+
+	column itchiness
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: itchiness
+
+	column throbbing_headache
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: throbbing_headache
+
+	column confusion
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: confusion
+
+	column back_pain
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: back_pain
+
+	column knee_ache
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: knee_ache
+
+	column prognosis
+		dataType: string
+		summarizeBy: none
+		sourceColumn: prognosis
 
 	column Predicted_Target
 		dataType: double
 		formatString: #,##0.00
 		summarizeBy: sum
 		sourceColumn: Predicted_Target
+
+	column Predicted_Confidence
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		sourceColumn: Predicted_Confidence
 
 	column Prediction_Delta
 		dataType: double
@@ -120,6 +296,6 @@ table Fact_Analytics
 			let
 				Source = Csv.Document(File.Contents(FeedFolderPath & "\Fact_Analytics.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Order_ID", type text}, {"Date", type text}, {"Region", type text}, {"Product", type text}, {"Sales_Channel", type text}, {"Customer_Segment", type text}, {"Unit_Price_INR", Int64.Type}, {"Discount_Pct", Int64.Type}, {"Units_Sold", Int64.Type}, {"Ad_Spend_INR", type text}, {"Revenue_INR", type number}, {"Profit_INR", type number}, {"Avg_Temp_C", type number}, {"Delivery_Days", Int64.Type}, {"Stockout_Flag", type text}, {"Customer_Rating", Int64.Type}, {"Customer_Feedback", type text}, {"Predicted_Target", type number}, {"Prediction_Delta", type number}, {"Priority_Tier", type text}, {"Action_Category", type text}, {"Row_Prescription", type text}})
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Age", Int64.Type}, {"Gender", Int64.Type}, {"Temperature (C)", type number}, {"Humidity", type number}, {"Wind Speed (km/h)", type number}, {"nausea", Int64.Type}, {"joint_pain", Int64.Type}, {"abdominal_pain", Int64.Type}, {"high_fever", Int64.Type}, {"chills", Int64.Type}, {"fatigue", Int64.Type}, {"runny_nose", Int64.Type}, {"pain_behind_the_eyes", Int64.Type}, {"dizziness", Int64.Type}, {"headache", Int64.Type}, {"chest_pain", Int64.Type}, {"vomiting", Int64.Type}, {"cough", Int64.Type}, {"shivering", Int64.Type}, {"asthma_history", Int64.Type}, {"high_cholesterol", Int64.Type}, {"diabetes", Int64.Type}, {"obesity", Int64.Type}, {"hiv_aids", Int64.Type}, {"nasal_polyps", Int64.Type}, {"asthma", Int64.Type}, {"high_blood_pressure", Int64.Type}, {"severe_headache", Int64.Type}, {"weakness", Int64.Type}, {"trouble_seeing", Int64.Type}, {"fever", Int64.Type}, {"body_aches", type text}, {"sore_throat", Int64.Type}, {"sneezing", Int64.Type}, {"diarrhea", Int64.Type}, {"rapid_breathing", Int64.Type}, {"rapid_heart_rate", Int64.Type}, {"pain_behind_eyes", Int64.Type}, {"swollen_glands", Int64.Type}, {"rashes", Int64.Type}, {"sinus_headache", Int64.Type}, {"facial_pain", Int64.Type}, {"shortness_of_breath", Int64.Type}, {"reduced_smell_and_taste", Int64.Type}, {"skin_irritation", Int64.Type}, {"itchiness", Int64.Type}, {"throbbing_headache", Int64.Type}, {"confusion", Int64.Type}, {"back_pain", Int64.Type}, {"knee_ache", Int64.Type}, {"prognosis", type text}, {"Predicted_Target", type number}, {"Predicted_Confidence", type number}, {"Prediction_Delta", type number}, {"Priority_Tier", type text}, {"Action_Category", type text}, {"Row_Prescription", type text}})
 			in
 				#"Changed Type"

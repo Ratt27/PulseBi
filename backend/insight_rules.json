@@ -228,7 +228,8 @@
       "id", "nps", "csat", "roas", "roi", "mrr", "arr", "aov", "clv", "ltv", "gmv",
       "hr", "it", "ai", "sku", "url", "api", "usa", "uk", "eu", "emea", "apac",
       "usd", "eur", "inr", "gbp", "gdp", "aqi", "bmi", "bp", "los", "sla", "rpm",
-      "mph", "uae", "kpi", "ebitda", "cogs", "qty"
+      "mph", "uae", "kpi", "ebitda", "cogs", "qty",
+      "hiv", "aids", "tb", "std", "uti", "copd", "pcos", "covid", "ecg", "mri", "ct", "icu", "ent"
     ],
     "general_word_expansions": {
       "avg": "Average",

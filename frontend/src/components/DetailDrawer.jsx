@@ -11,7 +11,7 @@ import {
 
 const STATUS_LABEL = { High: 'Urgent', Medium: 'Watch', Low: 'On Track' };
 
-export default function DetailDrawer({ item, isReviewed, onMarkReviewed, onClose, targetCol, outcomeMeta, targetUnit }) {
+export default function DetailDrawer({ item, isReviewed, onMarkReviewed, onClose, targetCol, outcomeMeta, targetUnit, displayMode }) {
   const [ctaState, setCtaState] = useState(isReviewed ? 'done' : 'idle');
 
   useEffect(() => {
@@ -40,7 +40,7 @@ export default function DetailDrawer({ item, isReviewed, onMarkReviewed, onClose
 
   const prio = item.priority || 'Medium';
   const isClassification = Boolean(outcomeMeta?.is_classification);
-  const isMulticlass = Boolean(outcomeMeta?.is_multiclass);
+  const isMulticlass = displayMode === 'multiclass' || Boolean(outcomeMeta?.is_multiclass);
   const unitFmt = !isClassification ? (targetUnit || isCurrencyColumn(targetCol)) : null;
   const confNum = typeof item.confidence === 'number'
     ? item.confidence
@@ -133,23 +133,16 @@ export default function DetailDrawer({ item, isReviewed, onMarkReviewed, onClose
             {deltaVal !== null && (
               <div className="rounded-[16px] border border-[#111216]/[0.07] bg-white p-4">
                 <p className="halden-micro">
-                  {isMulticlass ? 'Match / Confidence' : isClassification ? (outcomeMeta?.call_header || 'Result vs Odds') : 'Difference'}
+                  {isMulticlass ? 'Status Tag' : isClassification ? (outcomeMeta?.call_header || 'Result vs Odds') : 'Difference'}
                 </p>
                 {isMulticlass ? (
-                  <>
-                    <p
-                      className={`mt-1.5 text-[17px] font-semibold ${
-                        !isMcMatch ? 'text-[#E5484D]' : (confPct ?? 0) < 78 ? 'text-[#8A5A00]' : 'text-[#111216]'
-                      }`}
-                    >
-                      {!isMcMatch ? `Mismatch` : `${confPct ?? 85}% match`}
-                    </p>
-                    {confPct !== null && (
-                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#111216]/[0.08]">
-                        <div className="h-full rounded-full" style={{ width: `${Math.max(8, confPct)}%`, background: barColor }} />
-                      </div>
-                    )}
-                  </>
+                  <span
+                    className={`mt-2 inline-flex rounded-full px-2.5 py-1 text-[12px] font-semibold ${
+                      !isMcMatch ? 'pill-info' : (confPct ?? 0) < 78 ? 'pill-watch' : 'pill-on-track'
+                    }`}
+                  >
+                    {!isMcMatch ? 'Cross-Group Match' : (confPct ?? 0) < 78 ? 'Review Fit' : 'Clear Fit'}
+                  </span>
                 ) : isClassification ? (
                   <>
                     <p

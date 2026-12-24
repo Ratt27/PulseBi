@@ -10,5 +10,4 @@ ref table Fact_Analytics
 ref table Dim_Prescriptions
 ref table Model_Metadata
 ref table Dim_Feature_Importance
-ref table Fact_Forecast
 ref table _Measures

@@ -1,2 +1,2 @@
 ﻿Dataset_Name,Target_KPI,Problem_Type,Selected_Model,Primary_Metric_Name,Primary_Metric_Score,Accuracy_Or_R2,MAE_Or_F1,Baseline_KPI,Forecasted_KPI,Uplift_Pct,Forecaster_Used,Records_Processed,Missing_Values_Imputed,Outliers_Capped,High_Priority_Count,Medium_Priority_Count,Low_Priority_Count,Last_Refresh_Timestamp
-Soft Drinks Sales 350,Customer_Rating,Regression,Random Forest,R²,-0.2323,-0.2323,0.5374,29.5,32.07,8.7,Holt-Winters (Seasonal=4),350,0,3,1,17,332,2026-12-20 16:47:06 UTC
+Weather Related Disease Prediction,diarrhea,Classification,Gradient Boosting,ROC-AUC,0.9921,0.9763,0.7347,0.0404,0.041,1.72,N/A (Driver Model Only),4981,0,0,193,68,4720,2026-12-24 07:43:14 UTC

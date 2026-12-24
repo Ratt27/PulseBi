@@ -24,6 +24,7 @@ export default function App() {
   const [cleaningReport, setCleaningReport] = useState(null);
   const [maxRows, setMaxRows] = useState('');
   const [targetOverride, setTargetOverride] = useState('');
+  const [allowAdvancedTarget, setAllowAdvancedTarget] = useState(false);
   const [capOutliers, setCapOutliers] = useState(true);
   const [forecastHorizon, setForecastHorizon] = useState(12);
 
@@ -83,6 +84,7 @@ export default function App() {
     setActiveProfile(payload.profile);
     setCleaningReport(payload.cleaning_report || null);
     setTargetOverride(payload.profile.selected_target);
+    setAllowAdvancedTarget(false);
     setAnalysisResult(null);
     setShowUploadPanel(true);
     setActiveNav('overview');
@@ -130,6 +132,7 @@ export default function App() {
         targetOverride,
         capOutliers,
         forecastHorizon,
+        allowAdvancedTarget,
       });
       setAnalysisResult(result);
       setActiveProfile(result.profile);
@@ -155,8 +158,8 @@ export default function App() {
         navId === 'forecast'
           ? 'forecast-section'
           : navId === 'strategy'
-          ? 'strategy-section'
-          : 'drivers-section';
+            ? 'strategy-section'
+            : 'drivers-section';
       setTimeout(() => {
         document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 60);
@@ -211,22 +214,22 @@ export default function App() {
   const pageTitle = showUploadPanel && !analysisResult
     ? 'Welcome'
     : showUploadPanel
-    ? 'Upload Dataset'
-    : activeNav === 'actions'
-    ? 'Action Plan'
-    : activeNav === 'overview'
-    ? 'Overview'
-    : 'Key Drivers & Forecast';
+      ? 'Upload Dataset'
+      : activeNav === 'actions'
+        ? 'Action Plan'
+        : activeNav === 'overview'
+          ? 'Overview'
+          : 'Key Drivers & Forecast';
 
   const pageTakeaway = !analysisResult
     ? 'Upload any CSV or Excel workbook—or pick a sample—to see clear numbers and next steps.'
     : showUploadPanel
-    ? 'Switch datasets or pick a different goal column anytime.'
-    : activeNav === 'actions'
-    ? 'Search, filter, and review every row with plain-English guidance.'
-    : activeNav === 'overview'
-    ? analysisResult.summary_takeaway
-    : 'Explore what influences your results most, see upcoming trends, and test changes live.';
+      ? 'Switch datasets or pick a different goal column anytime.'
+      : activeNav === 'actions'
+        ? 'Search, filter, and review every row with plain-English guidance.'
+        : activeNav === 'overview'
+          ? analysisResult.summary_takeaway
+          : 'Explore what influences your results most, see upcoming trends, and test changes live.';
 
   return (
     <div className="min-h-screen p-4">
@@ -292,11 +295,10 @@ export default function App() {
                 <button
                   key={t.id}
                   onClick={() => handleSelectNav(t.id)}
-                  className={`rounded-full px-3.5 py-1.5 text-[12px] font-medium transition ${
-                    activeNav === t.id
-                      ? 'bg-[#111216] text-white'
-                      : 'border border-[#111216]/10 bg-white/70 text-[#3A3C42]'
-                  }`}
+                  className={`rounded-full px-3.5 py-1.5 text-[12px] font-medium transition ${activeNav === t.id
+                    ? 'bg-[#111216] text-white'
+                    : 'border border-[#111216]/10 bg-white/70 text-[#3A3C42]'
+                    }`}
                 >
                   {t.label}
                 </button>
@@ -323,6 +325,8 @@ export default function App() {
               datasetName={datasetName}
               targetOverride={targetOverride}
               setTargetOverride={setTargetOverride}
+              allowAdvancedTarget={allowAdvancedTarget}
+              setAllowAdvancedTarget={setAllowAdvancedTarget}
               capOutliers={capOutliers}
               setCapOutliers={setCapOutliers}
               forecastHorizon={forecastHorizon}
@@ -377,6 +381,8 @@ export default function App() {
                   domainInfo={analysisResult.domain_info}
                   targetUnit={analysisResult.target_unit}
                   targetDistribution={analysisResult.target_distribution}
+                  displayMode={analysisResult.display_mode}
+                  multiclassSummary={analysisResult.multiclass_summary}
                   activeFilter={priorityFilter}
                   onSelectFilter={setPriorityFilter}
                   onOpenActions={() => handleSelectNav('actions')}
@@ -405,6 +411,7 @@ export default function App() {
                   targetUnit={analysisResult.target_unit}
                   groupedActions={analysisResult.grouped_actions}
                   groupColumn={analysisResult.group_column}
+                  displayMode={analysisResult.display_mode}
                   priorityFilter={priorityFilter}
                   onPriorityFilterChange={setPriorityFilter}
                   searchQuery={searchQuery}
@@ -438,6 +445,7 @@ export default function App() {
         targetCol={analysisResult?.ml?.target_column || 'Result'}
         outcomeMeta={analysisResult?.outcome_meta}
         targetUnit={analysisResult?.target_unit}
+        displayMode={analysisResult?.display_mode}
       />
 
       {/* Export / Power BI Modal */}

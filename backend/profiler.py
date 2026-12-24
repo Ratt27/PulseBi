@@ -41,40 +41,43 @@ ACCOUNTING_NEG_RE = re.compile(r"^\((.+)\)$")
 
 # Explicit outcome / decision columns rank highest over raw descriptive numbers
 EXPLICIT_OUTCOME_KEYWORDS = [
+    ("attrition", 118),
+    ("churn", 117),
+    ("placed", 116),
+    ("net_profit", 115),
+    ("gross_profit", 114),
+    ("profit", 113),
+    ("revenue", 112),
+    ("sales", 111),
     ("prognosis", 110),
     ("diagnosis", 109),
     ("disease", 108),
-    ("net_profit", 108),
-    ("gross_profit", 107),
-    ("profit", 106),
+    ("target", 107),
+    ("status", 106),
     ("readmitted", 105),
     ("readmission", 105),
     ("rating", 104),
+    ("converted", 104),
+    ("conversion", 103),
+    ("default", 103),
     ("stars", 102),
     ("review_score", 102),
-    ("churn", 102),
-    ("attrition", 100),
-    ("revenue", 100),
-    ("sales", 98),
-    ("outcome", 97),
+    ("monthlyincome", 101),
+    ("monthly_income", 101),
+    ("outcome", 99),
+    ("result", 98),
     ("condition", 96),
     ("illness", 96),
-    ("target", 96),
-    ("result", 95),
-    ("conversion", 94),
-    ("converted", 94),
-    ("default", 94),
-    ("fraud", 93),
-    ("approved", 92),
-    ("cancel", 92),
-    ("retain", 91),
-    ("retention", 91),
-    ("status", 90),
-    ("mrr", 90),
-    ("arr", 90),
-    ("gmv", 88),
+    ("fraud", 95),
+    ("approved", 94),
+    ("cancel", 93),
+    ("retain", 92),
+    ("retention", 92),
+    ("mrr", 91),
+    ("arr", 91),
+    ("gmv", 89),
     ("margin", 88),
-    ("income", 86),
+    ("income", 87),
     ("amount", 85),
     ("total", 84),
     ("cost", 80),
@@ -82,13 +85,57 @@ EXPLICIT_OUTCOME_KEYWORDS = [
     ("demand", 80),
     ("score", 76),
     ("nps", 76),
+    ("dailyrate", 75),
+    ("daily_rate", 75),
     ("value", 72),
     ("units_sold", 72),
     ("orders", 70),
+    ("quantity", 69),
     ("price", 68),
     ("spend", 66),
     ("salary", 66),
 ]
+
+TARGET_ID_NAME_RE = re.compile(
+    r"(^id$|_id$|\bid\b|uuid|guid|number|\bno\.?\b|_no$|^no_|code|index|^sr[_.\s-]*no|^sl[_.\s-]*no|serial|phone|mobile|\btel$|email|e_?mail|\bname\b|_name$|^name_|sku|\bzip\b|postal|pin_?code)",
+    re.IGNORECASE,
+)
+
+DEMOGRAPHIC_COMPACT_SET = {
+    "maritalstatus",
+    "gender",
+    "sex",
+    "race",
+    "ethnicity",
+    "nationality",
+    "religion",
+    "educationfield",
+    "age",
+    "dob",
+    "dateofbirth",
+    "birthdate",
+    "address",
+    "homeaddress",
+    "caste",
+    "bloodgroup",
+}
+
+DEMOGRAPHIC_TOKEN_SET = {
+    "marital",
+    "gender",
+    "sex",
+    "race",
+    "ethnicity",
+    "nationality",
+    "religion",
+    "educationfield",
+    "age",
+    "dob",
+    "birthdate",
+}
+
+MAX_ELIGIBLE_CATEGORIES = 10
+MAX_ADVANCED_CATEGORIES = 20
 
 PRESERVE_ACRONYMS = {
     "id", "nps", "roas", "roi", "mrr", "arr", "aov", "clv", "ltv", "gmv",
@@ -208,6 +255,8 @@ class ProfileResult:
     outliers_capped: dict[str, int] = field(default_factory=dict)
     exploratory_mode: bool = False
     sheet_info: dict[str, Any] | None = None
+    advanced_candidate_targets: list[dict[str, Any]] = field(default_factory=list)
+    excluded_targets: dict[str, str] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -223,6 +272,8 @@ class ProfileResult:
             "binary_columns": self.binary_columns,
             "context_columns": self.context_columns,
             "candidate_targets": self.candidate_targets,
+            "advanced_candidate_targets": self.advanced_candidate_targets,
+            "excluded_targets": self.excluded_targets,
             "selected_target": self.selected_target,
             "selected_target_label": humanize_column_name(self.selected_target),
             "problem_type": self.problem_type,
@@ -579,48 +630,179 @@ def _is_context_column(col: str, ctype: str) -> bool:
     return False
 
 
-def _score_target_candidate(col: str, col_type: str, s: pd.Series) -> tuple[int, str]:
-    lower = col.lower().replace(" ", "_").replace("-", "_")
-    if col_type in ("id", "date", "text", "context"):
-        return -100, "Context column"
-    if TIME_META_PATTERN.search(col):
-        return -100, "Timeline column"
+def _is_demographic_column(col: str) -> bool:
+    compact = re.sub(r"[^a-z0-9]", "", str(col or "").lower())
+    if compact in DEMOGRAPHIC_COMPACT_SET:
+        return True
+    tokens = {t.lower() for t in re.split(r"[^a-zA-Z0-9]+", re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", str(col or ""))) if t}
+    return bool(tokens & DEMOGRAPHIC_TOKEN_SET)
 
-    # Strong priority for explicit outcome / decision keywords
-    for kw, score in EXPLICIT_OUTCOME_KEYWORDS:
-        if kw in lower:
+
+def _evaluate_target_candidate(
+    col: str, col_type: str, s: pd.Series
+) -> tuple[bool, bool, int, str, str | None]:
+    """Return (eligible, advanced_eligible, score, reason, exclusion_reason)."""
+    label = humanize_column_name(col)
+    lower = col.lower().replace(" ", "_").replace("-", "_")
+    compact = re.sub(r"[^a-z0-9]", "", lower)
+    non_null = s.dropna()
+    n_rows = max(len(non_null), 1)
+    n_unique = int(non_null.nunique())
+    unique_ratio = n_unique / n_rows
+
+    # Rule 2: Constant / single-value columns
+    if n_unique <= 1:
+        return (
+            False,
+            False,
+            -100,
+            "Constant column",
+            f"'{label}' only has 1 unique value, so there is nothing meaningful to predict.",
+        )
+
+    # Rule 5: Date / timeline columns
+    if col_type == "date" or TIME_META_PATTERN.search(col):
+        return (
+            False,
+            False,
+            -100,
+            "Timeline column",
+            f"'{label}' is a date or timeline column. It is used to track trends over time, not as a prediction target.",
+        )
+
+    # Rule 1: IDs, contact info, names & unique keys
+    if col_type == "id" or TARGET_ID_NAME_RE.search(col) or URL_EMAIL_NAME_PATTERN.search(col):
+        return (
+            False,
+            False,
+            -100,
+            "Identifier column",
+            f"'{label}' looks like an ID, number, code, or unique name, so it isn't a valid prediction target.",
+        )
+    if col_type != "numeric_kpi" and n_rows >= 20 and unique_ratio > 0.90:
+        return (
+            False,
+            False,
+            -100,
+            "Unique identifier",
+            f"'{label}' has over 90% unique values ({n_unique:,} of {n_rows:,} rows), so it acts like an ID rather than an outcome.",
+        )
+    if col_type == "numeric_kpi" and pd.api.types.is_integer_dtype(non_null) and n_rows >= 25 and unique_ratio > 0.90:
+        diffs = non_null.sort_values().diff().dropna()
+        if len(diffs) > 0 and float((diffs == 1).mean()) > 0.90:
+            return (
+                False,
+                False,
+                -100,
+                "Row index column",
+                f"'{label}' is a sequential row index, so it isn't a valid prediction target.",
+            )
+
+    # Rule 4a: Free-text notes
+    if col_type == "text":
+        return (
+            False,
+            False,
+            -100,
+            "Free-text notes",
+            f"'{label}' contains free-text notes rather than a numeric metric or clean outcome category.",
+        )
+
+    if col_type == "context":
+        return (
+            False,
+            False,
+            -100,
+            "Context column",
+            f"'{label}' is a context column and isn't suited as a prediction target.",
+        )
+
+    # Rule 3: Personal / demographic attributes (hidden by default; allowed in Advanced toggle)
+    if _is_demographic_column(col):
+        return (
+            False,
+            True,
+            18,
+            "Personal / demographic attribute",
+            f"'{label}' is a personal or demographic attribute. Enable 'Advanced / Show all columns' if you intentionally want to analyze it.",
+        )
+
+    # Rule 4b: High-cardinality categories (> 10 hidden by default; 11–20 allowed in Advanced; > 20 blocked)
+    if col_type == "categorical":
+        if n_unique > MAX_ADVANCED_CATEGORIES:
+            return (
+                False,
+                False,
+                -100,
+                "Too many categories",
+                f"'{label}' has {n_unique} unique categories (too many for a clean outcome target — best results need 2 to 10).",
+            )
+        if n_unique > MAX_ELIGIBLE_CATEGORIES:
+            return (
+                False,
+                True,
+                22,
+                f"Many categories ({n_unique})",
+                f"'{label}' has {n_unique} unique categories. Default targets allow 2–10 clean categories — enable 'Advanced / Show all columns' to include it.",
+            )
+
+    # Eligible business outcomes — score highest-priority outcomes first
+    score = -100
+    reason = ""
+    for kw, kw_score in EXPLICIT_OUTCOME_KEYWORDS:
+        kw_compact = kw.replace("_", "")
+        if kw in lower or (len(kw_compact) >= 5 and kw_compact in compact):
             if col_type == "binary":
-                return score, f"Key outcome ({humanize_column_name(col)})"
+                score, reason = kw_score, f"Key outcome ({label})"
+                break
             if col_type == "numeric_kpi":
                 std = float(pd.to_numeric(s, errors="coerce").std() or 0.0)
                 if std > 0:
-                    return score, f"Main goal ({humanize_column_name(col)})"
-            if col_type == "categorical" and 2 <= int(s.dropna().nunique()) <= 20:
-                return score - 4, f"Key status ({humanize_column_name(col)})"
+                    score, reason = kw_score, f"Main metric ({label})"
+                    break
+            if col_type == "categorical" and 2 <= n_unique <= MAX_ELIGIBLE_CATEGORIES:
+                score, reason = kw_score - 3, f"Key status ({label})"
+                break
 
-    if col_type == "binary":
-        vc = s.dropna().value_counts(normalize=True)
-        # Rank generic individual binary flags below high-level outcome columns (prognosis, diagnosis, churn, status, etc.)
-        if len(vc) == 2 and vc.min() >= 0.02:
-            # Pure 0/1 numeric symptom/feature flags should score lower than named Yes/No decisions
-            uniq_str = {str(x).strip().lower() for x in s.dropna().unique()}
-            if uniq_str <= {"0", "1", "0.0", "1.0"}:
-                return 48, "Yes / No indicator flag"
-            return 62, "Yes / No decision column"
-        return 35, "Two-value column"
+    if score < 0:
+        if col_type == "binary":
+            vc = non_null.value_counts(normalize=True)
+            if len(vc) == 2 and vc.min() >= 0.02:
+                uniq_str = {str(x).strip().lower() for x in non_null.unique()}
+                if uniq_str <= {"0", "1", "0.0", "1.0"}:
+                    score, reason = 48, "Yes / No indicator flag"
+                else:
+                    score, reason = 62, "Two-value outcome"
+            else:
+                score, reason = 35, "Two-value column"
+        elif col_type == "numeric_kpi":
+            std = float(pd.to_numeric(s, errors="coerce").std() or 0.0)
+            if std == 0:
+                return (
+                    False,
+                    False,
+                    -100,
+                    "Constant column",
+                    f"'{label}' has zero variation, so there is nothing to predict.",
+                )
+            score, reason = 55, "Numeric metric"
+        elif col_type == "categorical" and 2 <= n_unique <= MAX_ELIGIBLE_CATEGORIES:
+            score, reason = 38, f"Category ({n_unique} values)"
+        else:
+            return (
+                False,
+                False,
+                -100,
+                "Not used as goal",
+                f"'{label}' isn't a valid prediction target.",
+            )
 
-    if col_type == "numeric_kpi":
-        std = float(pd.to_numeric(s, errors="coerce").std() or 0.0)
-        if std == 0:
-            return -100, "Constant column"
-        # Descriptive numeric columns rank slightly below explicit outcomes/Yes-No
-        return 50, "Numeric measurement"
+    return True, True, score, reason, None
 
-    if col_type == "categorical":
-        n_unique = int(s.dropna().nunique())
-        if 2 <= n_unique <= 20:
-            return 28, "Category group"
-    return -100, "Not used as goal"
+
+def _score_target_candidate(col: str, col_type: str, s: pd.Series) -> tuple[int, str]:
+    elig, _, score, reason, _ = _evaluate_target_candidate(col, col_type, s)
+    return (score, reason) if elig else (-100, reason)
 
 
 def _pick_primary_date_col(date_cols: list[str], df: pd.DataFrame) -> str | None:
@@ -644,6 +826,7 @@ def profile_and_clean(
     df: pd.DataFrame,
     target_override: str | None = None,
     cap_outliers: bool = True,
+    allow_advanced_target: bool = False,
 ) -> ProfileResult:
     """Profile any dataset safely, preserve units in human names, tag context columns, and never crash."""
     if df is None or df.empty or len(df.columns) == 0:
@@ -748,38 +931,63 @@ def profile_and_clean(
     if curr_meta:
         cleaned.attrs["currency_symbols"] = curr_meta
 
-    # Candidate goals (domain-aware via insight_rules.json)
+    # Candidate goals (strict eligibility filtering + domain-aware sorting)
     dom_info = detect_domain(cleaned)
     dom_target_kws = load_rules()["domains"].get(dom_info["id"], {}).get("target_priority", [])
     candidates: list[dict[str, Any]] = []
+    advanced_candidates: list[dict[str, Any]] = []
+    excluded_targets: dict[str, str] = {}
+
     for col in cleaned.columns:
         ctype = column_types[col]
-        score, reason = _score_target_candidate(col, ctype, cleaned[col])
-        if score > 0 and dom_target_kws:
+        eligible, adv_eligible, score, reason, excl_reason = _evaluate_target_candidate(col, ctype, cleaned[col])
+        if eligible and dom_target_kws:
             cl = col.lower()
             for rank_i, kw in enumerate(dom_target_kws):
                 if kw.lower() in cl:
-                    score = max(score, 108 - rank_i * 2)
+                    score = max(score, 118 - rank_i * 2)
                     break
-        if score > 0:
-            candidates.append(
-                {
-                    "column": col,
-                    "display_name": humanize_column_name(col),
-                    "column_type": ctype,
-                    "type_label": _friendly_type_label(ctype),
-                    "score": score,
-                    "problem_type": "classification" if ctype in ("binary", "categorical") else "regression",
-                    "reason": reason,
-                }
-            )
-    candidates.sort(key=lambda x: x["score"], reverse=True)
+
+        entry = {
+            "column": col,
+            "display_name": humanize_column_name(col),
+            "column_type": ctype,
+            "type_label": _friendly_type_label(ctype),
+            "score": score,
+            "problem_type": "classification" if ctype in ("binary", "categorical") else "regression",
+            "reason": reason,
+            "is_advanced": (not eligible) and adv_eligible,
+        }
+        if eligible:
+            candidates.append(entry)
+        elif adv_eligible:
+            advanced_candidates.append(entry)
+            if excl_reason:
+                excluded_targets[col] = excl_reason
+        elif excl_reason:
+            excluded_targets[col] = excl_reason
+
+    candidates.sort(key=lambda x: (-x["score"], x["display_name"].lower()))
+    advanced_candidates.sort(key=lambda x: (-x["score"], x["display_name"].lower()))
 
     exploratory_mode = False
-    if target_override and target_override in cleaned.columns:
+    if target_override is not None:
+        if target_override not in cleaned.columns:
+            raise ValueError(f"Column '{target_override}' was not found in the uploaded dataset.")
+        elig_cols = {c["column"] for c in candidates}
+        adv_cols = {c["column"] for c in advanced_candidates}
+        if target_override not in elig_cols:
+            if allow_advanced_target and target_override in adv_cols:
+                pass
+            else:
+                msg = excluded_targets.get(
+                    target_override,
+                    f"'{humanize_column_name(target_override)}' isn't a valid prediction target.",
+                )
+                raise ValueError(msg)
         selected_target = target_override
         ctype = column_types[target_override]
-        if ctype in ("binary", "categorical") and int(cleaned[target_override].nunique()) <= 20:
+        if ctype in ("binary", "categorical") and int(cleaned[target_override].nunique()) <= MAX_ADVANCED_CATEGORIES:
             problem_type = "classification"
         elif ctype == "numeric_kpi":
             problem_type = "regression"
@@ -805,6 +1013,7 @@ def profile_and_clean(
                 "score": 10,
                 "problem_type": "summary",
                 "reason": "Row count summary",
+                "is_advanced": False,
             }
         )
 
@@ -878,6 +1087,8 @@ def profile_and_clean(
         binary_columns=binary_cols,
         context_columns=context_cols,
         candidate_targets=candidates,
+        advanced_candidate_targets=advanced_candidates,
+        excluded_targets=excluded_targets,
         selected_target=selected_target,
         problem_type=problem_type,
         has_time_series=has_time_series,

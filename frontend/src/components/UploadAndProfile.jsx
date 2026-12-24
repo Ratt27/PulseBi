@@ -45,6 +45,8 @@ export default function UploadAndProfile({
   datasetName,
   targetOverride,
   setTargetOverride,
+  allowAdvancedTarget,
+  setAllowAdvancedTarget,
   capOutliers,
   setCapOutliers,
   forecastHorizon,
@@ -78,18 +80,18 @@ export default function UploadAndProfile({
   const cStats = cleaningReport?.stats;
   const statChips = cStats
     ? [
-        cStats.banner_rows_removed > 0 && { label: `${cStats.banner_rows_removed} banner row${cStats.banner_rows_removed === 1 ? '' : 's'} skipped` },
-        cStats.blank_rows_removed > 0 && { label: `${cStats.blank_rows_removed} blank row${cStats.blank_rows_removed === 1 ? '' : 's'} removed` },
-        cStats.summary_rows_removed > 0 && { label: `${cStats.summary_rows_removed} total/footer row${cStats.summary_rows_removed === 1 ? '' : 's'} removed` },
-        cStats.empty_cols_removed > 0 && { label: `${cStats.empty_cols_removed} empty col${cStats.empty_cols_removed === 1 ? '' : 's'} dropped` },
-        cStats.merged_cells_filled > 0 && { label: `${cStats.merged_cells_filled} merged cell${cStats.merged_cells_filled === 1 ? '' : 's'} filled` },
-        cStats.duplicates_removed > 0 && { label: `${cStats.duplicates_removed} duplicate${cStats.duplicates_removed === 1 ? '' : 's'} removed` },
-        cStats.placeholders_cleared > 0 && { label: `${cStats.placeholders_cleared} placeholder${cStats.placeholders_cleared === 1 ? '' : 's'} cleared` },
-        cStats.date_cols_formatted > 0 && { label: `${cStats.date_cols_formatted} date col${cStats.date_cols_formatted === 1 ? '' : 's'} formatted` },
-        cStats.numeric_cols_formatted > 0 && { label: `${cStats.numeric_cols_formatted} number col${cStats.numeric_cols_formatted === 1 ? '' : 's'} cleaned` },
-        cStats.total_missing_filled > 0 && { label: `${cStats.total_missing_filled} blank${cStats.total_missing_filled === 1 ? '' : 's'} filled` },
-        cStats.sampled && { label: `Sampled ${cStats.final_rows.toLocaleString()} of ${cStats.original_rows_before_sample.toLocaleString()} rows`, highlight: true },
-      ].filter(Boolean)
+      cStats.banner_rows_removed > 0 && { label: `${cStats.banner_rows_removed} banner row${cStats.banner_rows_removed === 1 ? '' : 's'} skipped` },
+      cStats.blank_rows_removed > 0 && { label: `${cStats.blank_rows_removed} blank row${cStats.blank_rows_removed === 1 ? '' : 's'} removed` },
+      cStats.summary_rows_removed > 0 && { label: `${cStats.summary_rows_removed} total/footer row${cStats.summary_rows_removed === 1 ? '' : 's'} removed` },
+      cStats.empty_cols_removed > 0 && { label: `${cStats.empty_cols_removed} empty col${cStats.empty_cols_removed === 1 ? '' : 's'} dropped` },
+      cStats.merged_cells_filled > 0 && { label: `${cStats.merged_cells_filled} merged cell${cStats.merged_cells_filled === 1 ? '' : 's'} filled` },
+      cStats.duplicates_removed > 0 && { label: `${cStats.duplicates_removed} duplicate${cStats.duplicates_removed === 1 ? '' : 's'} removed` },
+      cStats.placeholders_cleared > 0 && { label: `${cStats.placeholders_cleared} placeholder${cStats.placeholders_cleared === 1 ? '' : 's'} cleared` },
+      cStats.date_cols_formatted > 0 && { label: `${cStats.date_cols_formatted} date col${cStats.date_cols_formatted === 1 ? '' : 's'} formatted` },
+      cStats.numeric_cols_formatted > 0 && { label: `${cStats.numeric_cols_formatted} number col${cStats.numeric_cols_formatted === 1 ? '' : 's'} cleaned` },
+      cStats.total_missing_filled > 0 && { label: `${cStats.total_missing_filled} blank${cStats.total_missing_filled === 1 ? '' : 's'} filled` },
+      cStats.sampled && { label: `Sampled ${cStats.final_rows.toLocaleString()} of ${cStats.original_rows_before_sample.toLocaleString()} rows`, highlight: true },
+    ].filter(Boolean)
     : [];
 
   return (
@@ -104,9 +106,8 @@ export default function UploadAndProfile({
           onDragLeave={() => setDragActive(false)}
           onDrop={handleDrop}
           onClick={() => fileInputRef.current?.click()}
-          className={`halden-glass h-rise flex cursor-pointer flex-col items-center justify-center p-7 text-center transition lg:col-span-5 ${
-            dragActive ? 'bg-white ring-2 ring-[#F4B43A]' : 'hover:bg-white/80'
-          }`}
+          className={`halden-glass h-rise flex cursor-pointer flex-col items-center justify-center p-7 text-center transition lg:col-span-5 ${dragActive ? 'bg-white ring-2 ring-[#F4B43A]' : 'hover:bg-white/80'
+            }`}
           style={{ animationDelay: '180ms' }}
         >
           <input
@@ -155,9 +156,8 @@ export default function UploadAndProfile({
                 key={s.id}
                 onClick={() => onLoadSample(s.id)}
                 disabled={isLoadingProfile || isAnalyzing}
-                className={`halden-glass h-rise group flex flex-col justify-between p-6 text-left transition hover:-translate-y-0.5 hover:bg-white/85 ${
-                  selected ? 'ring-2 ring-[#F4B43A]' : ''
-                }`}
+                className={`halden-glass h-rise group flex flex-col justify-between p-6 text-left transition hover:-translate-y-0.5 hover:bg-white/85 ${selected ? 'ring-2 ring-[#F4B43A]' : ''
+                  }`}
                 style={{ animationDelay: `${240 + idx * 70}ms` }}
               >
                 <div>
@@ -210,11 +210,10 @@ export default function UploadAndProfile({
                     {statChips.map((chip, i) => (
                       <span
                         key={i}
-                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
-                          chip.highlight
-                            ? 'bg-[#F4B43A] font-semibold text-[#111216]'
-                            : 'border border-[#111216]/[0.08] bg-white text-[#3A3C42]'
-                        }`}
+                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${chip.highlight
+                          ? 'bg-[#F4B43A] font-semibold text-[#111216]'
+                          : 'border border-[#111216]/[0.08] bg-white text-[#3A3C42]'
+                          }`}
                       >
                         <CheckCircle2 className="h-3 w-3 shrink-0 text-[#8A5A00]" />
                         {chip.label}
@@ -278,11 +277,10 @@ export default function UploadAndProfile({
                   return (
                     <div
                       key={col.name}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-medium ${
-                        isTarget
-                          ? 'bg-[#F4B43A] font-semibold text-[#111216]'
-                          : 'border border-[#111216]/[0.08] bg-white/70 text-[#3A3C42]'
-                      }`}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-medium ${isTarget
+                        ? 'bg-[#F4B43A] font-semibold text-[#111216]'
+                        : 'border border-[#111216]/[0.08] bg-white/70 text-[#3A3C42]'
+                        }`}
                     >
                       <Icon className="h-3 w-3 shrink-0 opacity-75" />
                       <span>{col.display_name || humanizeLabel(col.name)}</span>
@@ -295,21 +293,61 @@ export default function UploadAndProfile({
             <div className="flex flex-col justify-between gap-4 rounded-[20px] border border-[#111216]/[0.07] bg-white/80 p-5 lg:col-span-5">
               <div className="space-y-4">
                 <div>
-                  <label htmlFor="main-metric-select" className="mb-1.5 block text-[12.5px] font-semibold text-[#111216]">
-                    What do you want to analyze or predict?
-                  </label>
+                  <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+                    <label htmlFor="main-metric-select" className="text-[12.5px] font-semibold text-[#111216]">
+                      What do you want to analyze or predict?
+                    </label>
+                    {activeProfile.advanced_candidate_targets?.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const next = !allowAdvancedTarget;
+                          setAllowAdvancedTarget?.(next);
+                          if (!next) {
+                            const eligSet = new Set((activeProfile.candidate_targets || []).map((c) => c.column));
+                            if (!eligSet.has(targetOverride)) {
+                              setTargetOverride(activeProfile.selected_target);
+                            }
+                          }
+                        }}
+                        className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold transition ${allowAdvancedTarget
+                          ? 'bg-[#E0E7FF] text-[#4338CA]'
+                          : 'border border-[#111216]/10 bg-white/70 text-[#717684] hover:text-[#111216]'
+                          }`}
+                      >
+                        {allowAdvancedTarget ? 'Hide advanced' : 'Advanced / Show all columns'}
+                      </button>
+                    )}
+                  </div>
                   <select
                     id="main-metric-select"
                     value={targetOverride || activeProfile.selected_target}
                     onChange={(e) => setTargetOverride(e.target.value)}
-                    className="w-full rounded-full border border-[#111216]/12 bg-white px-4 py-2.5 text-[13px] font-medium text-[#111216] focus:border-[#111216]/35 focus:outline-none"
+                    className="w-full rounded-full border border-[#111216]/12 bg-white px-4 py-2.5 text-[13px] font-medium text-[#111216] focus:border-[#3B82F6]/45 focus:outline-none"
                   >
-                    {activeProfile.candidate_targets.map((c) => (
-                      <option key={c.column} value={c.column}>
-                        {c.display_name || humanizeLabel(c.column)} ({c.type_label || 'Number'})
-                      </option>
-                    ))}
+                    <optgroup label="Recommended Outcomes">
+                      {activeProfile.candidate_targets.map((c) => (
+                        <option key={c.column} value={c.column}>
+                          {c.display_name || humanizeLabel(c.column)} ({c.type_label || 'Number'})
+                        </option>
+                      ))}
+                    </optgroup>
+                    {allowAdvancedTarget && activeProfile.advanced_candidate_targets?.length > 0 && (
+                      <optgroup label="Advanced (demographics / extra categories)">
+                        {activeProfile.advanced_candidate_targets.map((c) => (
+                          <option key={c.column} value={c.column}>
+                            {c.display_name || humanizeLabel(c.column)} ({c.reason || c.type_label})
+                          </option>
+                        ))}
+                      </optgroup>
+                    )}
                   </select>
+                  {activeProfile.excluded_targets && Object.keys(activeProfile.excluded_targets).length > 0 && (
+                    <p className="mt-1.5 text-[11px] text-[#717684]">
+                      Filtered out {Object.keys(activeProfile.excluded_targets).length} ID, constant, date, or demographic column
+                      {Object.keys(activeProfile.excluded_targets).length === 1 ? '' : 's'} to keep predictions meaningful.
+                    </p>
+                  )}
                 </div>
 
                 <div>

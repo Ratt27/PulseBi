@@ -94,6 +94,7 @@ class AnalyzeRequest(BaseModel):
     target_override: str | None = None
     cap_outliers: bool = True
     forecast_horizon: int = Field(default=12, ge=3, le=24)
+    allow_advanced_target: bool = False
 
 
 class SimulateRequest(BaseModel):
@@ -247,6 +248,7 @@ def analyze_dataset(req: AnalyzeRequest) -> dict[str, Any]:
             session.raw_df,
             target_override=req.target_override,
             cap_outliers=req.cap_outliers,
+            allow_advanced_target=req.allow_advanced_target,
         )
         ml_result = run_ml_pipeline(profile, forecast_horizon=req.forecast_horizon)
         prescriptive = generate_prescriptions(profile, ml_result)
@@ -314,6 +316,7 @@ def analyze_dataset(req: AnalyzeRequest) -> dict[str, Any]:
         "selected_model": "Smart Forecast Engine" if meta_row.get("Selected_Model") != "Summary Insights Engine" else "Summary Insights",
         "target_kpi": meta_row.get("Target_KPI"),
         "problem_type": meta_row.get("Problem_Type"),
+        "display_mode": presc_dict.get("display_mode", "numeric"),
     }
 
     return {
@@ -331,6 +334,8 @@ def analyze_dataset(req: AnalyzeRequest) -> dict[str, Any]:
         "target_distribution": presc_dict.get("target_distribution") or [],
         "grouped_actions": presc_dict.get("grouped_actions") or [],
         "group_column": presc_dict.get("group_column"),
+        "display_mode": presc_dict.get("display_mode", "numeric"),
+        "multiclass_summary": presc_dict.get("multiclass_summary"),
         "export": export_info,
         "kpi_summary": kpi_summary,
         "model_metadata": meta_row,

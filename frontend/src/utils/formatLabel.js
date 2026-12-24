@@ -2,6 +2,7 @@ const ACRONYMS = new Set([
   'id', 'nps', 'roas', 'roi', 'mrr', 'arr', 'aov', 'clv', 'ltv', 'gmv',
   'hr', 'it', 'ai', 'sku', 'url', 'api', 'usa', 'uk', 'eu', 'emea', 'apac',
   'usd', 'eur', 'inr', 'gbp', 'gdp', 'aqi', 'bmi', 'rpm', 'mph',
+  'hiv', 'aids', 'tb', 'std', 'uti', 'copd', 'pcos', 'covid', 'bp', 'ecg', 'mri', 'ct', 'icu', 'ent', 'csat', 'kpi',
 ]);
 
 const UNIT_MAP = {
@@ -105,8 +106,9 @@ export function humanizeLabel(name) {
     return ACRONYMS.has(wl) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
   });
   return `${words.join(' ')}${unit}`
-    .replace(/\(\s*[cC]\s*\)/g, '(°C)')
-    .replace(/\(\s*[fF]\s*\)/g, '(°F)')
+    .replace(/\bHIV\s+AIDS\b/g, 'HIV / AIDS')
+    .replace(/\(\s*°?\s*[cC]\s*\)/g, '(°C)')
+    .replace(/\(\s*°?\s*[fF]\s*\)/g, '(°F)')
     .replace(/\(\s*[pP][cC][tT]\s*\)/g, '(%)')
     .trim();
 }
@@ -325,7 +327,7 @@ export function formatCallBadge(delta, prob, outcomeMeta) {
   if (!Number.isFinite(d)) return { label: '—', tone: 'neutral' };
   const surprise = Math.abs(d);
   if (surprise >= 0.7) return { label: isMatch ? 'Big upset' : 'Big surprise', tone: 'urgent' };
-  if (Number.isFinite(p) && p >= 0.3 && p <= 0.7) return { label: 'Close call', tone: 'watch' };
+  if (Number.isFinite(p) && p >= 0.3 && p <= 0.7) return { label: isMatch ? 'Tight contest' : 'Mild surprise', tone: 'watch' };
   if (surprise >= 0.45) return { label: isMatch ? 'Unexpected' : 'Surprise', tone: 'watch' };
   return { label: 'As expected', tone: 'neutral' };
 }

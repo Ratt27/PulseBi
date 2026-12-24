@@ -81,7 +81,7 @@ Directly below the hero card sits a balanced two-column operational workspace:
 - **Left — Breakdown Table**: Filter tabs (`All` / `Urgent` / `Watch` / `On Track`) with an active ink underline, item icon tiles, plain-English action summaries, compact **mini bar strips** (red `#E5484D` for urgent, saffron `#F4B43A` for watch, ink for on track), formatted values, and sharp status pills. Clicking any row opens the frosted **Detail Modal**.
 - **Right — Needs Attention**: Live saffron count badge (synced with the sidebar **`Action Plan`** badge) and top **Headline → Detail → Next Step** recommendation cards. Clicking **`Mark done`** morphs the button to saffron `✓ Done`, slides and collapses the card smoothly so lower cards glide upward, decrements both badges with a bump animation, and shows a dark-ink **`Action marked done · Undo`** toast in the bottom-right corner. Resolving all cards fades in a calm **`"You're all caught up"`** empty state.
 
----
+--- run
 
 ### 6. Key Drivers & Future Trend Projection
 ![Key Drivers Bar Chart and Forecast Line Chart](docs/screenshots/06-key-drivers-forecast.png)

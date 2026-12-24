@@ -33,7 +33,13 @@ export async function uploadDatasetFile(file, maxRows = null) {
   return handleResponse(res);
 }
 
-export async function runAnalysis({ sessionId, targetOverride, capOutliers, forecastHorizon }) {
+export async function runAnalysis({
+  sessionId,
+  targetOverride,
+  capOutliers,
+  forecastHorizon,
+  allowAdvancedTarget = false,
+}) {
   const res = await fetch(`${API_BASE}/analyze`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -42,6 +48,7 @@ export async function runAnalysis({ sessionId, targetOverride, capOutliers, fore
       target_override: targetOverride || null,
       cap_outliers: capOutliers,
       forecast_horizon: forecastHorizon,
+      allow_advanced_target: Boolean(allowAdvancedTarget),
     }),
   });
   return handleResponse(res);

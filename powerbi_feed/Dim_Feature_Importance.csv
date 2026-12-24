@@ -1,13 +1,16 @@
 ﻿Rank,Feature,Importance_Pct,Raw_Importance,Direction,Correlation,Top_Segment,Top_Segment_Lift_Pct
-1,Stockout_Flag,64.84,0.06819,segment,0.0,No,2.6
-2,Discount_Pct,15.99,0.01682,positive,0.128,,
-3,Region,13.99,0.01471,segment,0.0,West,2.5
-4,Product,5.17,0.00544,segment,0.0,Sparkling Water 500ml,6.3
-5,Sales_Channel,0.0,0.0,segment,0.0,Restaurant / Cafe,1.5
-6,Customer_Segment,0.0,0.0,segment,0.0,New,2.6
-7,Unit_Price_INR,0.0,0.0,negative,-0.04,,
-8,Units_Sold,0.0,0.0,negative,-0.128,,
-9,Revenue_INR,0.0,0.0,negative,-0.15,,
-10,Profit_INR,0.0,0.0,negative,-0.175,,
-11,Avg_Temp_C,0.0,0.0,negative,-0.058,,
-12,Delivery_Days,0.0,0.0,neutral,-0.002,,
+1,prognosis,98.2,0.18618,segment,0.0,Malaria,1461.4
+2,rapid_breathing,1.31,0.00249,positive,0.433,,
+3,chills,0.15,0.00028,positive,0.382,,
+4,Temperature (C),0.14,0.00026,positive,0.057,,
+5,Gender,0.12,0.00022,neutral,0.014,,
+6,Wind Speed (km/h),0.07,0.00014,neutral,-0.016,,
+7,abdominal_pain,0.01,2e-05,positive,0.161,,
+8,headache,0.01,2e-05,positive,0.073,,
+9,Age,0.0,0.0,neutral,0.002,,
+10,Humidity,0.0,0.0,neutral,0.013,,
+11,nausea,0.0,0.0,positive,0.094,,
+12,joint_pain,0.0,0.0,negative,-0.055,,
+13,high_fever,0.0,0.0,positive,0.26,,
+14,fatigue,0.0,0.0,positive,0.31,,
+15,runny_nose,0.0,0.0,negative,-0.068,,

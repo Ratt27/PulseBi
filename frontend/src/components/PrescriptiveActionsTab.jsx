@@ -49,6 +49,7 @@ export default function PrescriptiveActionsTab({
   targetUnit,
   groupedActions,
   groupColumn,
+  displayMode,
   priorityFilter,
   onPriorityFilterChange,
   searchQuery,
@@ -57,7 +58,7 @@ export default function PrescriptiveActionsTab({
   reviewedIds,
 }) {
   const isClassification = Boolean(outcomeMeta?.is_classification);
-  const isMulticlass = Boolean(outcomeMeta?.is_multiclass);
+  const isMulticlass = displayMode === 'multiclass' || Boolean(outcomeMeta?.is_multiclass);
   const isBinary01 = Boolean(outcomeMeta?.is_binary_zero_one);
   const hasGroups = Array.isArray(groupedActions) && groupedActions.length > 0;
 
@@ -87,11 +88,14 @@ export default function PrescriptiveActionsTab({
   const displayCols = useMemo(() => {
     const cols = [];
     cols.push(contextCol || '__item_label__');
-    [targetCol, 'Predicted_Target', 'Prediction_Delta', 'Priority_Tier', 'Row_Prescription'].forEach((c) => {
+    const ordered = isMulticlass
+      ? [targetCol, 'Predicted_Target', 'Prediction_Delta', 'Row_Prescription']
+      : [targetCol, 'Predicted_Target', 'Prediction_Delta', 'Priority_Tier', 'Row_Prescription'];
+    ordered.forEach((c) => {
       if (columns.includes(c)) cols.push(c);
     });
     return cols;
-  }, [columns, contextCol, targetCol]);
+  }, [columns, contextCol, targetCol, isMulticlass]);
 
   const filteredGroups = useMemo(() => {
     if (!hasGroups) return [];
@@ -160,12 +164,12 @@ export default function PrescriptiveActionsTab({
   };
 
   const headerText = (col) => {
-    if (col === '__item_label__' || col === contextCol) return 'Item';
-    if (col === targetCol) return outcomeMeta?.is_match ? 'Winner' : `Actual ${humanizeLabel(col)}`;
-    if (col === 'Predicted_Target') return outcomeMeta?.expected_header || 'Expected';
-    if (col === 'Prediction_Delta') return isMulticlass ? 'Match / Confidence' : isClassification ? (outcomeMeta?.call_header || 'Likelihood / Result') : 'Difference';
+    if (col === '__item_label__' || col === contextCol) return contextCol ? humanizeLabel(contextCol) : 'Group';
+    if (col === targetCol) return isMulticlass ? 'Actual Group' : outcomeMeta?.is_match ? 'Winner' : 'Actual Result';
+    if (col === 'Predicted_Target') return isMulticlass ? 'Profile Resembles' : (outcomeMeta?.expected_header || 'Our Estimate');
+    if (col === 'Prediction_Delta') return isMulticlass ? 'Status Tag' : isClassification ? (outcomeMeta?.call_header || 'Surprise Level') : 'Difference';
     if (col === 'Priority_Tier') return 'Status';
-    if (col === 'Row_Prescription') return 'What To Do Next';
+    if (col === 'Row_Prescription') return isMulticlass ? 'Plain-English Insight' : 'Plain-English Summary';
     return humanizeLabel(col);
   };
 
@@ -201,9 +205,8 @@ export default function PrescriptiveActionsTab({
                     onPriorityFilterChange?.(t.id);
                     setPage(1);
                   }}
-                  className={`relative pb-3.5 text-[12.5px] transition-colors ${
-                    isAct ? 'font-semibold text-[#111216]' : 'font-medium text-[#717684] hover:text-[#111216]'
-                  }`}
+                  className={`relative pb-3.5 text-[12.5px] transition-colors ${isAct ? 'font-semibold text-[#111216]' : 'font-medium text-[#717684] hover:text-[#111216]'
+                    }`}
                 >
                   {t.label}
                   {isAct && (
@@ -238,22 +241,20 @@ export default function PrescriptiveActionsTab({
                 <button
                   type="button"
                   onClick={() => setViewMode('grouped')}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-semibold transition-all ${
-                    viewMode === 'grouped'
-                      ? 'bg-[#111216] text-white shadow-sm'
-                      : 'text-[#717684] hover:text-[#111216]'
-                  }`}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-semibold transition-all ${viewMode === 'grouped'
+                    ? 'bg-[#111216] text-white shadow-sm'
+                    : 'text-[#717684] hover:text-[#111216]'
+                    }`}
                 >
                   <LayoutGrid className="h-3.5 w-3.5" /> Grouped View
                 </button>
                 <button
                   type="button"
                   onClick={() => setViewMode('rows')}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-semibold transition-all ${
-                    viewMode === 'rows'
-                      ? 'bg-[#111216] text-white shadow-sm'
-                      : 'text-[#717684] hover:text-[#111216]'
-                  }`}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-semibold transition-all ${viewMode === 'rows'
+                    ? 'bg-[#111216] text-white shadow-sm'
+                    : 'text-[#717684] hover:text-[#111216]'
+                    }`}
                 >
                   <Table2 className="h-3.5 w-3.5" /> All Rows
                 </button>
@@ -330,9 +331,8 @@ export default function PrescriptiveActionsTab({
                             {grp.record_count.toLocaleString()} records
                           </span>
                           <span
-                            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                              isDone ? 'pill-on-track' : st.pill
-                            }`}
+                            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${isDone ? 'pill-on-track' : st.pill
+                              }`}
                           >
                             {isDone && <Check className="h-3 w-3" />}
                             {isDone ? 'Reviewed' : grp.overall_status_label}
@@ -408,11 +408,10 @@ export default function PrescriptiveActionsTab({
                       <button
                         type="button"
                         onClick={() => toggleGroupDone(grp.group_id)}
-                        className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[12px] font-semibold transition-all ${
-                          isDone
-                            ? 'bg-[#F4B43A] text-[#111216]'
-                            : 'bg-[#111216] text-white hover:bg-[#23252d]'
-                        }`}
+                        className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[12px] font-semibold transition-all ${isDone
+                          ? 'bg-[#F4B43A] text-[#111216]'
+                          : 'bg-[#111216] text-white hover:bg-[#23252d]'
+                          }`}
                       >
                         {isDone ? (
                           <>
@@ -504,44 +503,41 @@ export default function PrescriptiveActionsTab({
                           );
                         }
                         if (col === 'Priority_Tier') {
+                          const tagTxt = isMulticlass ? (row.Action_Category || 'Clear Fit') : (done ? 'Reviewed' : STATUS_LABEL[val] || val);
                           return (
                             <td key={col} className="whitespace-nowrap px-5 py-3.5">
                               <span
-                                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                                  done
-                                    ? 'bg-[#F4B43A] text-[#111216]'
+                                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${done
+                                  ? 'bg-[#F4B43A] text-[#111216]'
+                                  : isMulticlass
+                                    ? (row.Action_Category === 'Cross-Group Match' ? 'pill-info' : val === 'Medium' ? 'pill-watch' : 'pill-on-track')
                                     : val === 'High'
-                                    ? 'pill-urgent'
-                                    : val === 'Medium'
-                                    ? 'pill-watch'
-                                    : 'pill-on-track'
-                                }`}
+                                      ? 'pill-urgent'
+                                      : val === 'Medium'
+                                        ? 'pill-watch'
+                                        : 'pill-on-track'
+                                  }`}
                               >
                                 {done && <Check className="h-3 w-3" />}
-                                {done ? 'Reviewed' : STATUS_LABEL[val] || val}
+                                {tagTxt}
                               </span>
                             </td>
                           );
                         }
                         if (col === 'Prediction_Delta' && typeof val === 'number') {
                           if (isMulticlass) {
-                            const isMatch = String(row[targetCol] ?? '').trim().toLowerCase() === String(row.Predicted_Target ?? '').trim().toLowerCase();
-                            const pct = rowConf !== null ? Math.round(Math.max(0, Math.min(1, rowConf)) * 100) : (isMatch ? 85 : 40);
-                            const lbl = !isMatch ? `Mismatch · ${pct}%` : pct >= 78 ? `${pct}% match` : `${pct}% close call`;
+                            const tagTxt = row.Action_Category || (String(row[targetCol] ?? '').trim().toLowerCase() === String(row.Predicted_Target ?? '').trim().toLowerCase() ? 'Clear Fit' : 'Cross-Group Match');
+                            const tagCls =
+                              tagTxt === 'Cross-Group Match'
+                                ? 'pill-info'
+                                : tagTxt === 'Review Fit'
+                                  ? 'pill-watch'
+                                  : 'pill-on-track';
                             return (
                               <td key={col} className="whitespace-nowrap px-5 py-3.5">
-                                <div className="flex items-center gap-2.5">
-                                  <div className="h-1.5 w-20 overflow-hidden rounded-full bg-[#111216]/[0.08]">
-                                    <div className="h-full rounded-full" style={{ width: `${Math.max(8, pct)}%`, background: barColor }} />
-                                  </div>
-                                  <span
-                                    className={`halden-num text-[11.5px] font-semibold ${
-                                      !isMatch ? 'text-[#BE123C]' : pct >= 78 ? 'text-[#047857]' : 'text-[#92400E]'
-                                    }`}
-                                  >
-                                    {lbl}
-                                  </span>
-                                </div>
+                                <span className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${tagCls}`}>
+                                  {tagTxt}
+                                </span>
                               </td>
                             );
                           }
@@ -555,13 +551,12 @@ export default function PrescriptiveActionsTab({
                                     <div className="h-full rounded-full" style={{ width: `${Math.max(8, pct)}%`, background: barColor }} />
                                   </div>
                                   <span
-                                    className={`inline-flex rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${
-                                      call.tone === 'urgent'
-                                        ? 'pill-urgent'
-                                        : call.tone === 'watch'
+                                    className={`inline-flex rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${call.tone === 'urgent'
+                                      ? 'pill-urgent'
+                                      : call.tone === 'watch'
                                         ? 'pill-watch'
                                         : 'pill-on-track'
-                                    }`}
+                                      }`}
                                   >
                                     {call.label}
                                   </span>
@@ -572,9 +567,8 @@ export default function PrescriptiveActionsTab({
                           return (
                             <td
                               key={col}
-                              className={`halden-num whitespace-nowrap px-5 py-3.5 font-semibold ${
-                                val < 0 ? 'text-[#BE123C]' : val > 0 ? 'text-[#047857]' : 'text-[#3A3C42]'
-                              }`}
+                              className={`halden-num whitespace-nowrap px-5 py-3.5 font-semibold ${val < 0 ? 'text-[#BE123C]' : val > 0 ? 'text-[#047857]' : 'text-[#3A3C42]'
+                                }`}
                             >
                               {formatSignedDelta(val, unitFmt)}
                             </td>
@@ -603,9 +597,8 @@ export default function PrescriptiveActionsTab({
                           return (
                             <td
                               key={col}
-                              className={`halden-num whitespace-nowrap px-5 py-3.5 font-medium ${
-                                col === targetCol && val < 0 ? 'text-[#BE123C]' : 'text-[#111216]'
-                              }`}
+                              className={`halden-num whitespace-nowrap px-5 py-3.5 font-medium ${col === targetCol && val < 0 ? 'text-[#BE123C]' : 'text-[#111216]'
+                                }`}
                             >
                               {formatMetricValue(val, unitFmt)}
                             </td>
@@ -613,7 +606,7 @@ export default function PrescriptiveActionsTab({
                         }
                         if (col === 'Row_Prescription') {
                           return (
-                            <td key={col} className="min-w-[260px] max-w-md px-5 py-3.5 leading-relaxed text-[#3A3C42]">
+                            <td key={col} className="min-w-[290px] max-w-lg px-5 py-3.5 leading-relaxed text-[#3A3C42]">
                               {val}
                             </td>
                           );
